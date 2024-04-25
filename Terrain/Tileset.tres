@@ -350,6 +350,7 @@ texture = ExtResource("1_buh2i")
 5:17/0 = 0
 5:17/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 5:17/0/physics_layer_0/angular_velocity = 0.0
+5:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.90625, -4, 2.84375, -4, 3.96875, -3.125, 4.03125, 2.875, 3.09375, 4, -3.09375, 3.9375, -3.96875, 2.625, -3.96875, -2.875)
 0:18/0 = 0
 0:18/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:18/0/physics_layer_0/angular_velocity = 0.0

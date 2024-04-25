@@ -6,7 +6,7 @@ var _is_mouse_down := false
 var _mouse_down_position = null
 
 func _ready():
-	_ball.apply_impulse(Vector2(100,100))
+	pass
 
 func _process(delta):
 	pass 
@@ -45,11 +45,12 @@ func _draw():
 		else:
 			color = Color.RED
 		
-		draw_line(_mouse_down_position, end_point, color, 2)
+		if !_ball.is_moving():
+			draw_line(_mouse_down_position, end_point, color, 2)
 		end_point = _mouse_position
 
 func _mouse_released():
-	if _mouse_position != null:
+	if _mouse_position != null and !_ball.is_moving():
 		var end_point = _mouse_position
 		var distance = _ball.position.distance_to(end_point)
 		
