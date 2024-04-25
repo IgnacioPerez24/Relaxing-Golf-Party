@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://b4bxco4el2yeo"]
 
 [ext_resource type="Texture2D" uid="uid://cblhrxnahbrl8" path="res://Sprites/Ball Sprites/Ball-Default.png" id="1_1ubjk"]
-[ext_resource type="Script" path="res://Objects/ball.gd" id="1_qf6k2"]
+[ext_resource type="Script" path="res://Scripts/ball.gd" id="1_rmung"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fx84q"]
 friction = 0.15
@@ -10,12 +10,14 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncs8r"]
 radius = 2.0
 
-[node name="Ball" type="RigidBody2D"]
+[node name="Ball" type="RigidBody2D" groups=["Player_Ball"]]
 mass = 0.75
 physics_material_override = SubResource("PhysicsMaterial_fx84q")
 gravity_scale = 0.0
+max_contacts_reported = 1
+contact_monitor = true
 linear_damp = 1.0
-script = ExtResource("1_qf6k2")
+script = ExtResource("1_rmung")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1

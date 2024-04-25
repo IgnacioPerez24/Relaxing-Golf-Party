@@ -1,6 +1,7 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://dmiltp844nxy0"]
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://dmiltp844nxy0"]
 
 [ext_resource type="Texture2D" uid="uid://dnaa7cp66310w" path="res://Sprites/Tileset-Golf.png" id="1_buh2i"]
+[ext_resource type="PackedScene" uid="uid://coqlfuqnutp2n" path="res://Objects/Hole.tscn" id="2_djkfk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7n7o6"]
 texture = ExtResource("1_buh2i")
@@ -444,16 +445,6 @@ texture = ExtResource("1_buh2i")
 3:7/0/physics_layer_3/linear_velocity = Vector2(0, 0)
 3:7/0/physics_layer_3/angular_velocity = 0.0
 3:7/0/physics_layer_3/polygon_0/points = PackedVector2Array(-6.25, -8, 8, -8, 8, 8, -6.5, 8)
-4:7/0 = 0
-4:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-4:7/0/physics_layer_0/angular_velocity = 0.0
-4:7/0/physics_layer_1/linear_velocity = Vector2(0, 0)
-4:7/0/physics_layer_1/angular_velocity = 0.0
-4:7/0/physics_layer_2/linear_velocity = Vector2(0, 0)
-4:7/0/physics_layer_2/angular_velocity = 0.0
-4:7/0/physics_layer_3/linear_velocity = Vector2(0, 0)
-4:7/0/physics_layer_3/angular_velocity = 0.0
-4:7/0/physics_layer_3/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:7/0 = 0
 5:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 5:7/0/physics_layer_0/angular_velocity = 0.0
@@ -501,16 +492,6 @@ texture = ExtResource("1_buh2i")
 3:8/0/physics_layer_3/linear_velocity = Vector2(0, 0)
 3:8/0/physics_layer_3/angular_velocity = 0.0
 3:8/0/physics_layer_3/polygon_0/points = PackedVector2Array(-6.375, -8, 8, -8, 8, 8, 8, 6.75, -6.75, 6.625)
-4:8/0 = 0
-4:8/0/physics_layer_0/linear_velocity = Vector2(0, 0)
-4:8/0/physics_layer_0/angular_velocity = 0.0
-4:8/0/physics_layer_1/linear_velocity = Vector2(0, 0)
-4:8/0/physics_layer_1/angular_velocity = 0.0
-4:8/0/physics_layer_2/linear_velocity = Vector2(0, 0)
-4:8/0/physics_layer_2/angular_velocity = 0.0
-4:8/0/physics_layer_3/linear_velocity = Vector2(0, 0)
-4:8/0/physics_layer_3/angular_velocity = 0.0
-4:8/0/physics_layer_3/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 6.25, -8, 6.125)
 5:8/0 = 0
 5:8/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 5:8/0/physics_layer_0/angular_velocity = 0.0
@@ -1089,6 +1070,30 @@ texture = ExtResource("1_buh2i")
 4:4/0/physics_layer_2/angular_velocity = 0.0
 4:4/0/physics_layer_3/linear_velocity = Vector2(0, 0)
 4:4/0/physics_layer_3/angular_velocity = 0.0
+4:8/0 = 0
+4:8/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:8/0/physics_layer_0/angular_velocity = 0.0
+4:8/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+4:8/0/physics_layer_1/angular_velocity = 0.0
+4:8/0/physics_layer_2/linear_velocity = Vector2(0, 0)
+4:8/0/physics_layer_2/angular_velocity = 0.0
+4:8/0/physics_layer_3/linear_velocity = Vector2(0, 0)
+4:8/0/physics_layer_3/angular_velocity = 0.0
+4:8/0/physics_layer_3/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 6.25, -8, 6.125)
+4:7/0 = 0
+4:7/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:7/0/physics_layer_0/angular_velocity = 0.0
+4:7/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+4:7/0/physics_layer_1/angular_velocity = 0.0
+4:7/0/physics_layer_2/linear_velocity = Vector2(0, 0)
+4:7/0/physics_layer_2/angular_velocity = 0.0
+4:7/0/physics_layer_3/linear_velocity = Vector2(0, 0)
+4:7/0/physics_layer_3/angular_velocity = 0.0
+4:7/0/physics_layer_3/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jlpr5"]
+resource_name = "Objects"
+scenes/2/scene = ExtResource("2_djkfk")
 
 [resource]
 physics_layer_0/collision_layer = 1
@@ -1096,3 +1101,4 @@ physics_layer_1/collision_layer = 2
 physics_layer_2/collision_layer = 4
 physics_layer_3/collision_layer = 8
 sources/0 = SubResource("TileSetAtlasSource_7n7o6")
+sources/1 = SubResource("TileSetScenesCollectionSource_jlpr5")

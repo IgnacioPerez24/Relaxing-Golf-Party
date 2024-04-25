@@ -5,11 +5,6 @@ var _is_mouse_down := false
 @onready var _ball = $Ball
 var _mouse_down_position = null
 
-func _ready():
-	pass
-
-func _process(delta):
-	pass 
 	
 func _input(event):
 	if event is InputEventMouseButton:
@@ -58,7 +53,7 @@ func _mouse_released():
 			var direction = (end_point - _mouse_down_position).normalized()
 			end_point = _mouse_down_position + direction * 100
 			
-		var forceX = (end_point.x - _mouse_down_position.x) * 2
-		var forceY = (end_point.y - _mouse_down_position.y) * 2
+		var forceX = (end_point.x - _mouse_down_position.x) * _ball.movement_factor
+		var forceY = (end_point.y - _mouse_down_position.y) * _ball.movement_factor
 		
 		_ball.apply_impulse(Vector2(forceX,forceY))

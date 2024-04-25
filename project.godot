@@ -22,3 +22,14 @@ mouse_cursor/custom_image="res://Cursors/Pointer_Default.png"
 [dotnet]
 
 project/assembly_name="Golf-UCH"
+
+[layer_names]
+
+2d_physics/layer_1="Scenario"
+2d_physics/layer_2="Hole"
+2d_physics/layer_3="Whater"
+2d_physics/layer_4="Sand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
