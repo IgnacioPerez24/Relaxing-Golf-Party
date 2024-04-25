@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cja2e6747s3n6"
-path="res://.godot/imported/Ball-Blue.png-40f90a46e4c4713332d205cc9a6b6d26.ctex"
+uid="uid://bb48y1y23h811"
+path="res://.godot/imported/Ball-Red.png-77bfbcefeaae769d7491d4aaee836633.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Objects/Ball/Ball-Blue.png"
-dest_files=["res://.godot/imported/Ball-Blue.png-40f90a46e4c4713332d205cc9a6b6d26.ctex"]
+source_file="res://Sprites/Ball Sprites/Ball-Red.png"
+dest_files=["res://.godot/imported/Ball-Red.png-77bfbcefeaae769d7491d4aaee836633.ctex"]
 
 [params]
 

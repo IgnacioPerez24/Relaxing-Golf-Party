@@ -11,13 +11,10 @@ config_version=5
 [application]
 
 config/name="Golf-UCH"
+run/main_scene="res://Scenes/level_0.tscn"
 config/features=PackedStringArray("4.1", "Forward Plus")
 config/icon="res://icon.svg"
 
 [dotnet]
 
 project/assembly_name="Golf-UCH"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg")
