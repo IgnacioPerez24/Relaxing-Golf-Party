@@ -15,6 +15,10 @@ run/main_scene="res://Scenes/level_0.tscn"
 config/features=PackedStringArray("4.1", "Forward Plus")
 config/icon="res://icon.svg"
 
+[display]
+
+mouse_cursor/custom_image="res://Cursors/Pointer_Default.png"
+
 [dotnet]
 
 project/assembly_name="Golf-UCH"

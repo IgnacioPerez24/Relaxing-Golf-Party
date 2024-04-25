@@ -15,3 +15,7 @@ func _process(delta):
 
 func is_moving():
 	return get_linear_velocity().length() > MOVEMENT_THRESHOLD
+
+
+func _on_body_shape_entered(body_rid, body, body_shape_index, local_shape_index):
+	pass # Replace with function body.

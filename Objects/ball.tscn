@@ -11,6 +11,7 @@ bounce = 1.0
 radius = 2.0
 
 [node name="Ball" type="RigidBody2D"]
+mass = 0.75
 physics_material_override = SubResource("PhysicsMaterial_fx84q")
 gravity_scale = 0.0
 linear_damp = 1.0
@@ -39,3 +40,5 @@ scale_amount_max = 4.0
 color = Color(0.905882, 0.929412, 0.611765, 0.32549)
 hue_variation_min = 0.26
 hue_variation_max = 0.26
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
