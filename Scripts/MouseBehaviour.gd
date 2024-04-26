@@ -4,7 +4,7 @@ var _mouse_position = null
 var _is_mouse_down := false
 @onready var _ball = $Ball
 var _mouse_down_position = null
-
+var _player_list : Node2D
 	
 func _input(event):
 	if event is InputEventMouseButton:
