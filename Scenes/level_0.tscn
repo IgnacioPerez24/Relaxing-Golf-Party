@@ -40,18 +40,22 @@ zoom = Vector2(4.445, 4.445)
 
 [node name="Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
+_available = null
 _player_color = 1
 
 [node name="Player2" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
+_available = null
 _player_color = 2
 
 [node name="Player3" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
+_available = null
 _player_color = 3
 
 [node name="Player4" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
+_available = null
 _player_color = 4
 
 [node name="Level Manager" type="Node" parent="."]

@@ -4,3 +4,5 @@
 
 [node name="Player" type="Node2D"]
 script = ExtResource("1_8dn6q")
+_available = null
+_player_color = null

@@ -37,6 +37,23 @@ func _ready():
 func _process(delta):
 	if _available and not _was_available:
 		Activate()
+		match _player_color:
+		color.Red:
+			Input.set_custom_mouse_cursor(_red_pointer)
+			_ball_non_instance = _red_Ball
+		color.Blue:
+			Input.set_custom_mouse_cursor(_blue_pointer)
+			_ball_non_instance = _blue_Ball
+		color.Green:
+			Input.set_custom_mouse_cursor(_green_pointer)
+			_ball_non_instance = _green_Ball
+		color.Purple:
+			Input.set_custom_mouse_cursor(_purple_pointer)
+			_ball_non_instance = _purple_Ball
+		color.None:
+			Input.set_custom_mouse_cursor(_default_pointer)
+			_ball_non_instance = _default_Ball
+		
 
 func Activate():
 	_was_available = true
@@ -66,10 +83,10 @@ func _input(event):
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.is_pressed():
 				_is_mouse_down = true;
-				_mouse_down_position = get_local_mouse_position()
 			else: 
 				_is_mouse_down = false;
 				_mouse_released()
+				
 	if event is InputEventMouseMotion and _is_mouse_down:
 		_mouse_position = get_local_mouse_position()
 	else:
@@ -78,14 +95,14 @@ func _input(event):
 	
 func _draw():
 	if _available:
-		if _mouse_position != null and _mouse_position != _mouse_down_position:
+		if _mouse_position != null:
 			var end_point = _mouse_position
-			var distance = _mouse_down_position.distance_to(end_point)
+			var distance = _ball.position.distance_to(end_point)
 			var color
 			
 			if distance > 100:
 				var direction = (end_point - _ball.position).normalized()
-				end_point = _mouse_down_position + direction * 100
+				end_point = _ball.position + direction * 100
 				
 			if distance < 25:
 				color = Color.YELLOW
@@ -97,20 +114,21 @@ func _draw():
 				color = Color.RED
 			
 			if !_ball.is_moving():
-				draw_line(_mouse_down_position, end_point, color, 2)
+				draw_line(_ball.position, end_point, color, 2)
 			end_point = _mouse_position
 
 func _mouse_released():
-	if _available:
-		if _mouse_position != null and !_ball.is_moving():
+	if _available and _mouse_position != null:
+		if _ball != null and !_ball.is_moving():
 			var end_point = _mouse_position
 			var distance = _ball.position.distance_to(end_point)
 			
 			if distance > 50:
-				var direction = (end_point - _mouse_down_position).normalized()
-				end_point = _mouse_down_position + direction * 100
+				var direction = (end_point - _ball.position).normalized()
+				end_point = _ball.position + direction * 100
 				
-			var forceX = (end_point.x - _mouse_down_position.x) * _ball.movement_factor
-			var forceY = (end_point.y - _mouse_down_position.y) * _ball.movement_factor
+			var forceX = (end_point.x - _ball.position.x) * _ball.movement_factor
+			var forceY = (end_point.y - _ball.position.y) * _ball.movement_factor
 			
 			_ball.apply_impulse(Vector2(forceX,forceY))
+			GameManager._change_player()
