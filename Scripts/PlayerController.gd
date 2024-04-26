@@ -1,4 +1,5 @@
 extends Node2D
+class_name Player
 
 enum color {None, Red, Blue, Green, Purple}
 @export var _available : bool
@@ -11,6 +12,7 @@ var _is_mouse_down := false
 var _mouse_down_position = null
 var _player_list : Node2D
 var _mouse_pointer
+var _was_available : bool
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -24,14 +26,20 @@ var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 
+func _add_player_to_list():
+	GameManager._player_list.append($".")
+
 func _ready():
-	if _available:
-		Activate()
+	GameManager.GameInitialized.connect(_add_player_to_list)
+	if !_available:
+		pass
 
 func _process(delta):
-	pass
+	if _available and not _was_available:
+		Activate()
 
 func Activate():
+	_was_available = true
 	match _player_color:
 		color.Red:
 			Input.set_custom_mouse_cursor(_red_pointer)
@@ -69,38 +77,40 @@ func _input(event):
 	queue_redraw()
 	
 func _draw():
-	if _mouse_position != null and _mouse_position != _mouse_down_position:
-		var end_point = _mouse_position
-		var distance = _mouse_down_position.distance_to(end_point)
-		var color
-		
-		if distance > 100:
-			var direction = (end_point - _ball.position).normalized()
-			end_point = _mouse_down_position + direction * 100
+	if _available:
+		if _mouse_position != null and _mouse_position != _mouse_down_position:
+			var end_point = _mouse_position
+			var distance = _mouse_down_position.distance_to(end_point)
+			var color
 			
-		if distance < 25:
-			color = Color.YELLOW
-		elif distance < 50:
-			color = Color.ORANGE
-		elif distance < 75:
-			color = Color.ORANGE_RED
-		else:
-			color = Color.RED
-		
-		if !_ball.is_moving():
-			draw_line(_mouse_down_position, end_point, color, 2)
-		end_point = _mouse_position
+			if distance > 100:
+				var direction = (end_point - _ball.position).normalized()
+				end_point = _mouse_down_position + direction * 100
+				
+			if distance < 25:
+				color = Color.YELLOW
+			elif distance < 50:
+				color = Color.ORANGE
+			elif distance < 75:
+				color = Color.ORANGE_RED
+			else:
+				color = Color.RED
+			
+			if !_ball.is_moving():
+				draw_line(_mouse_down_position, end_point, color, 2)
+			end_point = _mouse_position
 
 func _mouse_released():
-	if _mouse_position != null and !_ball.is_moving():
-		var end_point = _mouse_position
-		var distance = _ball.position.distance_to(end_point)
-		
-		if distance > 50:
-			var direction = (end_point - _mouse_down_position).normalized()
-			end_point = _mouse_down_position + direction * 100
+	if _available:
+		if _mouse_position != null and !_ball.is_moving():
+			var end_point = _mouse_position
+			var distance = _ball.position.distance_to(end_point)
 			
-		var forceX = (end_point.x - _mouse_down_position.x) * _ball.movement_factor
-		var forceY = (end_point.y - _mouse_down_position.y) * _ball.movement_factor
-		
-		_ball.apply_impulse(Vector2(forceX,forceY))
+			if distance > 50:
+				var direction = (end_point - _mouse_down_position).normalized()
+				end_point = _mouse_down_position + direction * 100
+				
+			var forceX = (end_point.x - _mouse_down_position.x) * _ball.movement_factor
+			var forceY = (end_point.y - _mouse_down_position.y) * _ball.movement_factor
+			
+			_ball.apply_impulse(Vector2(forceX,forceY))

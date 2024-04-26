@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=4 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
-[ext_resource type="PackedScene" uid="uid://bs4n55if3ljxl" path="res://Players/Red_Player.tscn" id="2_2mtnp"]
+[ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
+[ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -37,7 +38,21 @@ layer_3/tile_data = PackedInt32Array()
 position = Vector2(8, -40)
 zoom = Vector2(4.445, 4.445)
 
-[node name="Red_Player" parent="." instance=ExtResource("2_2mtnp")]
-position = Vector2(-33, -39)
-_available = true
+[node name="Player" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
+_player_color = 1
+
+[node name="Player2" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
 _player_color = 2
+
+[node name="Player3" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
+_player_color = 3
+
+[node name="Player4" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
+_player_color = 4
+
+[node name="Level Manager" type="Node" parent="."]
+script = ExtResource("3_t8bmh")

@@ -1,9 +1,5 @@
 extends RigidBody2D
-
-const LAYER_TERRAIN = 0
-const LAYER_HOLE = 1
-const LAYER_WATER = 2
-const LAYER_SAND = 3
+class_name Ball
 
 const MOVEMENT_THRESHOLD = 1.2
 const MOVEMENT_FACTOR_GRASS = 2.0
@@ -40,4 +36,3 @@ func _round_end():
 	rotation_degrees = 0
 	global_position = finish_position
 	$AnimatedSprite2D.play("Win",1)
-
