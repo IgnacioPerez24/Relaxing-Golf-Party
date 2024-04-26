@@ -32,27 +32,6 @@ func _process(delta):
 func is_moving():
 	return get_linear_velocity().length() > MOVEMENT_THRESHOLD
 
-
-func _on_body_shape_entered(body_rid, body, body_shape_index, local_shape_index):
-	
-	
-	if body is TileMap:
-		var tile_coordinatess = body.get_coords_for_body_rid(body_rid)
-
-		for layer_index in body.get_layers_count():
-			if layer_index < LAYER_HOLE or layer_index > LAYER_SAND:
-					continue
-			var tile_data = body.get_cell_tile_data(layer_index, tile_coordinatess)
-
-			if not (tile_data is TileData):
-				continue
-			else:
-				if layer_index == LAYER_HOLE:
-					_round_end()
-				elif layer_index == LAYER_SAND:
-					movement_factor = MOVEMENT_FACTOR_SAND
-				print_debug("collided with tile in layer %d" % layer_index)
-
 func _round_end():
 	print("Round Ended")
 	sleeping = true

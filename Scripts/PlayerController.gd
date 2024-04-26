@@ -1,0 +1,89 @@
+extends Node2D
+
+enum color {None, Red, Blue, Green, Purple}
+@export var _available : bool
+@export var _player_color : color
+
+var _ball : RigidBody2D
+var _mouse_position = null
+var _is_mouse_down := false
+var _mouse_down_position = null
+var _player_list : Node2D
+var _mouse_pointer
+
+var _red_pointer = load("res://Cursors/Pointer_Red.png")
+var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
+var _green_pointer = load("res://Cursors/Pointer_Green.png")
+var _purple_pointer = load("res://Cursors/Pointer_Purple.png")
+var _default_pointer = load("res://Cursors/Pointer_Default.png")
+
+func _process(delta):
+	if _available:
+		Activate()
+
+func Activate():
+	match _player_color:
+		color.Red:
+			Input.set_custom_mouse_cursor(_red_pointer)
+		color.Blue:
+			Input.set_custom_mouse_cursor(_blue_pointer)
+		color.Green:
+			Input.set_custom_mouse_cursor(_green_pointer)
+		color.Purple:
+			Input.set_custom_mouse_cursor(_purple_pointer)
+		color.None:
+			Input.set_custom_mouse_cursor(_default_pointer)
+
+
+	
+func _input(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.is_pressed():
+				_is_mouse_down = true;
+				_mouse_down_position = get_local_mouse_position()
+			else: 
+				_is_mouse_down = false;
+				_mouse_released()
+	if event is InputEventMouseMotion and _is_mouse_down:
+		_mouse_position = get_local_mouse_position()
+	else:
+		_mouse_position = null
+	queue_redraw()
+	
+func _draw():
+	if _mouse_position != null and _mouse_position != _mouse_down_position:
+		var end_point = _mouse_position
+		var distance = _mouse_down_position.distance_to(end_point)
+		var color
+		
+		if distance > 100:
+			var direction = (end_point - _ball.position).normalized()
+			end_point = _mouse_down_position + direction * 100
+			
+		if distance < 25:
+			color = Color.YELLOW
+		elif distance < 50:
+			color = Color.ORANGE
+		elif distance < 75:
+			color = Color.ORANGE_RED
+		else:
+			color = Color.RED
+		
+		if !_ball.is_moving():
+			draw_line(_mouse_down_position, end_point, color, 2)
+		end_point = _mouse_position
+
+func _mouse_released():
+	if _mouse_position != null and !_ball.is_moving():
+		var end_point = _mouse_position
+		var distance = _ball.position.distance_to(end_point)
+		
+		if distance > 50:
+			var direction = (end_point - _mouse_down_position).normalized()
+			end_point = _mouse_down_position + direction * 100
+			
+		var forceX = (end_point.x - _mouse_down_position.x) * _ball.movement_factor
+		var forceY = (end_point.y - _mouse_down_position.y) * _ball.movement_factor
+		
+		_ball.apply_impulse(Vector2(forceX,forceY))

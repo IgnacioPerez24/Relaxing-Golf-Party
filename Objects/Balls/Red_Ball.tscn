@@ -1,0 +1,84 @@
+[gd_scene load_steps=11 format=3 uid="uid://j3npfiu8drnt"]
+
+[ext_resource type="Script" path="res://Scripts/ball.gd" id="1_qahl6"]
+[ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_6d2bc"]
+[ext_resource type="Texture2D" uid="uid://pdvs0b4yoivw" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-1.png" id="3_palll"]
+[ext_resource type="Texture2D" uid="uid://c8yc55pkq4dw2" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-2.png" id="4_75fo8"]
+[ext_resource type="Texture2D" uid="uid://b3hj6jefatpil" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-3.png" id="5_4coud"]
+[ext_resource type="Texture2D" uid="uid://vutn8w0ytrjk" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-4.png" id="6_25xci"]
+[ext_resource type="Texture2D" uid="uid://cwrdqsviwl68" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-5.png" id="7_65lxe"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fx84q"]
+friction = 0.15
+bounce = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_agdae"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6d2bc")
+}],
+"loop": true,
+"name": &"End",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_palll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_75fo8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4coud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_25xci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_65lxe")
+}],
+"loop": true,
+"name": &"Win",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ncs8r"]
+radius = 2.0
+
+[node name="Red_Ball" type="RigidBody2D" groups=["Player_Ball"]]
+mass = 0.75
+physics_material_override = SubResource("PhysicsMaterial_fx84q")
+gravity_scale = 0.0
+max_contacts_reported = 1
+contact_monitor = true
+linear_damp = 1.0
+script = ExtResource("1_qahl6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_agdae")
+animation = &"Win"
+speed_scale = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ncs8r")
+
+[node name="Can Moove Particle" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.3
+one_shot = true
+speed_scale = 0.35
+local_coords = true
+emission_shape = 4
+emission_points = PackedVector2Array()
+emission_colors = PackedColorArray()
+gravity = Vector2(0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+color = Color(0.905882, 0.929412, 0.611765, 0.32549)
+hue_variation_min = 0.26
+hue_variation_max = 0.26
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

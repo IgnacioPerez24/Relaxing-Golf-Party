@@ -1091,9 +1091,9 @@ texture = ExtResource("1_buh2i")
 4:7/0/physics_layer_3/angular_velocity = 0.0
 4:7/0/physics_layer_3/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jlpr5"]
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ern0f"]
 resource_name = "Objects"
-scenes/2/scene = ExtResource("2_djkfk")
+scenes/1/scene = ExtResource("2_djkfk")
 
 [resource]
 physics_layer_0/collision_layer = 1
@@ -1101,4 +1101,4 @@ physics_layer_1/collision_layer = 2
 physics_layer_2/collision_layer = 4
 physics_layer_3/collision_layer = 8
 sources/0 = SubResource("TileSetAtlasSource_7n7o6")
-sources/1 = SubResource("TileSetScenesCollectionSource_jlpr5")
+sources/2 = SubResource("TileSetScenesCollectionSource_ern0f")
