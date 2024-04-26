@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
-[ext_resource type="PackedScene" uid="uid://bdlav3gwev2yf" path="res://Objects/Balls/Blue_Ball.tscn" id="2_qyoyi"]
+[ext_resource type="PackedScene" uid="uid://bs4n55if3ljxl" path="res://Players/Red_Player.tscn" id="2_2mtnp"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -37,7 +37,7 @@ layer_3/tile_data = PackedInt32Array()
 position = Vector2(8, -40)
 zoom = Vector2(4.445, 4.445)
 
-[node name="Red_Ball" parent="." instance=ExtResource("2_qyoyi")]
-position = Vector2(55, -39)
-
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]
+[node name="Red_Player" parent="." instance=ExtResource("2_2mtnp")]
+position = Vector2(-33, -39)
+_available = true
+_player_color = 2

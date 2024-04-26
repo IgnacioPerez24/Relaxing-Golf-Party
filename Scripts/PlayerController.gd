@@ -5,6 +5,7 @@ enum color {None, Red, Blue, Green, Purple}
 @export var _player_color : color
 
 var _ball : RigidBody2D
+var _ball_non_instance
 var _mouse_position = null
 var _is_mouse_down := false
 var _mouse_down_position = null
@@ -17,23 +18,39 @@ var _green_pointer = load("res://Cursors/Pointer_Green.png")
 var _purple_pointer = load("res://Cursors/Pointer_Purple.png")
 var _default_pointer = load("res://Cursors/Pointer_Default.png")
 
-func _process(delta):
+var _red_Ball = preload("res://Objects/Balls/Red_Ball.tscn")
+var _blue_Ball = preload("res://Objects/Balls/Blue_Ball.tscn")
+var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
+var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
+var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
+
+func _ready():
 	if _available:
 		Activate()
+
+func _process(delta):
+	pass
 
 func Activate():
 	match _player_color:
 		color.Red:
 			Input.set_custom_mouse_cursor(_red_pointer)
+			_ball_non_instance = _red_Ball
 		color.Blue:
 			Input.set_custom_mouse_cursor(_blue_pointer)
+			_ball_non_instance = _blue_Ball
 		color.Green:
 			Input.set_custom_mouse_cursor(_green_pointer)
+			_ball_non_instance = _green_Ball
 		color.Purple:
 			Input.set_custom_mouse_cursor(_purple_pointer)
+			_ball_non_instance = _purple_Ball
 		color.None:
 			Input.set_custom_mouse_cursor(_default_pointer)
-
+			_ball_non_instance = _default_Ball
+		
+	_ball = _ball_non_instance.instantiate()
+	$".".add_child(_ball)
 
 	
 func _input(event):

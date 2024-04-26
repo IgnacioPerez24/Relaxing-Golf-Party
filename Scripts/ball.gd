@@ -38,6 +38,6 @@ func _round_end():
 	rotation = 0
 	lock_rotation = true
 	rotation_degrees = 0
-	position = finish_position
+	global_position = finish_position
 	$AnimatedSprite2D.play("Win",1)
 
