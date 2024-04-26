@@ -37,22 +37,6 @@ func _ready():
 func _process(delta):
 	if _available and not _was_available:
 		Activate()
-		match _player_color:
-		color.Red:
-			Input.set_custom_mouse_cursor(_red_pointer)
-			_ball_non_instance = _red_Ball
-		color.Blue:
-			Input.set_custom_mouse_cursor(_blue_pointer)
-			_ball_non_instance = _blue_Ball
-		color.Green:
-			Input.set_custom_mouse_cursor(_green_pointer)
-			_ball_non_instance = _green_Ball
-		color.Purple:
-			Input.set_custom_mouse_cursor(_purple_pointer)
-			_ball_non_instance = _purple_Ball
-		color.None:
-			Input.set_custom_mouse_cursor(_default_pointer)
-			_ball_non_instance = _default_Ball
 		
 
 func Activate():
