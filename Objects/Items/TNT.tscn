@@ -51,7 +51,7 @@ animations = [{
 }]
 
 [node name="TNT" type="Area2D"]
-scale = Vector2(0.985608, 1)
+z_index = -1
 script = ExtResource("1_ygh46")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -64,8 +64,7 @@ wait_time = 0.1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-scale = Vector2(0.99373, 1.0111)
 sprite_frames = SubResource("SpriteFrames_bjls8")
-speed_scale = 4.0
+speed_scale = 2.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
