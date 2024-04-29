@@ -2,6 +2,7 @@ extends Node2D
 class_name Player
 
 enum color {None, Red, Blue, Green, Purple}
+
 @export var _available : bool
 @export var _player_color : color
 
@@ -13,6 +14,7 @@ var _mouse_down_position = null
 var _player_list : Node2D
 var _mouse_pointer
 var _was_available : bool
+var _has_ended : bool = false
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -26,18 +28,36 @@ var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 
+
 func _add_player_to_list():
 	GameManager._player_list.append($".")
 
+
 func _ready():
 	GameManager.GameInitialized.connect(_add_player_to_list)
-	if !_available:
+	if not _available:
 		pass
+
 
 func _process(delta):
 	if _available and not _was_available:
 		Activate()
+	if _ball != null and _ball.finish:
+		_has_ended = true
 		
+func _change_mouse_color():
+	match _player_color:
+		color.Red:
+			Input.set_custom_mouse_cursor(_red_pointer)
+		color.Blue:
+			Input.set_custom_mouse_cursor(_blue_pointer)
+		color.Green:
+			Input.set_custom_mouse_cursor(_green_pointer)
+		color.Purple:
+			Input.set_custom_mouse_cursor(_purple_pointer)
+		color.None:
+			Input.set_custom_mouse_cursor(_default_pointer)
+
 
 func Activate():
 	_was_available = true
@@ -61,7 +81,7 @@ func Activate():
 	_ball = _ball_non_instance.instantiate()
 	$".".add_child(_ball)
 
-	
+
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -71,15 +91,16 @@ func _input(event):
 				_is_mouse_down = false;
 				_mouse_released()
 				
-	if event is InputEventMouseMotion and _is_mouse_down:
+	if _is_mouse_down:
 		_mouse_position = get_local_mouse_position()
 	else:
 		_mouse_position = null
 	queue_redraw()
-	
+
+
 func _draw():
 	if _available:
-		if _mouse_position != null:
+		if _mouse_position != null and _ball != null:
 			var end_point = _mouse_position
 			var distance = _ball.position.distance_to(end_point)
 			var color
@@ -97,13 +118,16 @@ func _draw():
 			else:
 				color = Color.RED
 			
-			if !_ball.is_moving():
+			if not _ball.is_moving():
 				draw_line(_ball.position, end_point, color, 2)
 			end_point = _mouse_position
+		if _ball == null:
+			print ($".".name + "null Ball")
+
 
 func _mouse_released():
 	if _available and _mouse_position != null:
-		if _ball != null and !_ball.is_moving():
+		if _ball != null and not _ball.is_moving():
 			var end_point = _mouse_position
 			var distance = _ball.position.distance_to(end_point)
 			
@@ -115,4 +139,7 @@ func _mouse_released():
 			var forceY = (end_point.y - _ball.position.y) * _ball.movement_factor
 			
 			_ball.apply_impulse(Vector2(forceX,forceY))
+			_ball._shoot_number += 1
+			await get_tree().create_timer(1).timeout
 			GameManager._change_player()
+			

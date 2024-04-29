@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=5 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
+[ext_resource type="PackedScene" uid="uid://22i2k1f8xgt1" path="res://Objects/Items/TNT.tscn" id="4_et5wl"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -38,25 +39,25 @@ layer_3/tile_data = PackedInt32Array()
 position = Vector2(8, -40)
 zoom = Vector2(4.445, 4.445)
 
-[node name="Player" parent="." instance=ExtResource("2_vjiqp")]
+[node name="Red Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 1
 
-[node name="Player2" parent="." instance=ExtResource("2_vjiqp")]
+[node name="Blue Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 2
 
-[node name="Player3" parent="." instance=ExtResource("2_vjiqp")]
+[node name="Green Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 3
 
-[node name="Player4" parent="." instance=ExtResource("2_vjiqp")]
+[node name="Purple Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 4
 
 [node name="Level Manager" type="Node" parent="."]
 script = ExtResource("3_t8bmh")
+
+[node name="TNT" parent="." instance=ExtResource("4_et5wl")]
+position = Vector2(9, -56)
+scale = Vector2(0.823446, 0.823446)
