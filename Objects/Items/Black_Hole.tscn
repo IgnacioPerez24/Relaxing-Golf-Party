@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://cllt1illilwve"]
+
+[ext_resource type="Script" path="res://Scripts/Black_Hole.gd" id="1_pfhur"]
+[ext_resource type="Texture2D" uid="uid://bceip0r5lkm1p" path="res://Sprites/Items/Black Hole/Black_Hole1.png" id="2_lmduw"]
+[ext_resource type="Texture2D" uid="uid://dtu2q1ioy583w" path="res://Sprites/Items/Black Hole/Black_Hole2.png" id="3_6lmt1"]
+[ext_resource type="Texture2D" uid="uid://cfh8ledjou5fm" path="res://Sprites/Items/Black Hole/Black_Hole3.png" id="4_536ng"]
+[ext_resource type="Texture2D" uid="uid://cheb2x44rqbxc" path="res://Sprites/Items/Black Hole/Black_Hole4.png" id="5_d2cev"]
+[ext_resource type="Texture2D" uid="uid://8t47dt2hd3cw" path="res://Sprites/Items/Black Hole/Black_Hole5.png" id="6_6380k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fv3lk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oeqqy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lmduw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6lmt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_536ng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d2cev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6380k")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Black_Hole" type="Area2D"]
+script = ExtResource("1_pfhur")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.737067, 0.718693)
+shape = SubResource("CircleShape2D_fv3lk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_oeqqy")
+frame_progress = 0.593322
+speed_scale = 1.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

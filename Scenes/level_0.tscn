@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=6 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
 [ext_resource type="PackedScene" uid="uid://22i2k1f8xgt1" path="res://Objects/Items/TNT.tscn" id="4_et5wl"]
+[ext_resource type="PackedScene" uid="uid://cllt1illilwve" path="res://Objects/Items/Black_Hole.tscn" id="5_gwwqb"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -72,3 +73,6 @@ position = Vector2(104, -21)
 
 [node name="TNT5" parent="." instance=ExtResource("4_et5wl")]
 position = Vector2(104, -5)
+
+[node name="Black_Hole" parent="." instance=ExtResource("5_gwwqb")]
+position = Vector2(20, -40)

@@ -6,12 +6,13 @@ func _physics_process(delta):
 
 
 func _on_body_entered(body):
-	
-	print(body.name + "entered")
-	for o in get_overlapping_bodies():
-		var force = (o.global_position - global_position).normalized()
-		force *= 200
-		o.apply_central_impulse(force)
+	if body is Ball:
 		
-	$AnimatedSprite2D.play("Explosion")
+		print(body.name + "entered")
+		for o in get_overlapping_bodies():
+			var force = (o.global_position - global_position).normalized()
+			force *= 200
+			o.apply_central_impulse(force)
+		
+		$AnimatedSprite2D.play("Explosion")
 	
