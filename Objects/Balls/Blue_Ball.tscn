@@ -1,5 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=13 format=3 uid="uid://bdlav3gwev2yf"]
 
+[ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_igil6"]
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_y03uf"]
 [ext_resource type="Texture2D" uid="uid://duv6agg5cqls0" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-1.png" id="3_ocrvh"]
@@ -7,10 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dgrfwbow7cv0o" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-3.png" id="5_if05n"]
 [ext_resource type="Texture2D" uid="uid://yepn7rfmj1o7" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-4.png" id="6_67slu"]
 [ext_resource type="Texture2D" uid="uid://chrr63s7sjx7u" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-5.png" id="7_ml54b"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fx84q"]
-friction = 0.15
-bounce = 1.0
+[ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="9_57cs3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_agdae"]
 animations = [{
@@ -46,9 +44,13 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncs8r"]
 radius = 2.0
 
+[sub_resource type="Curve" id="Curve_5so0b"]
+_data = [Vector2(0, 0.168421), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
 [node name="Blue_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 mass = 0.75
-physics_material_override = SubResource("PhysicsMaterial_fx84q")
+physics_material_override = ExtResource("1_igil6")
 gravity_scale = 0.0
 max_contacts_reported = 1
 contact_monitor = true
@@ -76,5 +78,10 @@ scale_amount_max = 4.0
 color = Color(0.905882, 0.929412, 0.611765, 0.32549)
 hue_variation_min = 0.26
 hue_variation_max = 0.26
+
+[node name="Trail" type="Line2D" parent="."]
+width_curve = SubResource("Curve_5so0b")
+default_color = Color(1, 1, 1, 0.466667)
+script = ExtResource("9_57cs3")
 
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

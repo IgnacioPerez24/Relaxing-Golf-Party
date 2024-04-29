@@ -12,7 +12,7 @@ var finish : bool = false
 var _shoot_number : int = 0
 
 func _ready():
-	movement_factor = MOVEMENT_THRESHOLD
+	movement_factor = MOVEMENT_FACTOR_GRASS
 
 func _process(delta):
 	if !is_moving() and _shoot_number != 1:

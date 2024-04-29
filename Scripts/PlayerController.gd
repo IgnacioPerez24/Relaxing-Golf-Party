@@ -10,8 +10,6 @@ var _ball : RigidBody2D
 var _ball_non_instance
 var _mouse_position = null
 var _is_mouse_down := false
-var _mouse_down_position = null
-var _player_list : Node2D
 var _mouse_pointer
 var _was_available : bool
 var _has_ended : bool = false
