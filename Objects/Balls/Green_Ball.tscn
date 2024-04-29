@@ -86,6 +86,7 @@ hue_variation_max = 0.26
 [node name="Trail" type="Line2D" parent="."]
 width_curve = SubResource("Curve_gxg7f")
 default_color = Color(1, 1, 1, 0.466667)
+antialiased = true
 script = ExtResource("9_gwdoj")
 
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

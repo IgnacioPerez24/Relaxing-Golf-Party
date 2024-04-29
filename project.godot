@@ -21,6 +21,7 @@ GameManager="*res://Scripts/GameManager.gd"
 
 [display]
 
+window/vsync/vsync_mode=0
 mouse_cursor/custom_image="res://Cursors/Pointer_Default.png"
 
 [dotnet]
@@ -44,4 +45,5 @@ Player_Change={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
