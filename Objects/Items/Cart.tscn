@@ -1,19 +1,26 @@
 [gd_scene load_steps=4 format=3 uid="uid://282aou808lb7"]
 
-[ext_resource type="Texture2D" uid="uid://dlf6g6qdw6816" path="res://Sprites/cart.png" id="1_1x5rp"]
 [ext_resource type="Script" path="res://Scripts/Cart.gd" id="1_ohxfk"]
+[ext_resource type="Texture2D" uid="uid://di0xqrfrs3tge" path="res://Sprites/cart_borderless2.png" id="2_nhdbu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_imiuu"]
 size = Vector2(14, 14)
 
 [node name="Cart" type="AnimatableBody2D"]
 texture_filter = 1
-constant_linear_velocity = Vector2(5, 5)
 script = ExtResource("1_ohxfk")
+offset = Vector2(0, 0)
+duration = 0.0
 
 [node name="Cart" type="Sprite2D" parent="."]
-texture = ExtResource("1_1x5rp")
+texture = ExtResource("2_nhdbu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_imiuu")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, 8)
+
+[node name="RayCast2D2" type="RayCast2D" parent="."]
+target_position = Vector2(0, -10)

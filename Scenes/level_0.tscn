@@ -69,3 +69,5 @@ position = Vector2(20, -40)
 [node name="Cart" parent="." instance=ExtResource("6_qwmt6")]
 position = Vector2(-1, -79)
 rotation = 1.57093
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]
