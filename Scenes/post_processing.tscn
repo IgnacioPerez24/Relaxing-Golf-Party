@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkwbrf02xjrdk"]
+
+[ext_resource type="Shader" path="res://Shaders/vhs.gdshader" id="1_u274p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fa4t8"]
+shader = ExtResource("1_u274p")
+shader_parameter/r_displacement = Vector2(7.82, 7.415)
+shader_parameter/g_displacement = Vector2(0, 0)
+shader_parameter/b_displacement = Vector2(1.36, 4.585)
+shader_parameter/height = 0.7
+shader_parameter/width = 0.5
+shader_parameter/fade = 0.7
+
+[node name="Post Processing" type="CanvasLayer"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_fa4t8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="."]

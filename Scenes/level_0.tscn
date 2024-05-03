@@ -1,11 +1,13 @@
-[gd_scene load_steps=7 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=9 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
 [ext_resource type="PackedScene" uid="uid://22i2k1f8xgt1" path="res://Objects/Items/TNT.tscn" id="4_et5wl"]
 [ext_resource type="PackedScene" uid="uid://cllt1illilwve" path="res://Objects/Items/Black_Hole.tscn" id="5_gwwqb"]
-[ext_resource type="PackedScene" uid="uid://282aou808lb7" path="res://Objects/Items/Cart.tscn" id="6_qwmt6"]
+[ext_resource type="PackedScene" uid="uid://dkwbrf02xjrdk" path="res://Scenes/post_processing.tscn" id="7_1p0yk"]
+[ext_resource type="PackedScene" uid="uid://wcdy5wjohw6y" path="res://Objects/Items/Boxing_Glove.tscn" id="8_jkj7e"]
+[ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="8_uxgn6"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -66,6 +68,13 @@ position = Vector2(20, -62)
 [node name="Black_Hole" parent="." instance=ExtResource("5_gwwqb")]
 position = Vector2(20, -40)
 
-[node name="Cart" parent="." instance=ExtResource("6_qwmt6")]
-position = Vector2(-1, -79)
-rotation = 1.57093
+[node name="Post Processing" parent="." instance=ExtResource("7_1p0yk")]
+visible = false
+
+[node name="Path_Cart" parent="." instance=ExtResource("8_uxgn6")]
+position = Vector2(3, -19)
+rotation = 0.000605143
+
+[node name="Boxing_Glove" parent="." instance=ExtResource("8_jkj7e")]
+position = Vector2(-7, -90)
+rotation = -1.5708
