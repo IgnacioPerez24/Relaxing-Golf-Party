@@ -26,6 +26,11 @@ var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 
+var _tnt_object = preload("res://Objects/Items/TNT.tscn")
+var _kart_object = preload("res://Objects/Items/Path_Cart.tscn")
+var _boxing_glove_object = preload("res://Objects/Items/Boxing_Glove.tscn")
+var _black_hole_object = preload("res://Objects/Items/Black_Hole.tscn")
+
 
 func _add_player_to_list():
 	GameManager._player_list.append($".")
@@ -42,7 +47,6 @@ func _process(delta):
 		Activate()
 	if _ball != null and _ball.finish:
 		_has_ended = true
-		
 func _change_mouse_color():
 	match _player_color:
 		color.Red:
@@ -81,6 +85,30 @@ func Activate():
 
 
 func _input(event):
+	if event.is_action_pressed("Black Hole"):
+		var BoxInstance
+		BoxInstance = _black_hole_object.instantiate()
+		BoxInstance.position = get_global_mouse_position()
+		get_tree().get_root().add_child(BoxInstance)
+	
+	if event.is_action_pressed("Boxing"):
+		var BoxInstance
+		BoxInstance = _boxing_glove_object.instantiate()
+		BoxInstance.position = get_global_mouse_position()
+		get_tree().get_root().add_child(BoxInstance)
+	
+	if event.is_action_pressed("kart"):
+		var BoxInstance
+		BoxInstance = _kart_object.instantiate()
+		BoxInstance.position = get_global_mouse_position()
+		get_tree().get_root().add_child(BoxInstance)
+	
+	if event.is_action_pressed("Box"):
+		var BoxInstance
+		BoxInstance = _tnt_object.instantiate()
+		BoxInstance.position = get_global_mouse_position()
+		get_tree().get_root().add_child(BoxInstance)
+	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.is_pressed():
@@ -88,7 +116,6 @@ func _input(event):
 			else: 
 				_is_mouse_down = false;
 				_mouse_released()
-				
 	if _is_mouse_down:
 		_mouse_position = get_local_mouse_position()
 	else:
