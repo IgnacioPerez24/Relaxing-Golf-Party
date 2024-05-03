@@ -7,3 +7,6 @@ func _process(delta):
 func _on_body_entered(body):
 	if(body is Ball):
 		$"../AnimatedSprite2D".play("Punch")
+		var force = (body.global_position - global_position).normalized()
+		force *= 400
+		body.apply_central_impulse(force)
