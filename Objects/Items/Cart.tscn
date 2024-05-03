@@ -6,6 +6,7 @@
 size = Vector2(14, 14)
 
 [node name="Cart" type="CharacterBody2D"]
+z_index = -1
 texture_filter = 1
 
 [node name="Cart" type="Sprite2D" parent="."]
