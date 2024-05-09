@@ -26,7 +26,7 @@ var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 
-var _tnt_object = preload("res://Objects/Items/TNT.tscn")
+var _tnt_object = preload("res://Objects/Items/bomb.tscn")
 var _kart_object = preload("res://Objects/Items/Path_Cart.tscn")
 var _boxing_glove_object = preload("res://Objects/Items/Boxing_Glove.tscn")
 var _black_hole_object = preload("res://Objects/Items/Black_Hole.tscn")

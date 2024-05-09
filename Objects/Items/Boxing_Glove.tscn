@@ -36,22 +36,22 @@ size = Vector2(4, 7)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6eq2"]
 size = Vector2(14, 6)
 
-[node name="Boxing_Glove" type="Area2D"]
+[node name="Boxing_Glove" type="Area2D" groups=["Destructible_Object"]]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Destructible_Objects"]]
 position = Vector2(-12, -4)
 sprite_frames = SubResource("SpriteFrames_8dpiv")
 animation = &"Punch"
 speed_scale = 2.75
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." groups=["Destructible_Objects"]]
 position = Vector2(2, -0.5)
 shape = SubResource("RectangleShape2D_dcs6l")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Objects"]]
 script = ExtResource("4_ojijo")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Objects"]]
 position = Vector2(-7, -1)
 shape = SubResource("RectangleShape2D_o6eq2")
 

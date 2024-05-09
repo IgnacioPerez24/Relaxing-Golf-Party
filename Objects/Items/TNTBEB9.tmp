@@ -1,0 +1,70 @@
+[gd_scene load_steps=12 format=3 uid="uid://22i2k1f8xgt1"]
+
+[ext_resource type="Script" path="res://Scripts/Explosion.gd" id="1_ygh46"]
+[ext_resource type="Texture2D" uid="uid://cfc051f4eenus" path="res://Sprites/Items/TNT/Tnt_Nueva2.png" id="2_3uinf"]
+[ext_resource type="Texture2D" uid="uid://becdshvpqq2rr" path="res://Sprites/Items/TNT/Tnt_Nueva.png" id="2_oebcj"]
+[ext_resource type="Texture2D" uid="uid://5fwcb63gcv4y" path="res://Sprites/Items/TNT/Tnt_Nueva3.png" id="3_kgkm1"]
+[ext_resource type="Texture2D" uid="uid://cdv265o7lv7ex" path="res://Sprites/Items/TNT/Tnt_Nueva4.png" id="4_7c6u1"]
+[ext_resource type="Texture2D" uid="uid://ba5ybwhfxwcg2" path="res://Sprites/Items/TNT/Tnt_Nueva5.png" id="5_p4t41"]
+[ext_resource type="Texture2D" uid="uid://d0hg2abh8lfio" path="res://Sprites/Items/TNT/Tnt_Nueva6.png" id="6_wlmle"]
+[ext_resource type="Texture2D" uid="uid://buywxuhoq354x" path="res://Sprites/Items/TNT/Tnt_Nueva7.png" id="7_li2rp"]
+[ext_resource type="Texture2D" uid="uid://di2lwxhdkif5e" path="res://Sprites/Items/TNT/Tnt_Nueva8.png" id="8_8u8ux"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yb73k"]
+size = Vector2(7, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bjls8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3uinf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kgkm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7c6u1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p4t41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wlmle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_li2rp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8u8ux")
+}],
+"loop": true,
+"name": &"Explosion",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_oebcj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="TNT" type="Area2D" groups=["Destructible_Object"]]
+z_index = -1
+script = ExtResource("1_ygh46")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Destructible_Object"]]
+position = Vector2(-0.5, 1.5)
+scale = Vector2(0.993948, 1)
+shape = SubResource("RectangleShape2D_yb73k")
+
+[node name="Timer" type="Timer" parent="." groups=["Destructible_Object"]]
+wait_time = 0.1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Destructible_Object"]]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_bjls8")
+speed_scale = 2.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

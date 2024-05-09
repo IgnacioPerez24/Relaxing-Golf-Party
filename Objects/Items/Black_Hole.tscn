@@ -32,14 +32,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Black_Hole" type="Area2D"]
+[node name="Black_Hole" type="Area2D" groups=["Destructible_Object"]]
 script = ExtResource("1_pfhur")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Destructible_Object"]]
 scale = Vector2(0.737067, 0.718693)
 shape = SubResource("CircleShape2D_fv3lk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Destructible_Object"]]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_oeqqy")
 frame_progress = 0.593322

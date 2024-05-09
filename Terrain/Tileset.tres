@@ -1098,7 +1098,10 @@ scenes/1/scene = ExtResource("2_djkfk")
 [resource]
 physics_layer_0/collision_layer = 1
 physics_layer_1/collision_layer = 2
+physics_layer_1/collision_mask = 3
 physics_layer_2/collision_layer = 4
+physics_layer_2/collision_mask = 5
 physics_layer_3/collision_layer = 8
+physics_layer_3/collision_mask = 9
 sources/0 = SubResource("TileSetAtlasSource_7n7o6")
 sources/2 = SubResource("TileSetScenesCollectionSource_ern0f")

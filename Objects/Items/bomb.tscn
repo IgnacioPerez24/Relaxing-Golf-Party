@@ -1,0 +1,132 @@
+[gd_scene load_steps=22 format=3 uid="uid://djmt6d0v0y3ot"]
+
+[ext_resource type="Script" path="res://Scripts/Bomb.gd" id="1_gkwhw"]
+[ext_resource type="Texture2D" uid="uid://bvqnmjghfvfdi" path="res://Sprites/Bomb/bomb1.png" id="2_hugok"]
+[ext_resource type="Texture2D" uid="uid://cpi1qc7oxeko1" path="res://Sprites/Bomb/bomb2.png" id="3_j2rs3"]
+[ext_resource type="Texture2D" uid="uid://cfsuudrnwoya2" path="res://Sprites/Bomb/bomb3.png" id="4_hcc1u"]
+[ext_resource type="Texture2D" uid="uid://b6ifv15imv8cf" path="res://Sprites/Bomb/bomb4.png" id="5_fp55n"]
+[ext_resource type="Texture2D" uid="uid://c8w5cr41hslvc" path="res://Sprites/Bomb/bomb5.png" id="6_ahvqf"]
+[ext_resource type="Texture2D" uid="uid://enlwxdcud4o" path="res://Sprites/Bomb/bomb6.png" id="7_wdscb"]
+[ext_resource type="Texture2D" uid="uid://c65vmsj82hkxg" path="res://Sprites/Bomb/bomb7.png" id="8_8w0wi"]
+[ext_resource type="Texture2D" uid="uid://deeh4egcexgrx" path="res://Sprites/Bomb/bomb8.png" id="9_f3d86"]
+[ext_resource type="Texture2D" uid="uid://bh50w3ncyn807" path="res://Sprites/Bomb/bomb9.png" id="10_y42xo"]
+[ext_resource type="Texture2D" uid="uid://dlxkio63iju5l" path="res://Sprites/Bomb/bomb10.png" id="11_rmyv5"]
+[ext_resource type="Texture2D" uid="uid://j5wyhu6pswx4" path="res://Sprites/Bomb/bomb11.png" id="12_x3iui"]
+[ext_resource type="Texture2D" uid="uid://1phx33jvwot7" path="res://Sprites/Bomb/bomb12.png" id="13_b3b0v"]
+[ext_resource type="Texture2D" uid="uid://bkxble3a205sf" path="res://Sprites/Bomb/bomb13.png" id="14_2ybqf"]
+[ext_resource type="Texture2D" uid="uid://bvrbe841a8ar8" path="res://Sprites/Bomb/bomb14.png" id="15_ogi0j"]
+[ext_resource type="Texture2D" uid="uid://bsy6pig67knr4" path="res://Sprites/Bomb/bomb15.png" id="16_7on02"]
+[ext_resource type="Texture2D" uid="uid://bbdayapgnlgsl" path="res://Sprites/Bomb/bomb16.png" id="17_xhe5s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbp6h"]
+size = Vector2(10, 11)
+
+[sub_resource type="Animation" id="Animation_grfqs"]
+resource_name = "Explosion"
+length = 1.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 0, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12, 13, 14, 15]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_eliminate_objects"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_423yt"]
+_data = {
+"Explosion": SubResource("Animation_grfqs")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1a75y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hugok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j2rs3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hcc1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fp55n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ahvqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wdscb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8w0wi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f3d86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_y42xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rmyv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_x3iui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_b3b0v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2ybqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ogi0j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_7on02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_xhe5s")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bomb" type="Area2D"]
+script = ExtResource("1_gkwhw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_lbp6h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_423yt")
+}
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1a75y")
+frame = 14
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

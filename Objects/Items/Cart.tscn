@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_imiuu"]
 size = Vector2(14, 14)
 
-[node name="Cart" type="CharacterBody2D"]
+[node name="Cart" type="CharacterBody2D" groups=["Destructible_Object"]]
 z_index = -1
 texture_filter = 1
 
-[node name="Cart" type="Sprite2D" parent="."]
+[node name="Cart" type="Sprite2D" parent="." groups=["Destructible_Object"]]
 texture = ExtResource("2_nhdbu")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Destructible_Object"]]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_imiuu")

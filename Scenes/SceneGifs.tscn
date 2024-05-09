@@ -34,5 +34,3 @@ _player_color = 4
 
 [node name="Level Manager" type="Node" parent="."]
 script = ExtResource("3_emftw")
-
-[connection signal="body_entered" from="TileMap/@Area2D@225691" to="TileMap/@Area2D@225691" method="_on_body_entered" flags=18]
