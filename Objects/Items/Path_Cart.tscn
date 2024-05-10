@@ -52,8 +52,9 @@ position = Vector2(8, 1)
 curve = SubResource("Curve2D_pnrd4")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="." groups=["Destructible_Object"]]
-position = Vector2(-33, 0)
+position = Vector2(-13.4053, -0.399891)
 rotation = -0.0204053
+progress = 19.6041
 script = ExtResource("1_uqegu")
 
 [node name="Cart" parent="PathFollow2D" instance=ExtResource("2_2mjwx")]

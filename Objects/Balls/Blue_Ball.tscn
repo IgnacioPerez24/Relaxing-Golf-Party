@@ -52,6 +52,7 @@ _data = [Vector2(0, 0.168421), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0,
 point_count = 3
 
 [node name="Blue_Ball" type="RigidBody2D" groups=["Player_Ball"]]
+z_index = 1
 mass = 0.75
 physics_material_override = SubResource("PhysicsMaterial_fx84q")
 gravity_scale = 0.0

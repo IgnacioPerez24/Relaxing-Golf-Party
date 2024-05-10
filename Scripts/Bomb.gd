@@ -16,3 +16,6 @@ func _on_area_entered(area):
 func _eliminate_objects():
 	for i in _object_list:
 		i.queue_free()
+
+func _destroy():
+	queue_free()
