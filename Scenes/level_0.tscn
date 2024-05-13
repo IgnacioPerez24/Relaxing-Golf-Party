@@ -79,4 +79,4 @@ position = Vector2(92, -4)
 position = Vector2(106, -68)
 
 [node name="Candy_Van" parent="." instance=ExtResource("9_aclkd")]
-position = Vector2(8, -41)
+position = Vector2(85, -88)

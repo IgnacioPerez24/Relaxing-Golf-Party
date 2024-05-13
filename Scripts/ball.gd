@@ -24,6 +24,7 @@ func _process(delta):
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.play("End")
 		queue_free()
+		
 	
 
 func is_moving():
