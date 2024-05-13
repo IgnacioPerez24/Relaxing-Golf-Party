@@ -49,6 +49,7 @@ position = Vector2(2, -0.5)
 shape = SubResource("RectangleShape2D_dcs6l")
 
 [node name="Area2D" type="Area2D" parent="." groups=["Destructible_Objects"]]
+collision_layer = 2
 script = ExtResource("4_ojijo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Objects"]]

@@ -1,0 +1,11 @@
+extends Node2D
+
+func on_player_enter():
+	$Path2D/PathFollow2D/Area2D/AnimatedSprite2D.play("default")
+	await get_tree().create_timer(0.4).timeout
+	$Path2D/AnimationPlayer.play("PlayerEnter")
+
+func _on_area_2d_body_entered(body):
+	if body is Ball:
+		body.queue_free()
+		on_player_enter()

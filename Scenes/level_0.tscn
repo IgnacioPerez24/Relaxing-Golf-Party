@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=10 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dkwbrf02xjrdk" path="res://Scenes/post_processing.tscn" id="7_1p0yk"]
 [ext_resource type="PackedScene" uid="uid://wcdy5wjohw6y" path="res://Objects/Items/Boxing_Glove.tscn" id="8_jkj7e"]
 [ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="8_uxgn6"]
+[ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="9_aclkd"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -76,3 +77,6 @@ position = Vector2(92, -4)
 
 [node name="Boxing_Glove" parent="." instance=ExtResource("8_jkj7e")]
 position = Vector2(106, -68)
+
+[node name="Candy_Van" parent="." instance=ExtResource("9_aclkd")]
+position = Vector2(8, -41)
