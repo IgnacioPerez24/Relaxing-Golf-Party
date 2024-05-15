@@ -163,7 +163,7 @@ func _mouse_released():
 			var forceX = (end_point.x - _ball.position.x) * _ball.movement_factor
 			var forceY = (end_point.y - _ball.position.y) * _ball.movement_factor
 			
-			_ball.apply_impulse(Vector2(forceX,forceY))
+			_ball.apply_impulse(Vector2(-forceX,-forceY)) # - va para el otro lado (probar)
 			_ball._shoot_number += 1
 			await get_tree().create_timer(1).timeout
 			GameManager._change_player()
