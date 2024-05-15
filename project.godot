@@ -67,6 +67,10 @@ Boxing={
 2d_physics/layer_3="Whater"
 2d_physics/layer_4="Sand"
 
+[physics]
+
+common/physics_ticks_per_second=480
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
