@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dwbmwmsg0gj7m" path="res://Sprites/Items/Glove/Boxing_Glove2.png" id="2_mabif"]
 [ext_resource type="Texture2D" uid="uid://b1c5xob51ab6u" path="res://Sprites/Items/Glove/Boxing_Glove3.png" id="3_8bbfb"]
 [ext_resource type="Script" path="res://Scripts/Boxing_Glove.gd" id="4_ojijo"]
+[ext_resource type="Script" path="res://addons/RaycastSignals/src/RaycastSignals.gd" id="5_jfhg8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8dpiv"]
 animations = [{
@@ -33,10 +34,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcs6l"]
 size = Vector2(4, 7)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6eq2"]
-size = Vector2(14, 6)
-
 [node name="Boxing_Glove" type="Area2D" groups=["Destructible_Object"]]
+script = ExtResource("4_ojijo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Destructible_Objects"]]
 position = Vector2(-12, -4)
@@ -48,13 +47,11 @@ speed_scale = 2.75
 position = Vector2(2, -0.5)
 shape = SubResource("RectangleShape2D_dcs6l")
 
-[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Objects"]]
-collision_layer = 2
-script = ExtResource("4_ojijo")
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(0, -1)
+target_position = Vector2(-14, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Objects"]]
-position = Vector2(-7, -1)
-shape = SubResource("RectangleShape2D_o6eq2")
-debug_color = Color(0.780392, 0.384314, 0.556863, 0.419608)
+[node name="RaycastSignals" type="Node" parent="RayCast2D"]
+script = ExtResource("5_jfhg8")
 
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_inside" from="RayCast2D/RaycastSignals" to="." method="_on_raycast_signals_body_inside"]

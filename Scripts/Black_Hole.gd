@@ -16,3 +16,4 @@ func _on_body_entered(body):
 		body.finish = true
 		body.queue_free()
 		print(body.name + " Entered the Black Hole")
+	

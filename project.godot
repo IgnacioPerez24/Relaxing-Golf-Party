@@ -28,6 +28,10 @@ mouse_cursor/custom_image="res://Cursors/Pointer_Default.png"
 
 project/assembly_name="Golf-UCH"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/RaycastSignals/plugin.cfg", "res://addons/sprite_painter/plugin.cfg", "res://addons/trail_2d/plugin.cfg")
+
 [input]
 
 Player_Change={

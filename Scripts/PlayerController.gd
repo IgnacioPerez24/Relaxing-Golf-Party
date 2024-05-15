@@ -167,4 +167,3 @@ func _mouse_released():
 			_ball._shoot_number += 1
 			await get_tree().create_timer(1).timeout
 			GameManager._change_player()
-			
