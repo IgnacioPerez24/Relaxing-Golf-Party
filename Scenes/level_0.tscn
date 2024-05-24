@@ -5,10 +5,10 @@
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
 [ext_resource type="PackedScene" uid="uid://22i2k1f8xgt1" path="res://Objects/Items/TNT.tscn" id="4_et5wl"]
 [ext_resource type="PackedScene" uid="uid://cllt1illilwve" path="res://Objects/Items/Black_Hole.tscn" id="5_gwwqb"]
-[ext_resource type="PackedScene" uid="uid://dkwbrf02xjrdk" path="res://Scenes/post_processing.tscn" id="7_1p0yk"]
 [ext_resource type="PackedScene" uid="uid://wcdy5wjohw6y" path="res://Objects/Items/Boxing_Glove.tscn" id="8_jkj7e"]
 [ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="8_uxgn6"]
 [ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="9_aclkd"]
+[ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="9_eefsj"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -69,9 +69,6 @@ position = Vector2(103, -53)
 [node name="Black_Hole" parent="." instance=ExtResource("5_gwwqb")]
 position = Vector2(103, -22)
 
-[node name="Post Processing" parent="." instance=ExtResource("7_1p0yk")]
-visible = false
-
 [node name="Path_Cart" parent="." instance=ExtResource("8_uxgn6")]
 position = Vector2(92, -4)
 
@@ -80,3 +77,15 @@ position = Vector2(106, -68)
 
 [node name="Candy_Van" parent="." instance=ExtResource("9_aclkd")]
 position = Vector2(85, -88)
+
+[node name="ObjectSelectionMenu" parent="." instance=ExtResource("9_eefsj")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -97.0
+offset_top = -104.0
+offset_right = -97.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.184212, 0.198837)

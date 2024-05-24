@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cjl8lwqdjblc5"]
 
-[ext_resource type="Texture2D" uid="uid://di0xqrfrs3tge" path="res://Sprites/cart_borderless2.png" id="2_nhdbu"]
+[ext_resource type="Texture2D" uid="uid://dlf6g6qdw6816" path="res://Sprites/cart.png" id="1_4opw0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_imiuu"]
 size = Vector2(14, 14)
@@ -10,7 +10,7 @@ z_index = -1
 texture_filter = 1
 
 [node name="Cart" type="Sprite2D" parent="." groups=["Destructible_Object"]]
-texture = ExtResource("2_nhdbu")
+texture = ExtResource("1_4opw0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Destructible_Object"]]
 position = Vector2(0, -1)

@@ -1,8 +1,17 @@
 extends Node
 
+var BlackHole = preload("res://Objects/Items/Black_Hole.tscn")
+var Bomb = preload("res://Objects/Items/bomb.tscn")
+var BoxinGlove = preload("res://Objects/Items/Boxing_Glove.tscn")
+var CandyVan = preload("res://Objects/Items/Candy_Van.tscn")
+var Cart = preload("res://Objects/Items/Path_Cart.tscn")
+var Tnt = preload("res://Objects/Items/TNT.tscn")
+
+
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
+var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt]
 
 signal GameStarted
 signal GameInitialized
@@ -47,3 +56,7 @@ func _round_ended() -> bool:
 		return true
 	else : 
 		return false
+
+func Give_Item(Item) : 
+	_actual_player._item_selected = Item
+	

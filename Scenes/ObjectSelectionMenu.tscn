@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtgnsir1mgu1e"]
+
+[ext_resource type="Texture2D" uid="uid://drsio0ud82oo3" path="res://Sprites/fondoMenuSeleccion.png" id="1_0t6pq"]
+[ext_resource type="Script" path="res://Scripts/ObjectSelectionMenu.gd" id="1_bs8gt"]
+[ext_resource type="Texture2D" uid="uid://bum4cglgc2tah" path="res://Sprites/Items Image/CandyGolf.png" id="1_p7lqo"]
+[ext_resource type="Script" path="res://Scripts/Button.gd" id="1_tbtqw"]
+
+[node name="ObjectSelectionMenu" type="Control"]
+z_index = 3
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_bs8gt")
+
+[node name="Button" type="TextureButton" parent="."]
+z_index = 3
+layout_mode = 0
+offset_left = 383.0
+offset_top = 141.0
+offset_right = 551.0
+offset_bottom = 306.0
+texture_normal = ExtResource("1_p7lqo")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("1_tbtqw")
+
+[node name="Button2" type="TextureButton" parent="."]
+z_index = 3
+offset_left = 698.0
+offset_top = 135.0
+offset_right = 866.0
+offset_bottom = 300.0
+texture_normal = ExtResource("1_p7lqo")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("1_tbtqw")
+
+[node name="Button4" type="TextureButton" parent="."]
+z_index = 3
+offset_left = 235.0
+offset_top = 330.0
+offset_right = 403.0
+offset_bottom = 495.0
+texture_normal = ExtResource("1_p7lqo")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("1_tbtqw")
+
+[node name="Button3" type="TextureButton" parent="."]
+z_index = 3
+offset_left = 550.0
+offset_top = 333.0
+offset_right = 718.0
+offset_bottom = 498.0
+texture_normal = ExtResource("1_p7lqo")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("1_tbtqw")
+
+[node name="FondoMenuSeleccion" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(555, 319)
+texture = ExtResource("1_0t6pq")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]
+[connection signal="pressed" from="Button4" to="Button4" method="_on_pressed"]
+[connection signal="pressed" from="Button3" to="Button3" method="_on_pressed"]

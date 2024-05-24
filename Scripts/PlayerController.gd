@@ -13,6 +13,7 @@ var _is_mouse_down := false
 var _mouse_pointer
 var _was_available : bool
 var _has_ended : bool = false
+var _item_selected
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
