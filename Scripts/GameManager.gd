@@ -12,6 +12,8 @@ var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
 var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt]
+var SceneItems : Array
+var current_scene
 
 signal GameStarted
 signal GameInitialized
@@ -37,6 +39,7 @@ func _initialize_game():
 	_start_game()
 	
 func _start_game():
+	current_scene = get_tree().get_current_scene()
 	_player_list.shuffle()
 	for i in _player_list:
 		i._available = false
@@ -60,3 +63,12 @@ func _round_ended() -> bool:
 func Give_Item(Item) : 
 	_actual_player._item_selected = Item
 	
+func _save_scene_items():
+	SceneItems.append(get_tree().get_nodes_in_group("Destructible_Object"))
+	for Node in SceneItems:
+		print(Node._get_name() + "Saved")
+	
+
+func _reposition_scene_items():
+	for Object in SceneItems:
+		add_child(Object)

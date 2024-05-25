@@ -14,6 +14,7 @@ var _mouse_pointer
 var _was_available : bool
 var _has_ended : bool = false
 var _item_selected
+var _level_edit : bool
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -86,31 +87,15 @@ func Activate():
 
 
 func _input(event):
-	if event.is_action_pressed("Black Hole"):
+	
+	if _level_edit and event.is_action_pressed("place_object"):
 		var BoxInstance
-		BoxInstance = _black_hole_object.instantiate()
+		BoxInstance = _item_selected.instantiate()
 		BoxInstance.position = get_global_mouse_position()
 		get_tree().get_root().add_child(BoxInstance)
 	
-	if event.is_action_pressed("Boxing"):
-		var BoxInstance
-		BoxInstance = _boxing_glove_object.instantiate()
-		BoxInstance.position = get_global_mouse_position()
-		get_tree().get_root().add_child(BoxInstance)
 	
-	if event.is_action_pressed("kart"):
-		var BoxInstance
-		BoxInstance = _kart_object.instantiate()
-		BoxInstance.position = get_global_mouse_position()
-		get_tree().get_root().add_child(BoxInstance)
-	
-	if event.is_action_pressed("Box"):
-		var BoxInstance
-		BoxInstance = _tnt_object.instantiate()
-		BoxInstance.position = get_global_mouse_position()
-		get_tree().get_root().add_child(BoxInstance)
-	
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton and !_level_edit:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.is_pressed():
 				_is_mouse_down = true;
