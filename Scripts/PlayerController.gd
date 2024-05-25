@@ -14,7 +14,7 @@ var _mouse_pointer
 var _was_available : bool
 var _has_ended : bool = false
 var _item_selected
-var _level_edit : bool
+var _game_phase : GameManager.GamePhaseEnum
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -39,6 +39,7 @@ func _add_player_to_list():
 
 
 func _ready():
+	
 	GameManager.GameInitialized.connect(_add_player_to_list)
 	if not _available:
 		pass
@@ -49,6 +50,7 @@ func _process(delta):
 		Activate()
 	if _ball != null and _ball.finish:
 		_has_ended = true
+	
 func _change_mouse_color():
 	match _player_color:
 		color.Red:
@@ -88,25 +90,27 @@ func Activate():
 
 func _input(event):
 	
-	if _level_edit and event.is_action_pressed("place_object"):
-		var BoxInstance
-		BoxInstance = _item_selected.instantiate()
-		BoxInstance.position = get_global_mouse_position()
-		get_tree().get_root().add_child(BoxInstance)
-	
-	
-	if event is InputEventMouseButton and !_level_edit:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.is_pressed():
-				_is_mouse_down = true;
-			else: 
-				_is_mouse_down = false;
-				_mouse_released()
-	if _is_mouse_down:
-		_mouse_position = get_local_mouse_position()
-	else:
-		_mouse_position = null
-	queue_redraw()
+	if _available :
+		
+		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed("place_object"):
+			var BoxInstance
+			BoxInstance = _item_selected.instantiate()
+			BoxInstance.position = get_global_mouse_position()
+			get_tree().get_root().add_child(BoxInstance)
+		
+		
+		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				if event.is_pressed():
+					_is_mouse_down = true;
+				else: 
+					_is_mouse_down = false;
+					_mouse_released()
+		if _is_mouse_down:
+			_mouse_position = get_local_mouse_position()
+		else:
+			_mouse_position = null
+		queue_redraw()
 
 
 func _draw():

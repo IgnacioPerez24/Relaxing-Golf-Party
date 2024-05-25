@@ -49,6 +49,7 @@ script = ExtResource("1_tbtqw")
 
 [node name="Button5" type="TextureButton" parent="."]
 z_index = 3
+layout_mode = 0
 offset_left = 724.0
 offset_top = 327.0
 offset_right = 892.0

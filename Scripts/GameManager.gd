@@ -1,5 +1,7 @@
 extends Node
 
+enum GamePhaseEnum {StartMenu, Game, GameEditModeOn, ItemSelectionMenu}
+
 var BlackHole = preload("res://Objects/Items/Black_Hole.tscn")
 var Bomb = preload("res://Objects/Items/bomb.tscn")
 var BoxinGlove = preload("res://Objects/Items/Boxing_Glove.tscn")
@@ -14,9 +16,13 @@ var _actual_player : Player
 var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt]
 var SceneItems : Array
 var current_scene
+var actual_phase : GamePhaseEnum
+var ObjectSelectionMenu
+var itemsSelected : int = 0 # aca guardo la cantidad de items que se agarraron, si son 4 que cambie la fase de juego
 
 signal GameStarted
 signal GameInitialized
+
 
 func _change_player():
 	if not _round_ended():
@@ -61,8 +67,15 @@ func _round_ended() -> bool:
 		return false
 
 func Give_Item(Item) : 
+	itemsSelected += 1
 	_actual_player._item_selected = Item
+	print(str(_actual_player._item_selected) + " " + str(itemsSelected) + ": items Selected")
 	
+	if itemsSelected >= 4:
+		ObjectSelectionMenu.hide()
+		itemsSelected = 0
+		_change_phase(GamePhaseEnum.GameEditModeOn)
+
 func _save_scene_items():
 	SceneItems.append(get_tree().get_nodes_in_group("Destructible_Object"))
 	for Node in SceneItems:
@@ -72,3 +85,11 @@ func _save_scene_items():
 func _reposition_scene_items():
 	for Object in SceneItems:
 		add_child(Object)
+
+func _change_phase(GamePhase):
+	actual_phase = GamePhase
+	print(str(actual_phase))
+	
+	for i in _player_list:
+		i._game_phase = actual_phase
+	

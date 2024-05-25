@@ -57,4 +57,5 @@ func _on_pressed():
 			GameManager.Give_Item(GameManager.BlackHole)
 		Item.Bomb:
 			GameManager.Give_Item(GameManager.Bomb)
+	GameManager._change_player()
 	_disable()
