@@ -17,3 +17,5 @@ func _on_body_entered(body):
 			body.finish_position = position
 			body.finish = true
 			body._round_end()
+			await get_tree().create_timer(0.1).timeout
+			body._disable()

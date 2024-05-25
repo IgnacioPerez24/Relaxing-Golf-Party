@@ -16,9 +16,13 @@ var _actual_player : Player
 var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt]
 var SceneItems : Array
 var current_scene
-var actual_phase : GamePhaseEnum
+var actual_phase : GamePhaseEnum 
 var ObjectSelectionMenu
 var itemsSelected : int = 0 # aca guardo la cantidad de items que se agarraron, si son 4 que cambie la fase de juego
+var players_finished : int = 0
+var items_placed : int = 0
+var players_reposited : int
+var editModeHasEnded : bool
 
 signal GameStarted
 signal GameInitialized
@@ -31,7 +35,7 @@ func _change_player():
 		else:
 			_player_index_current = 0
 		_actual_player = _player_list[_player_index_current]
-		if _actual_player._has_ended:
+		if _actual_player._has_ended or _actual_player._ball_finish:
 			_change_player()
 		_activate_actual_player()
 	else:
@@ -39,6 +43,7 @@ func _change_player():
 		pass
 	
 func _initialize_game():
+	_change_phase(GamePhaseEnum.Game)
 	_player_list.clear()
 	_player_index_current = 0
 	GameInitialized.emit()
@@ -46,6 +51,7 @@ func _initialize_game():
 	
 func _start_game():
 	current_scene = get_tree().get_current_scene()
+	_change_phase(GamePhaseEnum.Game)
 	_player_list.shuffle()
 	for i in _player_list:
 		i._available = false
@@ -57,6 +63,13 @@ func _activate_actual_player():
 	for i in _player_list:
 		i._available = false
 	_actual_player._available = true
+	if editModeHasEnded:
+		_reposition_player()
+	
+	await get_tree().create_timer(0.1).timeout
+	if !_actual_player._ball_enabled_state and actual_phase == GamePhaseEnum.Game:
+		_change_player()
+	
 	_actual_player._change_mouse_color()
 	print(_actual_player.name + " is playing")
 	
@@ -81,15 +94,42 @@ func _save_scene_items():
 	for Node in SceneItems:
 		print(Node._get_name() + "Saved")
 	
-
 func _reposition_scene_items():
 	for Object in SceneItems:
 		add_child(Object)
 
 func _change_phase(GamePhase):
 	actual_phase = GamePhase
+	
+	await get_tree().create_timer(0.1).timeout
+	if actual_phase == GamePhaseEnum.Game:
+		ObjectSelectionMenu.hide()
+	
 	print(str(actual_phase))
 	
 	for i in _player_list:
 		i._game_phase = actual_phase
+	
+func _player_finished():
+	players_finished += 1
+	
+	if players_finished >= 4:
+		_change_phase(GamePhaseEnum.ItemSelectionMenu)
+		ObjectSelectionMenu.show()
+		ObjectSelectionMenu._activate()
+		players_finished = 0
+
+func _item_placed():
+	items_placed += 1
+	if items_placed >= 4 :
+		_change_phase(GamePhaseEnum.Game)
+		editModeHasEnded = true
+		_reposition_player()
+
+func _reposition_player():
+	players_reposited += 1
+	_actual_player._ball._enable()
+	
+	if players_reposited >= 4:
+		editModeHasEnded = false
 	

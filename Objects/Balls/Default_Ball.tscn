@@ -22,6 +22,14 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_bg48a")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_bg48a")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_yhjta")
@@ -60,7 +68,7 @@ script = ExtResource("1_c61ey")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_agdae")
-animation = &"Win"
+animation = &"Idle"
 speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

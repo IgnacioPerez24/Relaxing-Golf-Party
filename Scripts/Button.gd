@@ -14,7 +14,9 @@ var rng = RandomNumberGenerator.new()
 var itemType : Item
 var itemImage
 
-func _ready():
+
+func _assign():
+	show()
 	var n = rng.randi_range(0,5)
 	match n:
 		0:
@@ -37,10 +39,9 @@ func _ready():
 			itemImage = bombIcon
 		
 	$".".texture_normal = itemImage
-	
 
 func _disable():
-	queue_free()
+	hide()
 	
 func _on_pressed():
 	print(get_name() + " pressed")

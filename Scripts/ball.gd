@@ -6,37 +6,46 @@ const MOVEMENT_FACTOR_GRASS = 2.0
 const MOVEMENT_FACTOR_SAND = 1.0
 
 var movement_factor : float
-var _can_particle : bool
-var finish_position #posicion del Hoyo para poder realizar la animacion correctamente
+var _can_particle : bool = false
+var finish_position : Vector2
 var finish : bool = false
 var _shoot_number : int = 0
+var starting_position : Vector2
+var _is_enabled : bool = true
 
 func _ready():
 	movement_factor = MOVEMENT_FACTOR_GRASS
+	starting_position = position
 
 func _process(delta):
-	if !is_moving() and _shoot_number != 1:
-		_can_particle = true
-		#$"Can Moove Particle".set_emitting(true)
-		_can_particle = false
 	
-	if $AnimatedSprite2D.frame == 4:
+	if $AnimatedSprite2D.frame == 4 and not $CollisionShape2D.disabled:
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.play("End")
-		queue_free()
-		
-	
+		_disable()
 
-func is_moving():
-	return get_linear_velocity().length() > MOVEMENT_THRESHOLD
+func is_moving() -> bool:
+	return linear_velocity.length() > MOVEMENT_THRESHOLD
 
 func _round_end():
 	print("Round Ended")
+	$CollisionShape2D.disabled = true
 	finish = true
 	sleeping = true
 	rotation = 0
 	lock_rotation = true
 	rotation_degrees = 0
 	global_position = finish_position
-	$AnimatedSprite2D.play("Win",1)
-	
+	$AnimatedSprite2D.play("Win", 1)
+
+func _disable():
+	_is_enabled = false
+	$CollisionShape2D.disabled = true
+	$AnimatedSprite2D.play("End")
+
+func _enable():
+	_is_enabled = true
+	finish = false
+	position = starting_position
+	$CollisionShape2D.disabled = false
+	$AnimatedSprite2D.play("Idle")

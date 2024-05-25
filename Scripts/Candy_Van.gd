@@ -7,7 +7,7 @@ func on_player_enter():
 
 func _on_area_2d_body_entered(body):
 	if body is Ball:
-		body.queue_free()
+		body._disable()
 		on_player_enter()
 
 func _disapear():

@@ -84,5 +84,3 @@ offset_top = -99.0
 offset_right = -95.9999
 offset_bottom = -99.0
 scale = Vector2(0.183268, 0.183268)
-
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]

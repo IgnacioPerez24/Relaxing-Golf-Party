@@ -14,6 +14,6 @@ func _process(delta):
 func _on_body_entered(body):
 	if body is Ball:
 		body.finish = true
-		body.queue_free()
+		body._disable()
 		print(body.name + " Entered the Black Hole")
 	
