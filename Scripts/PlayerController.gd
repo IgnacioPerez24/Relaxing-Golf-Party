@@ -123,25 +123,36 @@ func _input(event):
 func _draw():
 	if _available:
 		if _mouse_position != null and _ball != null and _ball._is_enabled:
+			var start_point = _ball.position
 			var end_point = _mouse_position
 			var distance = _ball.position.distance_to(end_point)
 			var color : Color
+			var max_distance = 30
+			var min_distance = 5
+			var clamped_distance = clamp(distance, min_distance, max_distance)
 			
 			if distance > 100:
 				var direction = (end_point - _ball.position).normalized()
 				end_point = _ball.position + direction * 100
 				
-			if distance < 25:
+			if clamped_distance < 15:
 				color = Color.YELLOW
-			elif distance < 50:
+			elif clamped_distance < 25:
 				color = Color.ORANGE
-			elif distance < 75:
-				color = Color.ORANGE_RED
 			else:
 				color = Color.RED
 			
 			if not _ball.is_moving():
-				draw_line(_ball.position, end_point, color, 2)
+				var direction = (end_point - start_point).normalized()
+				direction = -direction
+				end_point = start_point + direction * clamped_distance
+				var line_end_point = end_point - direction * 5
+				draw_line(start_point, line_end_point, color, 1.75)
+				var perp = Vector2(-direction.y, direction.x) * 3
+				var arrow_point_1 = end_point - direction * 5 + perp
+				var arrow_point_2 = end_point - direction * 5 - perp
+				
+				draw_polygon([end_point, arrow_point_1, arrow_point_2], [color])
 		if _ball == null:
 			print("Ball is null")
 
@@ -149,16 +160,19 @@ func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
 			var end_point = _mouse_position
+			var min_force = 10.0 
+			var max_force = 200.0
+			var max_distance = 30.0
+			var min_distance = 5.0  
 			var distance = _ball.position.distance_to(end_point)
 			
-			if distance > 50:
-				var direction = (end_point - _ball.position).normalized()
-				end_point = _ball.position + direction * 100
-				
-			var forceX = (end_point.x - _ball.position.x) * _ball.movement_factor
-			var forceY = (end_point.y - _ball.position.y) * _ball.movement_factor
+			var normalized_distance = clamp((distance - min_distance) / (max_distance - min_distance), 0.0, 1.0)
+			var force = lerp(min_force, max_force, normalized_distance)
+			var direction = -(end_point - _ball.position).normalized()
+			var impulse = direction * force
 			
-			_ball.apply_impulse(Vector2(-forceX, -forceY))
+			_ball.apply_impulse(impulse)
 			_ball._shoot_number += 1
 			await get_tree().create_timer(0.1).timeout
 			GameManager._change_player()
+
