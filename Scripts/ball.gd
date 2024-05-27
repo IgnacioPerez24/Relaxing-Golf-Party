@@ -42,6 +42,7 @@ func _disable():
 	_is_enabled = false
 	$CollisionShape2D.disabled = true
 	$AnimatedSprite2D.play("End")
+	collision_layer = 8
 
 func _enable():
 	_is_enabled = true
@@ -49,3 +50,4 @@ func _enable():
 	position = starting_position
 	$CollisionShape2D.disabled = false
 	$AnimatedSprite2D.play("Idle")
+	collision_layer = 1
