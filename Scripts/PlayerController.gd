@@ -40,6 +40,7 @@ func _add_player_to_list():
 
 func _ready():
 	GameManager.GameInitialized.connect(_add_player_to_list)
+
 	if not _available:
 		pass
 
@@ -95,8 +96,6 @@ func Activate():
 func Desactivate():
 	if _ball != null:
 		_ball._disable()
-		_ball.queue_free()
-	_ball = null
 
 func _input(event):
 	if _available:

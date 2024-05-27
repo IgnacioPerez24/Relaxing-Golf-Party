@@ -5,6 +5,8 @@ func _ready():
 
 func _activate():
 	
+	GameManager.itemsSelected = 0
+	
 	$Button._assign()
 	$Button2._assign()
 	$Button4._assign()
