@@ -17,7 +17,7 @@ var _item_selected
 var _game_phase
 var _ball_finish : bool = false
 var _ball_enabled_state : bool = false
-var score
+var score : float = 0
 var shots
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
