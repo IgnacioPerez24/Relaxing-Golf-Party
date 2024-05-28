@@ -17,6 +17,8 @@ var _item_selected
 var _game_phase
 var _ball_finish : bool = false
 var _ball_enabled_state : bool = false
+var score
+var shots
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -48,6 +50,7 @@ func _process(delta):
 	if _ball != null:
 		_ball_finish = _ball.finish
 		_ball_enabled_state = _ball._is_enabled
+		shots = _ball._shoot_number
 	
 	if _available and not _was_available:
 		Activate()
@@ -57,6 +60,7 @@ func _process(delta):
 		GameManager._player_finished()
 		_ball.finish = false
 		_has_ended = false
+	
 	
 func _change_mouse_color():
 	match _player_color:

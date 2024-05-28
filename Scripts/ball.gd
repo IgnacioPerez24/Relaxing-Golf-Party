@@ -12,8 +12,10 @@ var finish : bool = false
 var _shoot_number : int = 0
 var starting_position : Vector2
 var _is_enabled : bool = true
+var player : Player
 
 func _ready():
+	player = self.get_parent()
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	starting_position = position
 

@@ -8,6 +8,7 @@ func on_player_enter():
 func _on_area_2d_body_entered(body):
 	if body is Ball:
 		body._disable()
+		GameManager._lost_player_list.append(body.player)
 		on_player_enter()
 
 func _disapear():

@@ -15,5 +15,6 @@ func _on_body_entered(body):
 	if body is Ball:
 		body.finish = true
 		body._disable()
+		GameManager._lost_player_list.append(body.player)
 		print(body.name + " Entered the Black Hole")
 	

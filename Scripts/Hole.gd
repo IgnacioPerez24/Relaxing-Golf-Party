@@ -19,3 +19,5 @@ func _on_body_entered(body):
 			body._round_end()
 			await get_tree().create_timer(0.1).timeout
 			body._disable()
+			var player_entered = body.player
+			GameManager._win_player_list.append(player_entered)

@@ -23,8 +23,20 @@ var items_placed : int = 0
 var players_reposited : int = 0
 var editModeHasEnded : bool = false
 
+var _finished_player_list : Array [Player] = []
+var _lost_player_list : Array [Player] = []
+var _win_player_list : Array [Player] = []
+
 signal GameStarted
 signal GameInitialized
+
+func _process(delta):
+	if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list: 
+		_change_player()
+	if _finished_player_list.size()+_win_player_list.size()+_lost_player_list.size() >= 4:
+		_finished_player_list.clear()
+		_win_player_list.clear()
+		_lost_player_list.clear()
 
 func _change_player():
 	if not _round_ended():
@@ -107,12 +119,16 @@ func _change_phase(new_phase):
 
 func _player_finished():
 	players_finished += 1
+	
 
 	if players_finished >= 4:
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		ObjectSelectionMenu.show()
 		ObjectSelectionMenu._activate()
 		players_finished = 0
+		for Player in _win_player_list:
+			Player.score = 100 * exp(-10 * Player.shots)
+			print(str(Player.get_name()) + " has " + str(Player.score) + " points")
 
 func _item_placed():
 	items_placed += 1
