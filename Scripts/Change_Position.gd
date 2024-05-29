@@ -3,10 +3,14 @@ extends Area2D
 func _ready():
 	$"../AnimatedSprite2D".play("default")
 	$CollisionShape2D.disabled = true
+	get_parent().modulate.a = 0.3
 
 func _process(delta):
 	if GameManager._all_players_initialized():
 		$CollisionShape2D.disabled = false
+		get_parent().modulate.a = 1
+	else:
+		get_parent().modulate.a = 0.3
 
 func _on_body_entered(body):
 	if body is Ball :
