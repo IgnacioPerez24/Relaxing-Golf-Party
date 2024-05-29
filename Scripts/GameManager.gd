@@ -12,11 +12,12 @@ var PositionChange = preload("res://Objects/Items/Change_Position.tscn")
 var Chew = preload ("res://Objects/Items/Chew.tscn")
 var Dumbbell = preload ("res://Objects/Items/dumbbell.tscn")
 var Bounceless = preload("res://Objects/Items/Bounceless.tscn")
+var Snake = preload("res://Objects/Items/Snake.tscn")
 
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
-var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew, Dumbbell, Bounceless]
+var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew, Dumbbell, Bounceless, Snake]
 var SceneItems : Array = []
 var current_scene
 var actual_phase : GamePhaseEnum

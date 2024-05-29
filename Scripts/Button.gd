@@ -1,6 +1,6 @@
 extends TextureButton
 
-enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, Dumbbell, Bounceless}
+enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, Dumbbell, Bounceless, Snake}
 
 var cartIcon = preload("res://Sprites/Items Image/Kart.png")
 var candyVanIcon = preload("res://Sprites/Items Image/CandyGolf.png")
@@ -12,6 +12,7 @@ var positionChangeIcon = preload("res://Sprites/Items Image/Change_position1.png
 var chewIcon = preload("res://Sprites/Items Image/Chew.png")
 var dumbbellIcon = preload("res://Sprites/Items Image/dumbbell.png")
 var bouncelessIcon = preload("res://Sprites/Items Image/Bounceless.png")
+var snakeIcon = preload("res://Sprites/Items Image/snake.png")
 
 var itemList : Array
 var rng = RandomNumberGenerator.new()
@@ -21,7 +22,7 @@ var itemImage
 
 func _assign():
 	show()
-	var n = rng.randi_range(0,9)
+	var n = rng.randi_range(0,10)
 	match n:
 		0:
 			itemType = Item.Cart
@@ -53,6 +54,9 @@ func _assign():
 		9:
 			itemType = Item.Bounceless
 			itemImage = bouncelessIcon
+		10:
+			itemType = Item.Snake
+			itemImage = snakeIcon
 		
 	$".".texture_normal = itemImage
 
@@ -82,6 +86,8 @@ func _on_pressed():
 			GameManager.Give_Item(GameManager.Dumbbell)
 		Item.Bounceless:
 			GameManager.Give_Item(GameManager.Bounceless)
+		Item.Snake:
+			GameManager.Give_Item(GameManager.Snake)
 	
 	
 	GameManager._change_player()

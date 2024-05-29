@@ -2,9 +2,11 @@ extends Node2D
 class_name Player
 
 enum color {None, Red, Blue, Green, Purple}
+enum ShotType {Normal, Circular}
 
 @export var _available : bool = false
 @export var _player_color : color = color.None
+@export var _shot_type : ShotType = ShotType.Normal
 
 var _ball : RigidBody2D = null
 var _ball_non_instance
@@ -55,8 +57,7 @@ func _process(delta):
 		GameManager._player_finished()
 		_ball.finish = false
 		_has_ended = false
-	
-	
+
 func _change_mouse_color():
 	match _player_color:
 		color.Red:
@@ -158,6 +159,11 @@ func _draw():
 func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
+			_apply_shot()
+
+func _apply_shot():
+	if _available and _mouse_position != null and _ball != null:
+		if _ball._is_enabled and not _ball.is_moving():
 			var end_point = _mouse_position
 			var min_force = 10.0 
 			var max_force = 200.0
@@ -168,10 +174,31 @@ func _mouse_released():
 			var normalized_distance = clamp((distance - min_distance) / (max_distance - min_distance), 0.0, 1.0)
 			var force = lerp(min_force, max_force, normalized_distance)
 			var direction = -(end_point - _ball.position).normalized()
-			var impulse = direction * force
 			
-			_ball.apply_impulse(impulse)
+			match _shot_type:
+				ShotType.Normal:
+					var impulse = direction * force
+					_ball.apply_impulse(impulse)
+				ShotType.Circular:
+					var initial_impulse = direction * force
+					_ball.apply_impulse(initial_impulse)
+					await get_tree().create_timer(0.1).timeout
+					_apply_circular_shot(force, end_point)
+
 			_ball._shoot_number += 1
 			await get_tree().create_timer(0.1).timeout
 			GameManager._change_player()
 
+func _apply_circular_shot(force, target_position):
+	var angle_increment = 10 
+	var ball_center = _ball.position
+	var target_direction = (target_position - ball_center).normalized()
+	var initial_angle = rad_to_deg(atan2(target_direction.y, target_direction.x))
+	
+	for i in range(36):
+		var angle = initial_angle + i * angle_increment
+		var radians = deg_to_rad(angle)
+		var direction = Vector2(cos(radians), sin(radians))
+		var impulse = direction * force * 0.1
+		_ball.apply_impulse(impulse)
+		await get_tree().create_timer(0.01).timeout  # Espera más corta para mayor suavidad

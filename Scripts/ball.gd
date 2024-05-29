@@ -19,6 +19,7 @@ var _is_dumbbell = false
 var _original_mass = 0.75
 var _is_bounceless= false
 
+
 var default_physics_material = preload("res://Physics Materials/Ball.tres")
 var bounceless_physics_material = preload("res://Physics Materials/Ball2.tres")
 
@@ -68,6 +69,7 @@ func _enable():
 	collision_layer = 1
 	mass = _original_mass
 	physics_material_override = default_physics_material
+	player._shot_type = Player.ShotType.Normal
 
 
 func _on_body_entered(body):
@@ -95,3 +97,6 @@ func _apply_dumbbell():
 
 func _apply_bounceless():
 	physics_material_override = bounceless_physics_material
+
+func _activate_snake_shot():
+	player._shot_type = Player.ShotType.Circular
