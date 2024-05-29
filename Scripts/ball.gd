@@ -15,11 +15,14 @@ var _is_enabled : bool = true
 var player : Player
 var has_sticky_item = false
 var pin_joints = []
+var _is_dumbbell = false
+var _original_mass = 0.75
 
 func _ready():
 	player = self.get_parent()
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	starting_position = position
+	mass = _original_mass
 
 func _process(delta):
 	
@@ -43,11 +46,13 @@ func _round_end():
 	$AnimatedSprite2D.play("Win", 1)
 
 func _disable():
+	_remove_all_pin_joints()
 	_is_enabled = false
 	$CollisionShape2D.disabled = true
 	$AnimatedSprite2D.play("End")
 	collision_layer = 8
 	global_position = Vector2()
+	_is_dumbbell = false
 
 func _enable():
 	_is_enabled = true
@@ -57,6 +62,7 @@ func _enable():
 	$CollisionShape2D.disabled = false
 	$AnimatedSprite2D.play("Idle")
 	collision_layer = 1
+	mass = _original_mass
 
 
 func _on_body_entered(body):
@@ -78,3 +84,6 @@ func _remove_all_pin_joints():
 		if pin_joint:
 			pin_joint.queue_free()
 	pin_joints.clear()
+
+func _apply_dumbbell():
+	mass = 3

@@ -45,7 +45,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Change_Position" type="Node2D"]
+[node name="Change_Position" type="Node2D" groups=["Destructible_Object"]]
 
 [node name="Area2D" type="Area2D" parent="."]
 script = ExtResource("1_yhwoe")
@@ -55,6 +55,6 @@ shape = SubResource("CircleShape2D_11wbx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_g6rhk")
-frame_progress = 0.0356706
+frame_progress = 0.0231702
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

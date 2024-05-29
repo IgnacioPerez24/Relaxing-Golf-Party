@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqaf7"]
 size = Vector2(8, 6)
 
-[node name="Chew" type="Node2D"]
+[node name="Chew" type="Node2D" groups=["Destructible_Object"]]
 rotation = -0.845748
 script = ExtResource("1_rmu1t")
 
