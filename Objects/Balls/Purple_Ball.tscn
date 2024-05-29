@@ -98,4 +98,5 @@ default_color = Color(1, 1, 1, 0.466667)
 antialiased = true
 script = ExtResource("9_orjyb")
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

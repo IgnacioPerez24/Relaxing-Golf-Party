@@ -1,6 +1,6 @@
 extends TextureButton
 
-enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange}
+enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew}
 
 var cartIcon = preload("res://Sprites/Items Image/Kart.png")
 var candyVanIcon = preload("res://Sprites/Items Image/CandyGolf.png")
@@ -9,6 +9,7 @@ var boxingGloveIcon = preload("res://Sprites/Items Image/BoxingGlove.png")
 var blackHoleIcon = preload("res://Sprites/Items Image/BlackHole.png")
 var bombIcon = preload("res://Sprites/Items Image/Bomb.png")
 var positionChangeIcon = preload("res://Sprites/Items Image/Change_position1.png")
+var chewIcon = preload("res://Sprites/Items Image/Chew.png")
 
 var itemList : Array
 var rng = RandomNumberGenerator.new()
@@ -18,7 +19,7 @@ var itemImage
 
 func _assign():
 	show()
-	var n = rng.randi_range(0,6)
+	var n = rng.randi_range(0,7)
 	match n:
 		0:
 			itemType = Item.Cart
@@ -41,6 +42,9 @@ func _assign():
 		6:
 			itemType = Item.PositionChange
 			itemImage = positionChangeIcon
+		7:
+			itemType = Item.Chew
+			itemImage = chewIcon
 		
 	$".".texture_normal = itemImage
 
@@ -64,5 +68,9 @@ func _on_pressed():
 			GameManager.Give_Item(GameManager.Bomb)
 		Item.PositionChange:
 			GameManager.Give_Item(GameManager.PositionChange)
+		Item.Chew:
+			GameManager.Give_Item(GameManager.Chew)
+	
+	
 	GameManager._change_player()
 	_disable()

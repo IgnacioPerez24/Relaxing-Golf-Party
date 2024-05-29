@@ -13,6 +13,8 @@ var _shoot_number : int = 0
 var starting_position : Vector2
 var _is_enabled : bool = true
 var player : Player
+var has_sticky_item = false
+var pin_joints = []
 
 func _ready():
 	player = self.get_parent()
@@ -55,3 +57,24 @@ func _enable():
 	$CollisionShape2D.disabled = false
 	$AnimatedSprite2D.play("Idle")
 	collision_layer = 1
+
+
+func _on_body_entered(body):
+	if body is Ball and has_sticky_item:
+		_create_pin_joint(body)
+		print(str(self.name) + " sticked to " + str(body.name))
+		has_sticky_item = false
+
+func _create_pin_joint(other_ball):
+	var pin_joint = PinJoint2D.new()
+	pin_joint.position = global_position
+	pin_joint.node_a = get_path()
+	pin_joint.node_b = other_ball.get_path()
+	get_tree().current_scene.add_child(pin_joint)
+	pin_joints.append(pin_joint)
+
+func _remove_all_pin_joints():
+	for pin_joint in pin_joints:
+		if pin_joint:
+			pin_joint.queue_free()
+	pin_joints.clear()

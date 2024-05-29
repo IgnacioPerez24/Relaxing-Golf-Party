@@ -9,11 +9,12 @@ var CandyVan = preload("res://Objects/Items/Candy_Van.tscn")
 var Cart = preload("res://Objects/Items/Path_Cart.tscn")
 var Tnt = preload("res://Objects/Items/TNT.tscn")
 var PositionChange = preload("res://Objects/Items/Change_Position.tscn")
+var Chew = preload ("res://Objects/Items/Chew.tscn")
 
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
-var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange]
+var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew]
 var SceneItems : Array = []
 var current_scene
 var actual_phase : GamePhaseEnum

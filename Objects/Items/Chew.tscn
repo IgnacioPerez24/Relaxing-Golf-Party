@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://dx15qm6w2spvm"]
+
+[ext_resource type="Script" path="res://Scripts/Chew.gd" id="1_rmu1t"]
+[ext_resource type="Texture2D" uid="uid://db1wovvjn7wn1" path="res://Sprites/Items/Gum/Gum.png" id="2_7fflk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqaf7"]
+size = Vector2(8, 6)
+
+[node name="Chew" type="Node2D"]
+rotation = -0.845748
+script = ExtResource("1_rmu1t")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_kqaf7")
+
+[node name="Gum" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+rotation = 0.847168
+texture = ExtResource("2_7fflk")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
