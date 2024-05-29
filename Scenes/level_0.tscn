@@ -45,10 +45,6 @@ zoom = Vector2(4.445, 4.445)
 position = Vector2(-40, -40)
 _player_color = 1
 
-[node name="Blue Player" parent="." instance=ExtResource("2_vjiqp")]
-position = Vector2(-40, -40)
-_player_color = 2
-
 [node name="Green Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
 _player_color = 3

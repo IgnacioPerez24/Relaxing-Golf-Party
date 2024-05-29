@@ -24,17 +24,17 @@ var items_placed : int = 0
 var players_reposited : int = 0
 var editModeHasEnded : bool = false
 
-var _finished_player_list : Array [Player] = []
-var _lost_player_list : Array [Player] = []
-var _win_player_list : Array [Player] = []
+var _finished_player_list : Array[Player] = []
+var _lost_player_list : Array[Player] = []
+var _win_player_list : Array[Player] = []
 
 signal GameStarted
 signal GameInitialized
 
 func _process(delta):
-	if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list: 
+	if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
 		_change_player()
-	if _finished_player_list.size()+_win_player_list.size()+_lost_player_list.size() >= 4:
+	if _finished_player_list.size() + _win_player_list.size() + _lost_player_list.size() >= _player_list.size():
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		_calculate_players_scores()
 		_finished_player_list.clear()
@@ -94,7 +94,7 @@ func Give_Item(item):
 	_actual_player._item_selected = item
 	print(str(_actual_player._item_selected) + " " + str(itemsSelected) + ": items Selected")
 
-	if itemsSelected >= 4:
+	if itemsSelected >= _player_list.size():
 		ObjectSelectionMenu.hide()
 		itemsSelected = 0
 		_change_phase(GamePhaseEnum.GameEditModeOn)
@@ -123,29 +123,27 @@ func _change_phase(new_phase):
 func _player_finished():
 	players_finished += 1
 	
-	if players_finished >= 4:
+	if players_finished >= _player_list.size():
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		ObjectSelectionMenu.show()
 		ObjectSelectionMenu._activate()
 		players_finished = 0
-		
 
 func _calculate_players_scores():
-	
 	var puntos_base = 100
 	var factor_de_penalizacion = 10.0
 	
-	for Player in _win_player_list:
-			var tiros = Player.shots
-			var puntos = puntos_base - (tiros * factor_de_penalizacion)
-			if puntos < 0:
-				puntos = 0
-			Player.score += puntos
-			print(str(Player.get_name()) + " has " + str(Player.score) + " points")
+	for player in _win_player_list:
+		var tiros = player.shots
+		var puntos = puntos_base - (tiros * factor_de_penalizacion)
+		if puntos < 0:
+			puntos = 0
+		player.score += puntos
+		print(str(player.get_name()) + " has " + str(player.score) + " points")
 
 func _item_placed():
 	items_placed += 1
-	if items_placed >= 4:
+	if items_placed >= _player_list.size():
 		_change_phase(GamePhaseEnum.Game)
 		editModeHasEnded = true
 		_reposition_player()
@@ -161,7 +159,7 @@ func _reposition_player():
 
 func _round_end():
 	print("Round Ended")
-	
+
 func _all_players_initialized() -> bool:
 	_await(0.1)
 	for player in _player_list:
