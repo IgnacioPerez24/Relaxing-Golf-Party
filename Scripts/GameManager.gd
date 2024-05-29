@@ -35,7 +35,7 @@ func _process(delta):
 	if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list: 
 		_change_player()
 	if _finished_player_list.size()+_win_player_list.size()+_lost_player_list.size() >= 4:
-		
+		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		_calculate_players_scores()
 		_finished_player_list.clear()
 		_win_player_list.clear()
@@ -132,7 +132,7 @@ func _player_finished():
 
 func _calculate_players_scores():
 	for Player in _win_player_list:
-			Player.score += 10 + (10 / Player.shots)
+			Player.score += 20 / Player.shots
 			print(str(Player.get_name()) + " has " + str(Player.score) + " points")
 
 func _item_placed():
