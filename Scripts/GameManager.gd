@@ -10,11 +10,12 @@ var Cart = preload("res://Objects/Items/Path_Cart.tscn")
 var Tnt = preload("res://Objects/Items/TNT.tscn")
 var PositionChange = preload("res://Objects/Items/Change_Position.tscn")
 var Chew = preload ("res://Objects/Items/Chew.tscn")
+var Dumbbell = preload ("res://Objects/Items/dumbbell.tscn")
 
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
-var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew]
+var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew, Dumbbell]
 var SceneItems : Array = []
 var current_scene
 var actual_phase : GamePhaseEnum
@@ -170,3 +171,4 @@ func _all_players_initialized() -> bool:
 
 func _await(seconds):
 	await get_tree().create_timer(seconds).timeout
+

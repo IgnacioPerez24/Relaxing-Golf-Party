@@ -1,0 +1,76 @@
+[gd_scene load_steps=6 format=3 uid="uid://cykkhqlq4okvf"]
+
+[ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
+[ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
+[ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
+[ext_resource type="PackedScene" uid="uid://b1kvtp4ssxppw" path="res://Scenes/PopUpScore.tscn" id="5_vf37m"]
+[ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="9_eefsj"]
+
+[node name="Level 0" type="Node2D"]
+
+[node name="World" type="TileMap" parent="."]
+z_index = -1
+texture_filter = 1
+tile_set = ExtResource("1_y13t2")
+format = 2
+layer_0/tile_data = PackedInt32Array(-196610, 65536, 1, -196609, 65536, 1, -262144, 65536, 1, -196607, 65536, 1, -262143, 65536, 1, -131073, 65536, 1, -262142, 65536, 1, -196606, 65536, 1, -262141, 65536, 1, -65538, 65536, 1, -65537, 65536, 1, -131072, 65536, 1, -131071, 65536, 1, -131070, 65536, 1, -131069, 65536, 1, -196608, 65536, 1, -131074, 65536, 1, -2, 65536, 1, -1, 65536, 1, -65536, 65536, 1, -65535, 65536, 1, -65534, 65536, 1, -65533, 65536, 1, -65532, 65536, 1, -131068, 65536, 1, -262140, 65536, 1, -327676, 65536, 1, -327677, 65536, 1, -327678, 65536, 1, -327679, 65536, 1, -327680, 65536, 1, -262145, 65536, 1, -262146, 65536, 1, -196612, 65536, 13, -131076, 65536, 1, -65540, 65536, 13, -196613, 65536, 13, -131077, 65536, 1, -65541, 65536, 13, -327675, 65536, 1, -262139, 65536, 1, -131067, 65536, 1, -65531, 65536, 1, -327682, 65536, 1, -327681, 65536, 1, -393216, 65536, 1, -393215, 65536, 1, -393214, 65536, 1, -393213, 65536, 1, -393212, 65536, 1, -393211, 65536, 1, 65534, 65536, 1, 65535, 65536, 1, 0, 65536, 1, 1, 65536, 1, 2, 65536, 1, 3, 65536, 1, 4, 65536, 1, 5, 65536, 1, -327686, 65536, 13, -262150, 65536, 1, -196614, 65536, 1, -131078, 65536, 1, -65542, 65536, 1, -6, 65536, 1, 65530, 65536, 13, -393210, 65536, 13, -327674, 65536, 1, -262138, 65536, 1, -196602, 2, 65536, -131066, 65536, 1, -65530, 65536, 1, 6, 65536, 13, 131066, 65536, 2, 131067, 65536, 2, 131068, 65536, 2, 131069, 65536, 2, 131070, 65536, 2, 131071, 65536, 2, 65536, 65536, 2, 65537, 65536, 2, 65538, 65536, 2, 65539, 65536, 2, 65540, 65536, 2, 65541, 65536, 2, 65542, 65536, 2, 65529, 0, 1, -7, 0, 1, -65543, 0, 1, -131079, 0, 1, -196615, 0, 1, -262151, 0, 1, -393222, 65536, 0, -393221, 65536, 0, -393220, 65536, 0, -393219, 65536, 0, -393218, 65536, 0, -393217, 65536, 0, -458752, 65536, 0, -458751, 65536, 0, -458750, 65536, 0, -458749, 65536, 0, -458748, 65536, 0, -458747, 65536, 0, -458746, 65536, 0, -393209, 131072, 1, -327673, 131072, 1, -262137, 131072, 1, -196601, 131072, 1, -131065, 131072, 1, -65529, 131072, 1, 7, 131072, 1, 65543, 131072, 2, -393223, 0, 0, -327687, 0, 1, 131065, 0, 2, -458745, 131072, 0, -524280, 131072, 6, 131080, 131072, 8, 196600, 0, 8, -458760, 0, 6, -393224, 0, 7, -327688, 0, 7, -262152, 0, 7, -196616, 0, 7, -131080, 0, 7, -65544, 0, 7, -8, 0, 7, 65528, 0, 7, 131064, 0, 7, 196602, 65536, 8, 196601, 65536, 8, 196603, 65536, 8, 196604, 65536, 8, 196605, 65536, 8, 196606, 65536, 8, 196607, 65536, 8, 131072, 65536, 8, 131073, 65536, 8, 131074, 65536, 8, 131075, 65536, 8, 131076, 65536, 8, 131077, 65536, 8, 131078, 65536, 8, 131079, 65536, 8, 65544, 131072, 7, 8, 131072, 7, -65528, 131072, 7, -131064, 131072, 7, -196600, 131072, 7, -262136, 131072, 7, -327672, 131072, 7, -393208, 131072, 7, -458744, 131072, 7, -458759, 65536, 6, -458758, 65536, 6, -458757, 65536, 6, -458756, 65536, 6, -458755, 65536, 6, -458754, 65536, 6, -458753, 65536, 6, -524288, 65536, 6, -524287, 65536, 6, -524286, 65536, 6, -524285, 65536, 6, -524284, 65536, 6, -524283, 65536, 6, -524282, 65536, 6, -524281, 65536, 6, -196604, 65536, 1, -196603, 65536, 1, -5, 65536, 13, -4, 65536, 13, -262149, 65536, 13, -262148, 65536, 13, 65531, 65536, 1, 65532, 65536, 1, 65533, 65536, 1, -327685, 65536, 1, -327684, 65536, 1, -327683, 65536, 1, -65539, 65536, 1, -3, 65536, 1, -262147, 65536, 1, -196611, 65536, 1, -196605, 65536, 1, -131075, 65536, 1)
+layer_1/name = "Flag"
+layer_1/enabled = true
+layer_1/modulate = Color(1, 1, 1, 1)
+layer_1/y_sort_enabled = false
+layer_1/y_sort_origin = 0
+layer_1/z_index = 0
+layer_1/tile_data = PackedInt32Array()
+layer_2/name = "Whater"
+layer_2/enabled = true
+layer_2/modulate = Color(1, 1, 1, 1)
+layer_2/y_sort_enabled = false
+layer_2/y_sort_origin = 0
+layer_2/z_index = 0
+layer_2/tile_data = PackedInt32Array()
+layer_3/name = "Sand"
+layer_3/enabled = true
+layer_3/modulate = Color(1, 1, 1, 1)
+layer_3/y_sort_enabled = false
+layer_3/y_sort_origin = 0
+layer_3/z_index = 0
+layer_3/tile_data = PackedInt32Array()
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(8, -40)
+zoom = Vector2(4.445, 4.445)
+
+[node name="Red Player" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
+_player_color = 1
+
+[node name="Blue Player" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
+_player_color = 2
+
+[node name="Green Player" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
+_player_color = 3
+
+[node name="Purple Player" parent="." instance=ExtResource("2_vjiqp")]
+position = Vector2(-40, -40)
+_player_color = 4
+
+[node name="Level Manager" type="Node" parent="."]
+script = ExtResource("3_t8bmh")
+
+[node name="ObjectSelectionMenu" parent="." instance=ExtResource("9_eefsj")]
+visible = false
+offset_left = -95.9999
+offset_top = -99.0
+offset_right = -95.9999
+offset_bottom = -99.0
+scale = Vector2(0.183268, 0.183268)
+
+[node name="Scores" parent="." instance=ExtResource("5_vf37m")]
+offset_left = -191.0
+offset_top = -230.0
+offset_right = -191.0
+offset_bottom = -230.0
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]

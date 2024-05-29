@@ -1,14 +1,12 @@
-extends Label
+extends Control
 
-var tween
+@onready var label_1 = $Label
+@onready var label_2 = $Label2
+@onready var label_3 = $Label3
+@onready var label_4 = $Label4
 
-func _ready():
-	tween = get_tree().create_tween()
-	
 func _process(delta):
-	pass
-func start(Size: Vector2, pos: Vector2, direction: int = 12 ,label_text: String = "+1") -> void:
-	size = Size
-	text = label_text
-	
-	tween.interpolate_property(self, "rect_position", pos, Vector2(pos.x, pos.y + distance * direction), 0.3 Tween.TRANS_CUBIC, Tween.EASE_OUT))
+	label_1.text = str(GameManager._player_list[0].name)+ ": " + str(GameManager._player_list[0].score)
+	label_2.text = str(GameManager._player_list[1].name)+ ": " + str(GameManager._player_list[1].score)
+	label_3.text = str(GameManager._player_list[2].name)+ ": " + str(GameManager._player_list[2].score)
+	label_4.text = str(GameManager._player_list[3].name)+ ": " + str(GameManager._player_list[3].score)
