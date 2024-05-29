@@ -49,6 +49,7 @@ func _disable():
 
 func _enable():
 	_is_enabled = true
+	_shoot_number = 0
 	finish = false
 	position = starting_position
 	$CollisionShape2D.disabled = false

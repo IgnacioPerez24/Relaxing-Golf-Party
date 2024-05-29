@@ -131,8 +131,16 @@ func _player_finished():
 		
 
 func _calculate_players_scores():
+	
+	var puntos_base = 100
+	var factor_de_penalizacion = 10.0
+	
 	for Player in _win_player_list:
-			Player.score += 20 / Player.shots
+			var tiros = Player.shots
+			var puntos = puntos_base - (tiros * factor_de_penalizacion)
+			if puntos < 0:
+				puntos = 0
+			Player.score += puntos
 			print(str(Player.get_name()) + " has " + str(Player.score) + " points")
 
 func _item_placed():

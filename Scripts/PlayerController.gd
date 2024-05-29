@@ -18,7 +18,7 @@ var _game_phase
 var _ball_finish : bool = false
 var _ball_enabled_state : bool = false
 var score : float = 0
-var shots
+var shots = 0
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -32,10 +32,6 @@ var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 
-var _tnt_object = preload("res://Objects/Items/bomb.tscn")
-var _kart_object = preload("res://Objects/Items/Path_Cart.tscn")
-var _boxing_glove_object = preload("res://Objects/Items/Boxing_Glove.tscn")
-var _black_hole_object = preload("res://Objects/Items/Black_Hole.tscn")
 
 func _add_player_to_list():
 	GameManager._player_list.append(self)

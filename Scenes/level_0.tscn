@@ -43,22 +43,18 @@ zoom = Vector2(4.445, 4.445)
 
 [node name="Red Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 1
 
 [node name="Blue Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 2
 
 [node name="Green Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 3
 
 [node name="Purple Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = null
 _player_color = 4
 
 [node name="Level Manager" type="Node" parent="."]
@@ -77,3 +73,5 @@ position = Vector2(26, -41)
 
 [node name="Candy_Van" parent="." instance=ExtResource("6_16gou")]
 position = Vector2(-75, -41)
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]
