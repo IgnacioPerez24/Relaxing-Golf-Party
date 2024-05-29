@@ -10,6 +10,7 @@ func _on_area_2d_body_entered(body):
 		body._disable()
 		GameManager._win_player_list.append(body.player)
 		on_player_enter()
+		$Path2D/PathFollow2D/Area2D/CollisionShape2D.queue_free()
 
 func _disapear():
 	queue_free()

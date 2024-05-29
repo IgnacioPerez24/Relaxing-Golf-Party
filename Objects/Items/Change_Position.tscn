@@ -55,6 +55,6 @@ shape = SubResource("CircleShape2D_11wbx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_g6rhk")
-frame_progress = 0.329019
+frame_progress = 0.524136
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
