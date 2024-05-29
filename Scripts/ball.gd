@@ -17,6 +17,10 @@ var has_sticky_item = false
 var pin_joints = []
 var _is_dumbbell = false
 var _original_mass = 0.75
+var _is_bounceless= false
+
+var default_physics_material = preload("res://Physics Materials/Ball.tres")
+var bounceless_physics_material = preload("res://Physics Materials/Ball2.tres")
 
 func _ready():
 	player = self.get_parent()
@@ -63,6 +67,7 @@ func _enable():
 	$AnimatedSprite2D.play("Idle")
 	collision_layer = 1
 	mass = _original_mass
+	physics_material_override = default_physics_material
 
 
 func _on_body_entered(body):
@@ -87,3 +92,6 @@ func _remove_all_pin_joints():
 
 func _apply_dumbbell():
 	mass = 3
+
+func _apply_bounceless():
+	physics_material_override = bounceless_physics_material

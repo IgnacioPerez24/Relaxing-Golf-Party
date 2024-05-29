@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=8 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
 [ext_resource type="PackedScene" uid="uid://b1kvtp4ssxppw" path="res://Scenes/PopUpScore.tscn" id="5_vf37m"]
+[ext_resource type="PackedScene" uid="uid://kw36eg326rs1" path="res://Objects/Items/Bounceless.tscn" id="6_f82vy"]
+[ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="7_u167h"]
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="9_eefsj"]
 
 [node name="Level 0" type="Node2D"]
@@ -73,3 +75,11 @@ offset_top = -162.0
 offset_right = -269.0
 offset_bottom = -162.0
 scale = Vector2(0.5, 0.5)
+
+[node name="Bounceless" parent="." instance=ExtResource("6_f82vy")]
+position = Vector2(-6, -40)
+
+[node name="Chew" parent="." instance=ExtResource("7_u167h")]
+position = Vector2(-31, -53)
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]
