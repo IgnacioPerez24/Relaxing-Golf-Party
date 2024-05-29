@@ -1,0 +1,60 @@
+[gd_scene load_steps=12 format=3 uid="uid://b0iwujgg3vg6e"]
+
+[ext_resource type="Script" path="res://Scripts/Change_Position.gd" id="1_yhwoe"]
+[ext_resource type="Texture2D" uid="uid://dl74ln6ly4eru" path="res://Sprites/Items/Change Position/Change_position1.png" id="2_p0hdh"]
+[ext_resource type="Texture2D" uid="uid://dhcfcl537mo3d" path="res://Sprites/Items/Change Position/Change_position2.png" id="3_0e2vo"]
+[ext_resource type="Texture2D" uid="uid://dh6jgxdfp3cug" path="res://Sprites/Items/Change Position/Change_position3.png" id="4_2wmgd"]
+[ext_resource type="Texture2D" uid="uid://b7dksyh6exjbr" path="res://Sprites/Items/Change Position/Change_position4.png" id="5_eb7ls"]
+[ext_resource type="Texture2D" uid="uid://cvcj6ts7xs6an" path="res://Sprites/Items/Change Position/Change_position5.png" id="6_n8i00"]
+[ext_resource type="Texture2D" uid="uid://bmkyr705ehdyu" path="res://Sprites/Items/Change Position/Change_position6.png" id="7_1d13n"]
+[ext_resource type="Texture2D" uid="uid://dc0cxm7o3t2ob" path="res://Sprites/Items/Change Position/Change_position7.png" id="8_4c3ib"]
+[ext_resource type="Texture2D" uid="uid://bsthl3eurmppx" path="res://Sprites/Items/Change Position/Change_position8.png" id="9_ctm6a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_11wbx"]
+radius = 9.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g6rhk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_p0hdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0e2vo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2wmgd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_eb7ls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_n8i00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1d13n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4c3ib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ctm6a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Change_Position" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("1_yhwoe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_11wbx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_g6rhk")
+frame_progress = 0.130466
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

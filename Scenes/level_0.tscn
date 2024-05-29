@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=6 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_vjiqp"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
+[ext_resource type="PackedScene" uid="uid://b0iwujgg3vg6e" path="res://Objects/Items/Change_Position.tscn" id="5_vplf0"]
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="9_eefsj"]
 
 [node name="Level 0" type="Node2D"]
@@ -63,10 +64,12 @@ _player_color = 4
 script = ExtResource("3_t8bmh")
 
 [node name="ObjectSelectionMenu" parent="." instance=ExtResource("9_eefsj")]
+visible = false
 offset_left = -95.9999
 offset_top = -99.0
 offset_right = -95.9999
 offset_bottom = -99.0
 scale = Vector2(0.183268, 0.183268)
 
-[connection signal="body_entered" from="World/@Area2D@24108" to="World/@Area2D@24108" method="_on_body_entered" flags=18]
+[node name="Change_Position" parent="." instance=ExtResource("5_vplf0")]
+position = Vector2(26, -41)

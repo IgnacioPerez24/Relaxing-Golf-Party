@@ -13,7 +13,7 @@ func _process(delta):
 
 func _on_body_entered(body):
 	if body.is_in_group("Player_Ball"):
-		if body.get_linear_velocity().length() < 35:
+		if body.get_linear_velocity().length() < 30:
 			body.finish_position = position
 			body.finish = true
 			body._round_end()

@@ -45,6 +45,7 @@ func _disable():
 	$CollisionShape2D.disabled = true
 	$AnimatedSprite2D.play("End")
 	collision_layer = 8
+	global_position = Vector2()
 
 func _enable():
 	_is_enabled = true

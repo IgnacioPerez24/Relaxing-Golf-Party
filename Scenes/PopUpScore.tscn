@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1kvtp4ssxppw"]
+
+[ext_resource type="Script" path="res://Scripts/PopUpScore.gd" id="1_oxhuo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4bj5x"]
+font_size = 190
+
+[node name="PopUpScore" type="Label"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 7.0
+offset_right = 219.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.204311, 0.133311)
+label_settings = SubResource("LabelSettings_4bj5x")
+script = ExtResource("1_oxhuo")

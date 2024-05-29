@@ -1,0 +1,28 @@
+extends Area2D
+
+func _ready():
+	$"../AnimatedSprite2D".play("default")
+	$CollisionShape2D.disabled = true
+
+func _process(delta):
+	if GameManager._all_players_initialized():
+		$CollisionShape2D.disabled = false
+
+func _on_body_entered(body):
+	if body is Ball :
+		_swap_players_positions()
+
+func _swap_players_positions():
+	var ball_positions = []
+	for player in GameManager._player_list:
+		ball_positions.append(player._ball.global_position)
+		
+	ball_positions.shuffle()
+		
+	for i in range(GameManager._player_list.size()):
+		GameManager._player_list[i]._ball.global_position = ball_positions[i]
+		
+	print("Players positions swapped")
+	
+	get_parent().queue_free()
+	

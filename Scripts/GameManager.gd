@@ -8,11 +8,12 @@ var BoxinGlove = preload("res://Objects/Items/Boxing_Glove.tscn")
 var CandyVan = preload("res://Objects/Items/Candy_Van.tscn")
 var Cart = preload("res://Objects/Items/Path_Cart.tscn")
 var Tnt = preload("res://Objects/Items/TNT.tscn")
+var PositionChange = preload("res://Objects/Items/Change_Position.tscn")
 
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
-var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt]
+var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange]
 var SceneItems : Array = []
 var current_scene
 var actual_phase : GamePhaseEnum
@@ -152,3 +153,13 @@ func _reposition_player():
 
 func _round_end():
 	print("Round Ended")
+	
+func _all_players_initialized() -> bool:
+	_await(0.1)
+	for player in _player_list:
+		if player._ball == null or player._ball.global_position == Vector2():
+			return false
+	return true
+
+func _await(seconds):
+	await get_tree().create_timer(seconds).timeout
