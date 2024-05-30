@@ -1,4 +1,4 @@
 extends TextureButton
 
 func _on_pressed():
-	pass
+	get_tree().change_scene_to_packed(GameManager._select_random_level())

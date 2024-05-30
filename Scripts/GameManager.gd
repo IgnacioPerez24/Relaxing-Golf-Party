@@ -15,6 +15,12 @@ var Bounceless = preload("res://Objects/Items/Bounceless.tscn")
 var Snake = preload("res://Objects/Items/Snake.tscn")
 var Zigzag = preload("res://Objects/Items/ZigZag.tscn")
 
+var level0 = preload("res://Scenes/level_0.tscn")
+var level1 = preload("res://Scenes/level_1.tscn")
+var level2 = preload("res://Scenes/level_2.tscn")
+var level3 = preload("res://Scenes/level_3.tscn")
+
+
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
@@ -28,10 +34,13 @@ var players_finished : int = 0
 var items_placed : int = 0
 var players_reposited : int = 0
 var editModeHasEnded : bool = false
+var rng = RandomNumberGenerator.new()
+var WinnerScene
 
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
 var _win_player_list : Array[Player] = []
+var _levels : Array[PackedScene] = [level0, level1, level2, level3]
 
 signal GameStarted
 signal GameInitialized
@@ -45,6 +54,11 @@ func _process(delta):
 		_finished_player_list.clear()
 		_win_player_list.clear()
 		_lost_player_list.clear()
+	
+	if check_winners_and_top_scorers() != null:
+		WinnerScene.show()
+		ObjectSelectionMenu.hide()
+
 
 func _change_player():
 	if not _round_ended():
@@ -174,4 +188,25 @@ func _all_players_initialized() -> bool:
 
 func _await(seconds):
 	await get_tree().create_timer(seconds).timeout
+
+func _select_random_level() -> PackedScene:
+	var i = 0
+	i = rng.randf_range(0,4)
+	return _levels[i]
+
+func check_winners_and_top_scorers() -> Player:
+	var winners = []
+	var max_score = 10
+	var max_score_player 
+
+	for player in _player_list:
+		if player != null and player.score >= max_score:
+			winners.append(player)
+			if max_score_player == null:
+				max_score_player = player
+			elif max_score_player.score < player.score:
+				max_score_player = player
+	
+	return max_score_player
+
 

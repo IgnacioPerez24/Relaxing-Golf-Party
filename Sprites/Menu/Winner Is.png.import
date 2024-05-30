@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd3du4ivbalda"
-path="res://.godot/imported/thumbnail.png-3f545d161fd110f6ef4e5b6d4c7c77a7.ctex"
+uid="uid://derylyqxpkrj4"
+path="res://.godot/imported/Winner Is.png-9e343e67f6378bddec0f25fb6052871a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://thumbnail.png"
-dest_files=["res://.godot/imported/thumbnail.png-3f545d161fd110f6ef4e5b6d4c7c77a7.ctex"]
+source_file="res://Sprites/Menu/Winner Is.png"
+dest_files=["res://.godot/imported/Winner Is.png-9e343e67f6378bddec0f25fb6052871a.ctex"]
 
 [params]
 

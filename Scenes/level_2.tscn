@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://1xxolxld5c13"]
+[gd_scene load_steps=8 format=3 uid="uid://1xxolxld5c13"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_a47mk"]
 [ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="1_hn8gk"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_oo52g"]
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="4_ne07l"]
 [ext_resource type="PackedScene" uid="uid://b1kvtp4ssxppw" path="res://Scenes/PopUpScore.tscn" id="5_iep55"]
+[ext_resource type="PackedScene" uid="uid://caxbsmrihnruk" path="res://Scenes/WinnerScene.tscn" id="7_ko3kd"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -40,7 +41,7 @@ layer_3/z_index = 0
 layer_3/tile_data = PackedInt32Array()
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(5, -2)
+position = Vector2(8, -2)
 zoom = Vector2(4.445, 4.445)
 
 [node name="Red Player" parent="." instance=ExtResource("2_xtmab")]
@@ -63,6 +64,7 @@ _player_color = 4
 script = ExtResource("3_oo52g")
 
 [node name="ObjectSelectionMenu" parent="." instance=ExtResource("4_ne07l")]
+visible = false
 offset_left = -113.0
 offset_top = -70.0
 offset_right = -113.0
@@ -75,3 +77,13 @@ offset_top = -110.0
 offset_right = -259.0
 offset_bottom = -110.0
 scale = Vector2(0.5, 0.5)
+
+[node name="WinnerScene" parent="." instance=ExtResource("7_ko3kd")]
+visible = false
+offset_left = -113.0
+offset_top = -74.0
+offset_right = -113.0
+offset_bottom = -74.0
+scale = Vector2(0.129013, 0.129013)
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]

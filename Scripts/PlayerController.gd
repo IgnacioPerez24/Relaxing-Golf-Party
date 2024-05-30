@@ -21,6 +21,7 @@ var _ball_finish : bool = false
 var _ball_enabled_state : bool = false
 var score : float = 0
 var shots = 0
+var string_color
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -63,12 +64,16 @@ func _change_mouse_color():
 	match _player_color:
 		color.Red:
 			Input.set_custom_mouse_cursor(_red_pointer)
+			string_color = "Red"
 		color.Blue:
 			Input.set_custom_mouse_cursor(_blue_pointer)
+			string_color = "Blue"
 		color.Green:
 			Input.set_custom_mouse_cursor(_green_pointer)
+			string_color = "Green"
 		color.Purple:
 			Input.set_custom_mouse_cursor(_purple_pointer)
+			string_color = "Purple"
 		color.None:
 			Input.set_custom_mouse_cursor(_default_pointer)
 

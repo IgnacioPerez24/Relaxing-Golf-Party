@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7ycnhy7dx87w"
-path="res://.godot/imported/00000.png-7baa699ce59db30a6f325383b261ed0f.ctex"
+uid="uid://cu12qq852yjg1"
+path="res://.godot/imported/Purple.png-30e3f2bbcac5f003838acedf76614ae1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://res/00000.png"
-dest_files=["res://.godot/imported/00000.png-7baa699ce59db30a6f325383b261ed0f.ctex"]
+source_file="res://Sprites/Menu/Purple.png"
+dest_files=["res://.godot/imported/Purple.png-30e3f2bbcac5f003838acedf76614ae1.ctex"]
 
 [params]
 

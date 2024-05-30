@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cb0v047wep4ri"]
+[gd_scene load_steps=8 format=3 uid="uid://cb0v047wep4ri"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_vmubl"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_gym66"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="4_cnkt2"]
 [ext_resource type="PackedScene" uid="uid://b1kvtp4ssxppw" path="res://Scenes/PopUpScore.tscn" id="5_omn3d"]
 [ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="6_20oxq"]
+[ext_resource type="PackedScene" uid="uid://caxbsmrihnruk" path="res://Scenes/WinnerScene.tscn" id="7_kfafp"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -38,7 +39,7 @@ layer_3/z_index = 0
 layer_3/tile_data = PackedInt32Array()
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(8, 14)
+position = Vector2(8, 16)
 zoom = Vector2(4.445, 4.445)
 
 [node name="Red Player" parent="." instance=ExtResource("2_gym66")]
@@ -61,6 +62,7 @@ _player_color = 4
 script = ExtResource("3_30kje")
 
 [node name="ObjectSelectionMenu" parent="." instance=ExtResource("4_cnkt2")]
+visible = false
 offset_left = -94.0
 offset_top = -52.0
 offset_right = -94.0
@@ -77,4 +79,12 @@ scale = Vector2(0.5, 0.5)
 [node name="TileMap" parent="." instance=ExtResource("6_20oxq")]
 position = Vector2(-15, -18)
 
-[connection signal="body_entered" from="World/@Area2D@294717" to="World/@Area2D@294717" method="_on_body_entered" flags=18]
+[node name="WinnerScene" parent="." instance=ExtResource("7_kfafp")]
+visible = false
+offset_left = -113.0
+offset_top = -70.0
+offset_right = -113.0
+offset_bottom = -70.0
+scale = Vector2(0.129013, 0.129013)
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]

@@ -6,18 +6,18 @@
 [ext_resource type="Script" path="res://Scripts/PlayButton.gd" id="4_1onds"]
 [ext_resource type="Script" path="res://Scripts/ExtiButton.gd" id="4_b3nxf"]
 
-[sub_resource type="Gradient" id="Gradient_1nndk"]
+[sub_resource type="Gradient" id="Gradient_g8ukb"]
 offsets = PackedFloat32Array(0, 0.204819)
 colors = PackedColorArray(0.847059, 0.827451, 0.811765, 1, 0.846804, 0.827317, 0.813522, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_60bq1"]
-gradient = SubResource("Gradient_1nndk")
+gradient = SubResource("Gradient_g8ukb")
 
-[sub_resource type="Gradient" id="Gradient_72abk"]
+[sub_resource type="Gradient" id="Gradient_cwix4"]
 colors = PackedColorArray(1, 1, 1, 0.509804, 0.964742, 0.964742, 0.964742, 0.478431)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_pgavc"]
-gradient = SubResource("Gradient_72abk")
+gradient = SubResource("Gradient_cwix4")
 width = 186
 
 [node name="Main Menu" type="CanvasLayer"]
@@ -36,6 +36,7 @@ theme_override_constants/margin_left = 120
 theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 80
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect4" type="TextureRect" parent="."]
 offset_left = -2096.0
