@@ -55,7 +55,7 @@ func _process(delta):
 		_win_player_list.clear()
 		_lost_player_list.clear()
 	
-	if check_winners_and_top_scorers() != null:
+	if check_winners_and_top_scorers() != null and WinnerScene != null and ObjectSelectionMenu != null:
 		WinnerScene.show()
 		ObjectSelectionMenu.hide()
 
@@ -131,7 +131,7 @@ func _change_phase(new_phase):
 	actual_phase = new_phase
 
 	await get_tree().create_timer(0.1).timeout
-	if actual_phase == GamePhaseEnum.Game:
+	if actual_phase == GamePhaseEnum.Game and ObjectSelectionMenu != null:
 		ObjectSelectionMenu.hide()
 
 	print(str(actual_phase))
@@ -196,7 +196,7 @@ func _select_random_level() -> PackedScene:
 
 func check_winners_and_top_scorers() -> Player:
 	var winners = []
-	var max_score = 10
+	var max_score = 500
 	var max_score_player 
 
 	for player in _player_list:
