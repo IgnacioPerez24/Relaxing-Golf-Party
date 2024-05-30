@@ -104,6 +104,8 @@ func Desactivate():
 		_ball._disable()
 
 func _input(event):
+	if event.is_action_pressed("Exit"):
+		get_tree().quit()
 	if _available:
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed("place_object"):
 			await get_tree().create_timer(0.1).timeout
