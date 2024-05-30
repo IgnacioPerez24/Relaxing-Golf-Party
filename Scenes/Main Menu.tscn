@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://dlgux8v045q74"]
+
+[ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_m0h0a"]
+[ext_resource type="Texture2D" uid="uid://b1q3vhpecxyiq" path="res://Sprites/Menu/Start.png" id="2_84b6l"]
+[ext_resource type="Texture2D" uid="uid://cqg5vbu1d8h2x" path="res://Sprites/Menu/Exit.png" id="3_k28xg"]
+[ext_resource type="Script" path="res://Scripts/PlayButton.gd" id="4_1onds"]
+[ext_resource type="Script" path="res://Scripts/ExtiButton.gd" id="4_b3nxf"]
+
+[sub_resource type="Gradient" id="Gradient_1nndk"]
+offsets = PackedFloat32Array(0, 0.204819)
+colors = PackedColorArray(0.847059, 0.827451, 0.811765, 1, 0.846804, 0.827317, 0.813522, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_60bq1"]
+gradient = SubResource("Gradient_1nndk")
+
+[sub_resource type="Gradient" id="Gradient_72abk"]
+colors = PackedColorArray(1, 1, 1, 0.509804, 0.964742, 0.964742, 0.964742, 0.478431)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pgavc"]
+gradient = SubResource("Gradient_72abk")
+width = 186
+
+[node name="Main Menu" type="CanvasLayer"]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -1.0
+offset_right = 2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+offset_left = -2096.0
+offset_top = -676.0
+offset_right = -1184.0
+offset_bottom = -188.0
+scale = Vector2(7.11065, 7.05832)
+texture = SubResource("GradientTexture1D_60bq1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 517.0
+offset_top = 58.0
+offset_right = 1112.0
+offset_bottom = 372.0
+scale = Vector2(1.40846, 1.40846)
+texture = ExtResource("1_m0h0a")
+
+[node name="TextureRect5" type="TextureRect" parent="."]
+offset_left = 697.0
+offset_top = 613.0
+offset_right = 1016.0
+offset_bottom = 693.0
+scale = Vector2(1.36, 1.36)
+texture = ExtResource("2_84b6l")
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+offset_left = 694.0
+offset_top = 748.0
+offset_right = 1013.0
+offset_bottom = 828.0
+scale = Vector2(1.36, 1.36)
+texture = ExtResource("3_k28xg")
+
+[node name="ExtiButton" type="TextureButton" parent="."]
+offset_left = 694.0
+offset_top = 747.0
+offset_right = 950.0
+offset_bottom = 787.0
+scale = Vector2(1.71144, 3.26019)
+texture_pressed = SubResource("GradientTexture1D_pgavc")
+stretch_mode = 0
+script = ExtResource("4_b3nxf")
+
+[node name="StartButton" type="TextureButton" parent="."]
+offset_left = 692.0
+offset_top = 609.0
+offset_right = 948.0
+offset_bottom = 649.0
+scale = Vector2(1.70754, 2.80844)
+texture_pressed = SubResource("GradientTexture1D_pgavc")
+stretch_mode = 0
+script = ExtResource("4_1onds")
+
+[connection signal="pressed" from="ExtiButton" to="ExtiButton" method="_on_pressed"]
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
