@@ -2,7 +2,7 @@ extends Node2D
 class_name Player
 
 enum color {None, Red, Blue, Green, Purple}
-enum ShotType {Normal, Circular}
+enum ShotType {Normal, Circular, Zigzag}
 
 @export var _available : bool = false
 @export var _player_color : color = color.None
@@ -42,6 +42,7 @@ func _ready():
 
 	if not _available:
 		pass
+		
 
 func _process(delta):
 	if _ball != null:
@@ -184,6 +185,8 @@ func _apply_shot():
 					_ball.apply_impulse(initial_impulse)
 					await get_tree().create_timer(0.1).timeout
 					_apply_circular_shot(force, end_point)
+				ShotType.Zigzag:
+					_apply_zigzag_shot(force, direction)
 
 			_ball._shoot_number += 1
 			await get_tree().create_timer(0.1).timeout
@@ -201,4 +204,15 @@ func _apply_circular_shot(force, target_position):
 		var direction = Vector2(cos(radians), sin(radians))
 		var impulse = direction * force * 0.1
 		_ball.apply_impulse(impulse)
-		await get_tree().create_timer(0.01).timeout  # Espera más corta para mayor suavidad
+		await get_tree().create_timer(0.01).timeout 
+
+func _apply_zigzag_shot(force, initial_direction):
+	var zigzag_impulse_strength = force / 4
+	var zigzag_angle = 45.0
+	var current_direction = initial_direction
+	for i in range(6):
+		var radians = deg_to_rad(zigzag_angle if i % 2 == 0 else -zigzag_angle)
+		var rotated_direction = current_direction.rotated(radians)
+		var impulse = rotated_direction * zigzag_impulse_strength
+		_ball.apply_impulse(impulse)
+		await get_tree().create_timer(0.2).timeout 

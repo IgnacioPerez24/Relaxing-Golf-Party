@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbia542xp05oj"]
+
+[ext_resource type="Script" path="res://Scripts/ZigZag.gd" id="1_wdywy"]
+[ext_resource type="Texture2D" uid="uid://kxdr8fmf8dia" path="res://Sprites/Items/ZigZag/ZigZag.png" id="2_oyl06"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tpf3"]
+size = Vector2(10, 10)
+
+[node name="ZigZag" type="Node2D"]
+script = ExtResource("1_wdywy")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_6tpf3")
+
+[node name="ZigZag" type="Sprite2D" parent="."]
+texture = ExtResource("2_oyl06")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

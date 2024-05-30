@@ -100,3 +100,6 @@ func _apply_bounceless():
 
 func _activate_snake_shot():
 	player._shot_type = Player.ShotType.Circular
+
+func _activate_zigzag_shot():
+	player._shot_type = Player.ShotType.Zigzag

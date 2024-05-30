@@ -1,6 +1,6 @@
 extends TextureButton
 
-enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, Dumbbell, Bounceless, Snake}
+enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag}
 
 var cartIcon = preload("res://Sprites/Items Image/Kart.png")
 var candyVanIcon = preload("res://Sprites/Items Image/CandyGolf.png")
@@ -13,6 +13,7 @@ var chewIcon = preload("res://Sprites/Items Image/Chew.png")
 var dumbbellIcon = preload("res://Sprites/Items Image/dumbbell.png")
 var bouncelessIcon = preload("res://Sprites/Items Image/Bounceless.png")
 var snakeIcon = preload("res://Sprites/Items Image/snake.png")
+var zigzagIcon = preload("res://Sprites/Items Image/ZigZag.png")
 
 var itemList : Array
 var rng = RandomNumberGenerator.new()
@@ -22,7 +23,7 @@ var itemImage
 
 func _assign():
 	show()
-	var n = rng.randi_range(0,10)
+	var n = rng.randi_range(0,11)
 	match n:
 		0:
 			itemType = Item.Cart
@@ -57,6 +58,9 @@ func _assign():
 		10:
 			itemType = Item.Snake
 			itemImage = snakeIcon
+		11: 
+			itemType = Item.Zigzag
+			itemImage = zigzagIcon
 		
 	$".".texture_normal = itemImage
 
@@ -88,6 +92,8 @@ func _on_pressed():
 			GameManager.Give_Item(GameManager.Bounceless)
 		Item.Snake:
 			GameManager.Give_Item(GameManager.Snake)
+		Item.Zigzag:
+			GameManager.Give_Item(GameManager.Zigzag)
 	
 	
 	GameManager._change_player()
