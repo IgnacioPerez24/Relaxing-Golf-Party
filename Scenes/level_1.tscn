@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://c37v7je8qsx3w"]
+[gd_scene load_steps=7 format=3 uid="uid://c37v7je8qsx3w"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_dlip3"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_ykshd"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_f53vr"]
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="4_85q82"]
 [ext_resource type="PackedScene" uid="uid://b1kvtp4ssxppw" path="res://Scenes/PopUpScore.tscn" id="5_hym5d"]
+[ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="6_p8epd"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -73,3 +74,6 @@ offset_top = -94.0
 offset_right = -175.0
 offset_bottom = -94.0
 scale = Vector2(0.359179, 0.359179)
+
+[node name="TileMap" parent="." instance=ExtResource("6_p8epd")]
+position = Vector2(8, -5)
