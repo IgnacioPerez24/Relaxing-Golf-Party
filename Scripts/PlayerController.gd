@@ -161,6 +161,7 @@ func _draw():
 				var arrow_point_2 = end_point - direction * 5 - perp
 				
 				draw_polygon([end_point, arrow_point_1, arrow_point_2], [color])
+				GameManager.camera.shake(0.2, clamped_distance / 300)
 		if _ball == null:
 			print("Ball is null")
 
@@ -168,6 +169,7 @@ func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
 			_apply_shot()
+			
 
 func _apply_shot():
 	if _available and _mouse_position != null and _ball != null:
@@ -194,6 +196,8 @@ func _apply_shot():
 					_apply_circular_shot(force, end_point)
 				ShotType.Zigzag:
 					_apply_zigzag_shot(force, direction)
+				
+			GameManager.camera.shake(0.1, force / 50)
 
 			_ball._shoot_number += 1
 			await get_tree().create_timer(0.1).timeout

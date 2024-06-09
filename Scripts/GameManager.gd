@@ -36,6 +36,7 @@ var players_reposited : int = 0
 var editModeHasEnded : bool = false
 var rng = RandomNumberGenerator.new()
 var WinnerScene
+var camera
 
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []

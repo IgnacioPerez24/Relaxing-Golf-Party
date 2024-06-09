@@ -72,7 +72,7 @@ script = ExtResource("1_uy86h")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_agdae")
-animation = &"Idle"
+animation = &"Win"
 speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -95,6 +95,8 @@ hue_variation_max = 0.26
 width_curve = SubResource("Curve_c2tsk")
 default_color = Color(1, 1, 1, 0.466667)
 script = ExtResource("8_154i0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
