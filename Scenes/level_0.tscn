@@ -86,6 +86,7 @@ scale = Vector2(0.129013, 0.129013)
 
 [node name="Main Camera" parent="." instance=ExtResource("8_frb8s")]
 position = Vector2(6, -40)
+ignore_rotation = false
 zoom = Vector2(4.26, 4.26)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]

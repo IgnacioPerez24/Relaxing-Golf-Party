@@ -43,7 +43,6 @@ func _ready():
 
 	if not _available:
 		pass
-		
 
 func _process(delta):
 	if _ball != null:
@@ -161,15 +160,12 @@ func _draw():
 				var arrow_point_2 = end_point - direction * 5 - perp
 				
 				draw_polygon([end_point, arrow_point_1, arrow_point_2], [color])
-				GameManager.camera.shake(0.2, clamped_distance / 300)
-		if _ball == null:
-			print("Ball is null")
+				#GameManager.camera.shake(0.2, clamped_distance / 300)
 
 func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
 			_apply_shot()
-			
 
 func _apply_shot():
 	if _available and _mouse_position != null and _ball != null:

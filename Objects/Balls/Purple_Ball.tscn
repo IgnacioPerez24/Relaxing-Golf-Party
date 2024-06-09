@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cjk2fwow4i78f" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-4.png" id="6_biydf"]
 [ext_resource type="Texture2D" uid="uid://blt7uqssr68r" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-5.png" id="7_mcmhk"]
 [ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="9_orjyb"]
+[ext_resource type="Curve" uid="uid://hla4j63jso2u" path="res://trails/Ball.tres" id="9_pt367"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_agdae"]
 animations = [{
@@ -52,10 +53,6 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncs8r"]
 radius = 2.0
 
-[sub_resource type="Curve" id="Curve_mgvwa"]
-_data = [Vector2(0, 0.168421), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
 [node name="Purple_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
 mass = 0.75
@@ -93,10 +90,12 @@ hue_variation_min = 0.26
 hue_variation_max = 0.26
 
 [node name="Trail" type="Line2D" parent="."]
-width_curve = SubResource("Curve_mgvwa")
+width = 5.0
+width_curve = ExtResource("9_pt367")
 default_color = Color(1, 1, 1, 0.466667)
 antialiased = true
 script = ExtResource("9_orjyb")
+length = 100
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

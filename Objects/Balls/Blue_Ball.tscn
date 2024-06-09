@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://yepn7rfmj1o7" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-4.png" id="6_67slu"]
 [ext_resource type="Texture2D" uid="uid://chrr63s7sjx7u" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-5.png" id="7_ml54b"]
 [ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="8_154i0"]
+[ext_resource type="Curve" uid="uid://hla4j63jso2u" path="res://trails/Ball.tres" id="8_kckle"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fx84q"]
 friction = 0.15
@@ -55,10 +56,6 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncs8r"]
 radius = 2.0
 
-[sub_resource type="Curve" id="Curve_c2tsk"]
-_data = [Vector2(0, 0.168421), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
 [node name="Blue_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
 mass = 0.75
@@ -92,9 +89,11 @@ hue_variation_min = 0.26
 hue_variation_max = 0.26
 
 [node name="Trail" type="Line2D" parent="."]
-width_curve = SubResource("Curve_c2tsk")
+width = 5.0
+width_curve = ExtResource("8_kckle")
 default_color = Color(1, 1, 1, 0.466667)
 script = ExtResource("8_154i0")
+length = 100
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
