@@ -1,26 +1,28 @@
 shader_type canvas_item;
-
-uniform float r = 0.0;
-uniform float offset: hint_range(0.0, 1.0) = 0.0;
-
-void vertex() {
-	VERTEX.xy *= 3.;
-}
+uniform vec4 color = vec4(1.0);
+uniform float diameter = 1.0; // Circle Diameter
+uniform float thickness = 0.05; // Outline thickness
+uniform float frequency = 10.0; // Controls the number of dots
+uniform float phase = 0.0; // Controls the rotation of the circle
 
 void fragment() {
-	mat2 rotation_matrix = mat2(vec2(cos(r), sin(r)), vec2(-sin(r), cos(r)));
-	mat2 scale_matrix = mat2(vec2(1.0, 0.0),vec2(0.0, TEXTURE_PIXEL_SIZE.x/TEXTURE_PIXEL_SIZE.y));
-	vec2 uv = (((UV * 2.0 - 1.0)*3.+1.0)/2.0-vec2(0.5))*scale_matrix;
-	vec2 uv_normal = uv * rotation_matrix * inverse(scale_matrix) + vec2(0.5);
-	uv = (uv * rotation_matrix + vec2(0.25)*offset*rotation_matrix)*inverse(scale_matrix)+vec2(0.5);
-	vec4 shadow;
-	vec4 real;
-	if(offset != 0.0 && uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0) {
-		vec4 c = texture(TEXTURE, uv);
-		shadow = vec4(0.,0.,0.,c.a-0.6);
-	}
-	if(uv_normal.x >= 0.0 && uv_normal.x <= 1.0 && uv_normal.y >= 0.0 && uv_normal.y <= 1.0) {
-		real = texture(TEXTURE,uv_normal);
-	}
-	COLOR = mix(shadow,real,real.a);
+  vec2 pos = UV - vec2(0.5);
+  float outer_radius = diameter / 2.0;
+  float inner_radius = outer_radius - thickness;
+  float outer_circle = step(length(pos), outer_radius);
+  float inner_circle = step(length(pos), inner_radius);
+  
+
+  float angle = atan(pos.y, pos.x);
+  if (angle < 0.0) {
+    angle += 2.0 * PI;
+  }
+
+  float wave = 0.5 * sin(frequency * angle + phase) + 0.5;
+  
+
+  float ring = outer_circle - inner_circle;
+  ring *= step(0.5, wave);
+  
+  COLOR = vec4(color.rgb, ring * color.a);
 }

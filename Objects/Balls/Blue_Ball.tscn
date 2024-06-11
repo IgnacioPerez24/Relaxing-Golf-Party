@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=19 format=3 uid="uid://bdlav3gwev2yf"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
+[ext_resource type="Shader" path="res://Shaders/Item Placer.gdshader" id="2_6t7hc"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_y03uf"]
 [ext_resource type="Texture2D" uid="uid://duv6agg5cqls0" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-1.png" id="3_ocrvh"]
 [ext_resource type="Texture2D" uid="uid://dlvq542yhkeqr" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-2.png" id="4_rvavs"]
@@ -56,8 +57,150 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncs8r"]
 radius = 2.0
 
+[sub_resource type="Animation" id="Animation_ci5ek"]
+resource_name = "player_activated"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Can Move Sprite:material:shader_parameter/diameter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.455, 0.975]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Can Move Sprite:material:shader_parameter/thickness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.03]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Can Move Sprite:material:shader_parameter/frequency")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [10.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Can Move Sprite:material:shader_parameter/phase")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 5.0, 10.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Can Move Sprite:material:shader_parameter/color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector4(1, 1, 1, 1), Vector4(1, 1, 1, 1), Vector4(1, 1, 1, -0.025)]
+}
+
+[sub_resource type="Animation" id="Animation_4vsp2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Can Move Sprite:material:shader_parameter/diameter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Can Move Sprite:material:shader_parameter/thickness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.03]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Can Move Sprite:material:shader_parameter/frequency")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [10.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Can Move Sprite:material:shader_parameter/phase")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Can Move Sprite:material:shader_parameter/color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector4(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i12kt"]
+_data = {
+"RESET": SubResource("Animation_4vsp2"),
+"player_activated": SubResource("Animation_ci5ek")
+}
+
 [sub_resource type="Gradient" id="Gradient_bdwar"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8inj5"]
+resource_local_to_scene = true
+shader = ExtResource("2_6t7hc")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+shader_parameter/diameter = 0.0
+shader_parameter/thickness = 0.03
+shader_parameter/frequency = 10.0
+shader_parameter/phase = 0.0
 
 [node name="Blue_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
@@ -99,6 +242,9 @@ script = ExtResource("8_154i0")
 length = 100
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_i12kt")
+}
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 emitting = false
@@ -113,6 +259,12 @@ initial_velocity_max = 20.55
 angular_velocity_min = 19.72
 angular_velocity_max = 157.81
 color_ramp = SubResource("Gradient_bdwar")
+
+[node name="Can Move Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_8inj5")
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(10.4875, 9.93927)
+texture = ExtResource("3_ocrvh")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

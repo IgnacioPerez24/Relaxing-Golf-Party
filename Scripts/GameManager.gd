@@ -93,6 +93,7 @@ func _activate_actual_player():
 	for player in _player_list:
 		player._available = false
 	_actual_player._available = true
+	_actual_player._player_activated_animation()
 	if editModeHasEnded:
 		_reposition_player()
 

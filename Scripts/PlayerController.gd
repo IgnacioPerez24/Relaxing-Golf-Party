@@ -229,3 +229,7 @@ func _apply_zigzag_shot(force, initial_direction):
 		var impulse = rotated_direction * zigzag_impulse_strength
 		_ball.apply_impulse(impulse)
 		await get_tree().create_timer(0.2).timeout 
+
+func _player_activated_animation():
+	if _ball != null:
+		_ball._ball_activated_animation()
