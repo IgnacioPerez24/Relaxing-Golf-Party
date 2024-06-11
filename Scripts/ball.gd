@@ -49,6 +49,7 @@ func _round_end():
 	rotation_degrees = 0
 	global_position = finish_position
 	$AnimatedSprite2D.play("Win", 1)
+	$Trail.visible = false
 
 func _disable():
 	_remove_all_pin_joints()
@@ -58,6 +59,7 @@ func _disable():
 	collision_layer = 8
 	global_position = Vector2()
 	_is_dumbbell = false
+	$Trail.visible = false
 
 func _enable():
 	_is_enabled = true
@@ -70,6 +72,7 @@ func _enable():
 	mass = _original_mass
 	physics_material_override = default_physics_material
 	player._shot_type = Player.ShotType.Normal
+	$Trail.visible = true
 
 
 func _on_body_entered(body):
@@ -77,6 +80,8 @@ func _on_body_entered(body):
 		_create_pin_joint(body)
 		print(str(self.name) + " sticked to " + str(body.name))
 		has_sticky_item = false
+		$CPUParticles2D.emitting = true
+	GameManager.camera.shake(0.25, linear_velocity.length() / 100)
 
 func _create_pin_joint(other_ball):
 	var pin_joint = PinJoint2D.new()

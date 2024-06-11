@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=14 format=3 uid="uid://bdlav3gwev2yf"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_y03uf"]
@@ -56,6 +56,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ncs8r"]
 radius = 2.0
 
+[sub_resource type="Gradient" id="Gradient_bdwar"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
 [node name="Blue_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
 mass = 0.75
@@ -96,6 +99,20 @@ script = ExtResource("8_154i0")
 length = 100
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 13.7
+initial_velocity_max = 20.55
+angular_velocity_min = 19.72
+angular_velocity_max = 157.81
+color_ramp = SubResource("Gradient_bdwar")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

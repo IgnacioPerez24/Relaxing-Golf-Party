@@ -23,6 +23,8 @@ var score : float = 0
 var shots = 0
 var string_color
 
+var test_item_place : bool = false
+
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
 var _green_pointer = load("res://Cursors/Pointer_Green.png")
@@ -107,12 +109,16 @@ func _input(event):
 		get_tree().quit()
 	if _available:
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed("place_object"):
-			await get_tree().create_timer(0.1).timeout
-			GameManager._change_player()
-			var BoxInstance = _item_selected.instantiate()
-			BoxInstance.position = get_global_mouse_position()
-			get_tree().get_root().add_child(BoxInstance)
-			GameManager._item_placed()
+			
+			if not test_item_place:
+				await get_tree().create_timer(0.1).timeout
+				GameManager._change_player()
+				var BoxInstance = _item_selected.instantiate()
+				BoxInstance.position = get_global_mouse_position()
+				get_tree().get_root().add_child(BoxInstance)
+				GameManager._item_placed()
+			else:
+				pass
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
 			if event.button_index == MOUSE_BUTTON_LEFT:
@@ -193,7 +199,7 @@ func _apply_shot():
 				ShotType.Zigzag:
 					_apply_zigzag_shot(force, direction)
 				
-			GameManager.camera.shake(0.1, force / 50)
+			#GameManager.camera.shake(0.1, force / 50)
 
 			_ball._shoot_number += 1
 			await get_tree().create_timer(0.1).timeout
