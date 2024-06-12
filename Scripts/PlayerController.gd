@@ -202,7 +202,7 @@ func _apply_shot():
 			#GameManager.camera.shake(0.1, force / 50)
 
 			_ball._shoot_number += 1
-			await get_tree().create_timer(0.1).timeout
+			await get_tree().create_timer(1).timeout
 			GameManager._change_player()
 
 func _apply_circular_shot(force, target_position):

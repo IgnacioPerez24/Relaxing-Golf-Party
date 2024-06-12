@@ -65,6 +65,7 @@ func _change_player():
 	if not _round_ended():
 		_player_index_current = (_player_index_current + 1) % _player_list.size()
 		_actual_player = _player_list[_player_index_current]
+		_actual_player._player_activated_animation()
 		if _actual_player._has_ended or _actual_player._ball_finish:
 			_change_player()
 		_activate_actual_player()
@@ -93,7 +94,8 @@ func _activate_actual_player():
 	for player in _player_list:
 		player._available = false
 	_actual_player._available = true
-	_actual_player._player_activated_animation()
+	
+	
 	if editModeHasEnded:
 		_reposition_player()
 

@@ -18,6 +18,7 @@ var pin_joints = []
 var _is_dumbbell = false
 var _original_mass = 0.75
 var _is_bounceless= false
+@onready var trail = $Trail
 
 
 
@@ -37,6 +38,10 @@ func _process(delta):
 		$AnimatedSprite2D.play("End")
 		_disable()
 	
+	if _is_enabled and !trail.visible:
+		trail.visible = true
+	elif not _is_enabled and trail.visible:
+		trail.visible = false
 
 func is_moving() -> bool:
 	return linear_velocity.length() > MOVEMENT_THRESHOLD
@@ -112,4 +117,5 @@ func _activate_zigzag_shot():
 	player._shot_type = Player.ShotType.Zigzag
 
 func _ball_activated_animation():
-	$AnimationPlayer.play("player_activated")
+	if _is_enabled:
+		$AnimationPlayer.play("player_activated")
