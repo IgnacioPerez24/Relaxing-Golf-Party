@@ -4,6 +4,8 @@ class_name Player
 enum color {None, Red, Blue, Green, Purple}
 enum ShotType {Normal, Circular, Zigzag}
 
+@onready var item_placer = $"Item Placer"
+
 @export var _available : bool = false
 @export var _player_color : color = color.None
 @export var _shot_type : ShotType = ShotType.Normal
@@ -22,8 +24,7 @@ var _ball_enabled_state : bool = false
 var score : float = 0
 var shots = 0
 var string_color
-
-var test_item_place : bool = false
+var test_item_place : bool = false # cambiar esto para la forma de ubicar objetos 
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -48,6 +49,7 @@ func _ready():
 
 func _process(delta):
 	if _ball != null:
+		item_placer.starting_position = _ball.starting_position
 		_ball_finish = _ball.finish
 		_ball_enabled_state = _ball._is_enabled
 		shots = _ball._shoot_number
@@ -60,6 +62,12 @@ func _process(delta):
 		GameManager._player_finished()
 		_ball.finish = false
 		_has_ended = false
+	
+	if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and test_item_place:
+		item_placer._enable()
+	
+	elif !_game_phase == GameManager.GamePhaseEnum.GameEditModeOn or !test_item_place:
+		item_placer._disable()
 
 func _change_mouse_color():
 	match _player_color:
@@ -117,8 +125,20 @@ func _input(event):
 				BoxInstance.position = get_global_mouse_position()
 				get_tree().get_root().add_child(BoxInstance)
 				GameManager._item_placed()
-			else:
-				pass
+			
+			elif test_item_place: # modo de testeo nuevo
+				
+				if event.button_index == MOUSE_BUTTON_LEFT:
+					if event.is_pressed():
+						_is_mouse_down = true
+					else: 
+						_is_mouse_down = false
+						_mouse_released()
+				if _is_mouse_down:
+					_mouse_position = get_local_mouse_position()
+				else:
+					_mouse_position = null
+				queue_redraw()
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
 			if event.button_index == MOUSE_BUTTON_LEFT:
@@ -134,8 +154,8 @@ func _input(event):
 		queue_redraw()
 
 func _draw():
-	if _available:
-		if _mouse_position != null and _ball != null and _ball._is_enabled:
+	if _available or item_placer._is_enabled:
+		if _mouse_position != null and _ball != null and _ball._is_enabled :
 			var start_point = _ball.position
 			var end_point = _mouse_position
 			var distance = _ball.position.distance_to(end_point)
@@ -233,3 +253,35 @@ func _apply_zigzag_shot(force, initial_direction):
 func _player_activated_animation():
 	if _ball != null:
 		_ball._ball_activated_animation()
+		
+# Función adicional para el item_placer
+func _apply_test_shot():
+	if _available and _mouse_position != null and item_placer != null:
+		if item_placer._is_enabled and not item_placer.is_moving():
+			var end_point = _mouse_position
+			var min_force = 10.0 
+			var max_force = 200.0
+			var max_distance = 30.0
+			var min_distance = 5.0  
+			var distance = item_placer.position.distance_to(end_point)
+			
+			var normalized_distance = clamp((distance - min_distance) / (max_distance - min_distance), 0.0, 1.0)
+			var force = lerp(min_force, max_force, normalized_distance)
+			var direction = -(end_point - item_placer.position).normalized()
+			
+			match _shot_type:
+				ShotType.Normal:
+					var impulse = direction * force
+					item_placer.apply_impulse(impulse)
+				ShotType.Circular:
+					var initial_impulse = direction * force
+					item_placer.apply_impulse(initial_impulse)
+					await get_tree().create_timer(0.1).timeout
+					_apply_circular_shot(force, end_point)
+				ShotType.Zigzag:
+					_apply_zigzag_shot(force, direction)
+				
+			#GameManager.camera.shake(0.1, force / 50)
+
+			await get_tree().create_timer(1).timeout
+			GameManager._change_player()

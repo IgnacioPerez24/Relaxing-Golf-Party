@@ -1,24 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://dcgnciagg2t7r"]
+[gd_scene load_steps=6 format=3 uid="uid://dcgnciagg2t7r"]
 
-[ext_resource type="Shader" path="res://Shaders/Item Placer.gdshader" id="1_utxc6"]
+[ext_resource type="Script" path="res://Scripts/Item Placer.gd" id="1_oit63"]
+[ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_vyj7r"]
 [ext_resource type="Texture2D" uid="uid://dkv7caatk0hud" path="res://Sprites/ItemPlacer.png" id="2_kg8ei"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wkjae"]
 radius = 3.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_84hji"]
-shader = ExtResource("1_utxc6")
-shader_parameter/color = Vector4(1, 1, 1, 1)
-shader_parameter/diameter = 1.0
-shader_parameter/thickness = 0.05
-shader_parameter/frequency = 10.0
-shader_parameter/phase = 0.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5vj8a"]
 
 [node name="Item Placer" type="RigidBody2D"]
+mass = 0.75
+physics_material_override = ExtResource("1_vyj7r")
+gravity_scale = 0.0
+script = ExtResource("1_oit63")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_wkjae")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_84hji")
+material = SubResource("ShaderMaterial_5vj8a")
 texture = ExtResource("2_kg8ei")
