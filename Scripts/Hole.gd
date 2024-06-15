@@ -14,6 +14,7 @@ func _on_body_entered(body):
 		if body.get_linear_velocity().length() < 30:
 			
 			body._remove_all_pin_joints()
+			body.trail.visible = true
 			body.finish_position = position
 			body.finish = true
 			body._round_end()

@@ -19,6 +19,7 @@ var _is_dumbbell = false
 var _original_mass = 0.75
 var _is_bounceless= false
 @onready var trail = $Trail
+var pin_joined_body
 
 
 
@@ -37,11 +38,12 @@ func _process(delta):
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.play("End")
 		_disable()
-	
-	if _is_enabled and !trail.visible:
-		trail.visible = true
-	elif not _is_enabled and trail.visible:
-		trail.visible = false
+#
+#	if _is_enabled and !trail.visible:
+#		await get_tree().create_timer(0.1).timeout
+#		trail.visible = true
+#	elif not _is_enabled and trail.visible:
+#		trail.visible = false
 
 func is_moving() -> bool:
 	return linear_velocity.length() > MOVEMENT_THRESHOLD
@@ -56,7 +58,7 @@ func _round_end():
 	rotation_degrees = 0
 	global_position = finish_position
 	$AnimatedSprite2D.play("Win", 1)
-	$Trail.visible = false
+	trail.visible = false
 
 func _disable():
 	_remove_all_pin_joints()
@@ -66,7 +68,8 @@ func _disable():
 	collision_layer = 8
 	global_position = Vector2()
 	_is_dumbbell = false
-	$Trail.visible = false
+	trail.visible = false
+	pin_joined_body = null
 
 func _enable():
 	_is_enabled = true
@@ -79,16 +82,20 @@ func _enable():
 	mass = _original_mass
 	physics_material_override = default_physics_material
 	player._shot_type = Player.ShotType.Normal
-	$Trail.visible = true
+	pin_joined_body = null
+	await get_tree().create_timer(2).timeout
+	trail.visible = true
 
 
 func _on_body_entered(body):
 	if body is Ball and has_sticky_item:
 		_create_pin_joint(body)
+		pin_joined_body = body
 		print(str(self.name) + " sticked to " + str(body.name))
 		has_sticky_item = false
-		$CPUParticles2D.emitting = true
-	GameManager.camera.shake(0.25, linear_velocity.length() / 100)
+	
+	if body != pin_joined_body:
+		GameManager.camera.shake(0.25, linear_velocity.length() / 100)
 
 func _create_pin_joint(other_ball):
 	var pin_joint = PinJoint2D.new()
