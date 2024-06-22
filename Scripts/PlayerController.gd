@@ -38,6 +38,8 @@ var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 
+var _previous_joy_button_state : bool = false
+
 func _add_player_to_list():
 	GameManager._player_list.append(self)
 
@@ -68,6 +70,24 @@ func _process(delta):
 	
 	elif !_game_phase == GameManager.GamePhaseEnum.GameEditModeOn or !test_item_place:
 		item_placer._disable()
+
+	# Control joystick movement
+	var joy_button_state = Input.is_joy_button_pressed(0, JOY_BUTTON_A)
+	if joy_button_state and not _previous_joy_button_state:
+		_is_mouse_down = true
+	elif not joy_button_state and _previous_joy_button_state:
+		_is_mouse_down = false
+		_mouse_released()
+	_previous_joy_button_state = joy_button_state
+		
+	var joy_x = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)  # Eje X del joystick izquierdo
+	var joy_y = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)  # Eje Y del joystick izquierdo
+	
+	if joy_x != 0 or joy_y != 0:
+		_mouse_position = _ball.position + Vector2(joy_x, joy_y) * 100
+	else:
+		_mouse_position = null
+	queue_redraw()
 
 func _change_mouse_color():
 	match _player_color:
