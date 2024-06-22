@@ -39,6 +39,7 @@ var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 
 var _previous_joy_button_state : bool = false
+var _use_joystick : bool = false
 
 func _add_player_to_list():
 	GameManager._player_list.append(self)
@@ -75,8 +76,10 @@ func _process(delta):
 	var joy_button_state = Input.is_joy_button_pressed(0, JOY_BUTTON_A)
 	if joy_button_state and not _previous_joy_button_state:
 		_is_mouse_down = true
+		_use_joystick = true
 	elif not joy_button_state and _previous_joy_button_state:
 		_is_mouse_down = false
+		_use_joystick = false
 		_mouse_released()
 	_previous_joy_button_state = joy_button_state
 		
@@ -84,10 +87,13 @@ func _process(delta):
 	var joy_y = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)  # Eje Y del joystick izquierdo
 	
 	if joy_x != 0 or joy_y != 0:
-		_mouse_position = _ball.position + Vector2(joy_x, joy_y) * 100
+		if _ball != null:
+			_mouse_position = _ball.position + Vector2(joy_x, joy_y) * 100
 	else:
 		_mouse_position = null
 	queue_redraw()
+	print(_mouse_position)
+	
 
 func _change_mouse_color():
 	match _player_color:
@@ -135,7 +141,7 @@ func Desactivate():
 func _input(event):
 	if event.is_action_pressed("Exit"):
 		get_tree().quit()
-	if _available:
+	if _available and not _use_joystick:  # Solo procesa el input del mouse si no se usa el joystick
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed("place_object"):
 			
 			if not test_item_place:
@@ -175,7 +181,7 @@ func _input(event):
 
 func _draw():
 	if _available or item_placer._is_enabled:
-		if _mouse_position != null and _ball != null and _ball._is_enabled :
+		if _mouse_position != null and _ball != null and _ball._is_enabled:
 			var start_point = _ball.position
 			var end_point = _mouse_position
 			var distance = _ball.position.distance_to(end_point)
@@ -239,13 +245,17 @@ func _apply_shot():
 				ShotType.Zigzag:
 					_apply_zigzag_shot(force, direction)
 				
-			#GameManager.camera.shake(0.1, force / 50)
-
+			# Restablecer los valores después de un tiro
+			_mouse_position = null
+			_is_mouse_down = false
+			
 			_ball._shoot_number += 1
 			await get_tree().create_timer(1).timeout
 			GameManager._change_player()
 
 func _apply_circular_shot(force, target_position):
+	if _ball == null:
+		return
 	var angle_increment = 10 
 	var ball_center = _ball.position
 	var target_direction = (target_position - ball_center).normalized()
@@ -260,6 +270,8 @@ func _apply_circular_shot(force, target_position):
 		await get_tree().create_timer(0.01).timeout 
 
 func _apply_zigzag_shot(force, initial_direction):
+	if _ball == null:
+		return
 	var zigzag_impulse_strength = force / 4
 	var zigzag_angle = 45.0
 	var current_direction = initial_direction
@@ -301,7 +313,9 @@ func _apply_test_shot():
 				ShotType.Zigzag:
 					_apply_zigzag_shot(force, direction)
 				
-			#GameManager.camera.shake(0.1, force / 50)
-
+			# Restablecer los valores después de un tiro
+			_mouse_position = null
+			_is_mouse_down = false
+			
 			await get_tree().create_timer(1).timeout
 			GameManager._change_player()
