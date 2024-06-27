@@ -41,6 +41,11 @@ var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
 var _previous_joy_button_state : bool = false
 var _use_joystick : bool = false
 
+# Variables para suavizado y sensibilidad
+var _joy_smoothing_factor : float = 1
+var _joy_sensitivity : float = 0.3
+var _smoothed_joy_position : Vector2 = Vector2.ZERO
+
 func _add_player_to_list():
 	GameManager._player_list.append(self)
 
@@ -86,13 +91,16 @@ func _process(delta):
 	var joy_x = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)  # Eje X del joystick izquierdo
 	var joy_y = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)  # Eje Y del joystick izquierdo
 	
-	if joy_x != 0 or joy_y != 0:
+	# Aplicar suavizado al movimiento del joystick
+	var raw_joy_position = Vector2(joy_x, joy_y) * _joy_sensitivity
+	_smoothed_joy_position = _smoothed_joy_position.lerp(raw_joy_position, _joy_smoothing_factor)
+	
+	if _smoothed_joy_position.length() > 0:
 		if _ball != null:
-			_mouse_position = _ball.position + Vector2(joy_x, joy_y) * 100
+			_mouse_position = _ball.position + _smoothed_joy_position * 100
 	else:
 		_mouse_position = null
 	queue_redraw()
-	print(_mouse_position)
 	
 
 func _change_mouse_color():
@@ -203,7 +211,7 @@ func _draw():
 			
 			if not _ball.is_moving():
 				var direction = (end_point - start_point).normalized()
-				direction = -direction
+				direction = direction
 				end_point = start_point + direction * clamped_distance
 				var line_end_point = end_point - direction * 5
 				draw_line(start_point, line_end_point, color, 1.75)
@@ -217,47 +225,47 @@ func _draw():
 func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
-			_apply_shot()
+			_apply_shot(_ball)
 
-func _apply_shot():
-	if _available and _mouse_position != null and _ball != null:
-		if _ball._is_enabled and not _ball.is_moving():
+func _apply_shot(_item_to_shot):
+	if _available and _mouse_position != null and _item_to_shot != null:
+		if _item_to_shot._is_enabled and not _item_to_shot.is_moving():
 			var end_point = _mouse_position
 			var min_force = 10.0 
 			var max_force = 200.0
 			var max_distance = 30.0
 			var min_distance = 5.0  
-			var distance = _ball.position.distance_to(end_point)
+			var distance = _item_to_shot.position.distance_to(end_point)
 			
 			var normalized_distance = clamp((distance - min_distance) / (max_distance - min_distance), 0.0, 1.0)
 			var force = lerp(min_force, max_force, normalized_distance)
-			var direction = -(end_point - _ball.position).normalized()
+			var direction = (end_point - _item_to_shot.position).normalized()
 			
 			match _shot_type:
 				ShotType.Normal:
 					var impulse = direction * force
-					_ball.apply_impulse(impulse)
+					_item_to_shot.apply_impulse(impulse)
 				ShotType.Circular:
 					var initial_impulse = direction * force
-					_ball.apply_impulse(initial_impulse)
+					_item_to_shot.apply_impulse(initial_impulse)
 					await get_tree().create_timer(0.1).timeout
-					_apply_circular_shot(force, end_point)
+					_apply_circular_shot(force, end_point, _item_to_shot)
 				ShotType.Zigzag:
-					_apply_zigzag_shot(force, direction)
+					_apply_zigzag_shot(force, direction, _item_to_shot)
 				
 			# Restablecer los valores después de un tiro
 			_mouse_position = null
 			_is_mouse_down = false
 			
-			_ball._shoot_number += 1
+			_item_to_shot._shoot_number += 1
 			await get_tree().create_timer(1).timeout
 			GameManager._change_player()
 
-func _apply_circular_shot(force, target_position):
-	if _ball == null:
+func _apply_circular_shot(force, target_position, _item_to_shot):
+	if _item_to_shot == null:
 		return
 	var angle_increment = 10 
-	var ball_center = _ball.position
+	var ball_center = _item_to_shot.position
 	var target_direction = (target_position - ball_center).normalized()
 	var initial_angle = rad_to_deg(atan2(target_direction.y, target_direction.x))
 	
@@ -266,11 +274,11 @@ func _apply_circular_shot(force, target_position):
 		var radians = deg_to_rad(angle)
 		var direction = Vector2(cos(radians), sin(radians))
 		var impulse = direction * force * 0.1
-		_ball.apply_impulse(impulse)
+		_item_to_shot.apply_impulse(impulse)
 		await get_tree().create_timer(0.01).timeout 
 
-func _apply_zigzag_shot(force, initial_direction):
-	if _ball == null:
+func _apply_zigzag_shot(force, initial_direction, _item_to_shot):
+	if _item_to_shot == null:
 		return
 	var zigzag_impulse_strength = force / 4
 	var zigzag_angle = 45.0
@@ -279,43 +287,9 @@ func _apply_zigzag_shot(force, initial_direction):
 		var radians = deg_to_rad(zigzag_angle if i % 2 == 0 else -zigzag_angle)
 		var rotated_direction = current_direction.rotated(radians)
 		var impulse = rotated_direction * zigzag_impulse_strength
-		_ball.apply_impulse(impulse)
+		_item_to_shot.apply_impulse(impulse)
 		await get_tree().create_timer(0.2).timeout 
 
 func _player_activated_animation():
 	if _ball != null:
 		_ball._ball_activated_animation()
-		
-# Función adicional para el item_placer
-func _apply_test_shot():
-	if _available and _mouse_position != null and item_placer != null:
-		if item_placer._is_enabled and not item_placer.is_moving():
-			var end_point = _mouse_position
-			var min_force = 10.0 
-			var max_force = 200.0
-			var max_distance = 30.0
-			var min_distance = 5.0  
-			var distance = item_placer.position.distance_to(end_point)
-			
-			var normalized_distance = clamp((distance - min_distance) / (max_distance - min_distance), 0.0, 1.0)
-			var force = lerp(min_force, max_force, normalized_distance)
-			var direction = -(end_point - item_placer.position).normalized()
-			
-			match _shot_type:
-				ShotType.Normal:
-					var impulse = direction * force
-					item_placer.apply_impulse(impulse)
-				ShotType.Circular:
-					var initial_impulse = direction * force
-					item_placer.apply_impulse(initial_impulse)
-					await get_tree().create_timer(0.1).timeout
-					_apply_circular_shot(force, end_point)
-				ShotType.Zigzag:
-					_apply_zigzag_shot(force, direction)
-				
-			# Restablecer los valores después de un tiro
-			_mouse_position = null
-			_is_mouse_down = false
-			
-			await get_tree().create_timer(1).timeout
-			GameManager._change_player()

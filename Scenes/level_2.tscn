@@ -46,15 +46,27 @@ zoom = Vector2(4.445, 4.445)
 
 [node name="Red Player" parent="." instance=ExtResource("2_xtmab")]
 position = Vector2(160, -40)
+_available = false
+_player_color = 0
+_shot_type = 0
 
 [node name="Blue Player" parent="." instance=ExtResource("2_xtmab")]
 position = Vector2(160, -40)
+_available = false
+_player_color = 0
+_shot_type = 0
 
 [node name="Green Player" parent="." instance=ExtResource("2_xtmab")]
 position = Vector2(-144, -40)
+_available = false
+_player_color = 0
+_shot_type = 0
 
 [node name="Purple Player" parent="." instance=ExtResource("2_xtmab")]
 position = Vector2(-144, -40)
+_available = false
+_player_color = 0
+_shot_type = 0
 
 [node name="Level Manager" type="Node" parent="."]
 script = ExtResource("3_oo52g")
