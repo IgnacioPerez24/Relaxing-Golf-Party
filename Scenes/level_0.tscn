@@ -42,27 +42,19 @@ layer_3/tile_data = PackedInt32Array()
 
 [node name="Red Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = false
 _player_color = 1
-_shot_type = 0
 
 [node name="Blue Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = false
 _player_color = 2
-_shot_type = 0
 
 [node name="Green Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = false
 _player_color = 3
-_shot_type = 0
 
 [node name="Purple Player" parent="." instance=ExtResource("2_vjiqp")]
 position = Vector2(-40, -40)
-_available = false
 _player_color = 4
-_shot_type = 0
 
 [node name="Level Manager" type="Node" parent="."]
 script = ExtResource("3_t8bmh")

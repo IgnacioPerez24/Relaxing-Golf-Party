@@ -20,9 +20,6 @@ zoom = Vector2(3.45, 3.45)
 
 [node name="Red Player" parent="." instance=ExtResource("2_tgqtv")]
 position = Vector2(-60, -23)
-_available = false
-_player_color = 0
-_shot_type = 0
 
 [node name="Level Manager" type="Node" parent="."]
 script = ExtResource("3_emftw")
