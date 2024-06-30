@@ -168,6 +168,7 @@ func _calculate_players_scores():
 func _item_placed():
 	items_placed += 1
 	if items_placed >= _player_list.size():
+		await get_tree().create_timer(0.2).timeout
 		_change_phase(GamePhaseEnum.Game)
 		editModeHasEnded = true
 		_reposition_player()
