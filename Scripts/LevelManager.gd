@@ -3,14 +3,36 @@ extends Node
 var sensitivity = 0.5
 var cursor_position = Vector2()
 var deadzone = 0.2 
+var _blue_player = preload("res://Players/Blue_Player.tscn")
+var _green_player = preload("res://Players/Green_Player.tscn")
+var _purple_player = preload("res://Players/Purple_Player.tscn")
+var _red_player = preload("res://Players/Red_Player.tscn")
+
 
 func _ready():
+	
+	match GameManager.player_amount:
+		1:
+			instance_player(_red_player, "red")
+		2:
+			instance_player(_red_player, "red")
+			instance_player(_blue_player, "blue")
+		3:
+			instance_player(_red_player, "red")
+			instance_player(_blue_player, "blue")
+			instance_player(_green_player, "green")
+		4:
+			instance_player(_red_player, "red")
+			instance_player(_blue_player, "blue")
+			instance_player(_green_player, "green")
+			instance_player(_purple_player, "purple")
+	
 	GameManager._initialize_game()
 	cursor_position = get_viewport().get_mouse_position()
 
 func _process(delta):
 	
-	if GameManager.actual_phase == GameManager.GamePhaseEnum.ItemSelectionMenu or GameManager.actual_phase == GameManager.GamePhaseEnum.GameEditModeOn:
+	if GameManager.actual_phase != GameManager.GamePhaseEnum.Game:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_HIDDEN:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		var joy_x = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
@@ -38,3 +60,10 @@ func _process(delta):
 			print("mouse click via joystick")
 	else :
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+func instance_player (player, player_name):
+	var players_position_node = $"../playersPosition"
+	var player_instance = player.instantiate()
+	player_instance.position = players_position_node.position
+	player_instance.name = player_name
+	add_child(player_instance)

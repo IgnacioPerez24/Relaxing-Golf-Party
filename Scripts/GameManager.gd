@@ -37,6 +37,7 @@ var editModeHasEnded : bool = false
 var rng = RandomNumberGenerator.new()
 var WinnerScene
 var camera
+var player_amount : int = 2
 
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []

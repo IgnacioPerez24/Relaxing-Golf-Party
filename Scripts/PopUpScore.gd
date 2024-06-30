@@ -5,8 +5,14 @@ extends Control
 @onready var label_3 = $Label3
 @onready var label_4 = $Label4
 
-func _process(delta):
-	label_1.text = str(GameManager._player_list[0].name)+ ": " + str(GameManager._player_list[0].score)
-	label_2.text = str(GameManager._player_list[1].name)+ ": " + str(GameManager._player_list[1].score)
-	label_3.text = str(GameManager._player_list[2].name)+ ": " + str(GameManager._player_list[2].score)
-	label_4.text = str(GameManager._player_list[3].name)+ ": " + str(GameManager._player_list[3].score)
+var labels = []
+
+func _ready():
+	labels.append(label_1) 
+	labels.append(label_2)
+	labels.append(label_3)
+	labels.append(label_4)
+
+func _process(delta): #hay muchas chances de que el _player_list aca no funcione correctamente
+	for i in range(len(GameManager._player_list)):
+		labels[i].text = str(GameManager._player_list[i].name) + ": " + str(GameManager._player_list[i].score)
