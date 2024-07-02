@@ -57,7 +57,6 @@ func _process(delta):
 			mouse_release_event.position = Vector2(cursor_position.x,cursor_position.y)
 			Input.parse_input_event(mouse_release_event)
 			
-			print("mouse click via joystick")
 	else :
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
