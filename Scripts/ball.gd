@@ -96,6 +96,7 @@ func _on_body_entered(body):
 	
 	if body != pin_joined_body:
 		GameManager.camera.shake(0.25, linear_velocity.length() / 100)
+		Input.start_joy_vibration(0,0.5,0.5,0.2)
 
 func _create_pin_joint(other_ball):
 	var pin_joint = PinJoint2D.new()
