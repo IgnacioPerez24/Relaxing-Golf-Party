@@ -147,8 +147,8 @@ func Desactivate():
 		_ball._disable()
 
 func _input(event):
-	if event.is_action_pressed("Exit"):
-		get_tree().quit()
+#	if event.is_action_pressed("Exit"):
+#		get_tree().quit()
 	if _available and not _use_joystick:  # Solo procesa el input del mouse si no se usa el joystick
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed("place_object"):
 			
