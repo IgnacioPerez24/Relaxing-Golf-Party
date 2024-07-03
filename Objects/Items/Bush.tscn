@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cc1exj2unm6n1"]
+
+[ext_resource type="Texture2D" uid="uid://b8hi4nha8h0ix" path="res://Sprites/Items/Bush/bush.png" id="1_4ksm0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmb0y"]
+size = Vector2(8, 7)
+
+[node name="Bush" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4ksm0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_qmb0y")
