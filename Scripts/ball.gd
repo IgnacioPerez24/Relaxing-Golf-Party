@@ -20,6 +20,7 @@ var _original_mass = 0.75
 var _is_bounceless= false
 @onready var trail = $Trail
 var pin_joined_body
+var incognito_mode : bool = false
 
 
 
@@ -38,18 +39,23 @@ func _process(delta):
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.play("End")
 		_disable()
-#
-#	if _is_enabled and !trail.visible:
-#		await get_tree().create_timer(0.1).timeout
-#		trail.visible = true
-#	elif not _is_enabled and trail.visible:
-#		trail.visible = false
+	
+	if incognito_mode:
+		if not player._available:
+			get_parent().modulate.a = 0
+			trail.visible = false
+		else:
+			get_parent().modulate.a = 1
+	elif get_parent().modulate.a == 0:
+		get_parent().modulate.a = 1
+
 
 func is_moving() -> bool:
 	return linear_velocity.length() > MOVEMENT_THRESHOLD
 
 func _round_end():
 	print("Round Ended")
+	disable_modes()
 	$CollisionShape2D.disabled = true
 	finish = true
 	sleeping = true
@@ -124,6 +130,17 @@ func _activate_snake_shot():
 func _activate_zigzag_shot():
 	player._shot_type = Player.ShotType.Zigzag
 
+func _activate_incognito():
+	incognito_mode = true
+
 func _ball_activated_animation():
 	if _is_enabled:
 		$AnimationPlayer.play("player_activated")
+
+func disable_modes():
+	player._shot_type = Player.ShotType.Normal
+	_is_dumbbell = false
+	pin_joined_body = null
+	physics_material_override = default_physics_material
+	has_sticky_item = false
+	incognito_mode = false
