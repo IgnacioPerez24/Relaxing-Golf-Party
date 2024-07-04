@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=17 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="15_7dwn8"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="15_26mfy"]
 [ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="16_cpdjd"]
+[ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="16_xna10"]
 [ext_resource type="PackedScene" uid="uid://kw36eg326rs1" path="res://Objects/Items/Bounceless.tscn" id="17_ncufi"]
 
 [node name="Level 0" type="Node2D"]
@@ -108,5 +109,8 @@ position = Vector2(-40, -40)
 
 [node name="Limits" parent="Limits" instance=ExtResource("15_26mfy")]
 position = Vector2(144, 2)
+
+[node name="Chew" parent="." instance=ExtResource("16_xna10")]
+position = Vector2(6, 2)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]
