@@ -1,6 +1,6 @@
 extends TextureButton
 
-enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag, Bush}
+enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag, Bush, Incognito}
 
 var cartIcon = preload("res://Sprites/Items Image/Kart.png")
 var candyVanIcon = preload("res://Sprites/Items Image/CandyGolf.png")
@@ -15,6 +15,7 @@ var bouncelessIcon = preload("res://Sprites/Items Image/Bounceless.png")
 var snakeIcon = preload("res://Sprites/Items Image/snake.png")
 var zigzagIcon = preload("res://Sprites/Items Image/ZigZag.png")
 var bushIcon = preload("res://Sprites/Items Image/bush.png")
+var IncognitoIcon = preload("res://Sprites/Items Image/Incognito.png")
 
 
 var itemList : Array
@@ -25,7 +26,7 @@ var itemImage
 
 func _assign():
 	show()
-	var n = rng.randi_range(0,12)
+	var n = rng.randi_range(0,13)
 	match n:
 		0:
 			itemType = Item.Cart
@@ -66,6 +67,9 @@ func _assign():
 		12:
 			itemType = Item.Bush
 			itemImage = bushIcon
+		13:
+			itemType = Item.Incognito
+			itemImage = IncognitoIcon
 		
 	$".".texture_normal = itemImage
 
@@ -101,6 +105,8 @@ func _on_pressed():
 			GameManager.Give_Item(GameManager.Zigzag)
 		Item.Bush:
 			GameManager.Give_Item(GameManager.Bush)
+		Item.Incognito:
+			GameManager.Give_Item(GameManager.Incognito)
 	
 	
 	GameManager._change_player()

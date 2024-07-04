@@ -15,6 +15,7 @@ var Bounceless = preload("res://Objects/Items/Bounceless.tscn")
 var Snake = preload("res://Objects/Items/Snake.tscn")
 var Zigzag = preload("res://Objects/Items/ZigZag.tscn")
 var Bush = preload("res://Objects/Items/Bush.tscn")
+var Incognito = preload("res://Objects/Items/Incognito.tscn")
 
 var level0 = preload("res://Scenes/level_0.tscn")
 var level1 = preload("res://Scenes/level_1.tscn")
@@ -25,7 +26,7 @@ var level3 = preload("res://Scenes/level_3.tscn")
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
-var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag, Bush]
+var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag, Bush, Incognito]
 var SceneItems : Array = []
 var current_scene
 var actual_phase : GamePhaseEnum
