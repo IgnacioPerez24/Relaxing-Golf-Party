@@ -1,6 +1,6 @@
 extends TextureButton
 
-var scene = preload("res://Scenes/Main Menu.tscn")
+var scene = preload("res://Scenes/playerSelector.tscn")
 
 func _on_pressed():
 	GameManager.clear_scene_items()

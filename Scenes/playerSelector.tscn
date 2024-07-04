@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dxp7btra8304s"]
+[gd_scene load_steps=8 format=3 uid="uid://dxp7btra8304s"]
 
 [ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_8iudf"]
 [ext_resource type="FontFile" uid="uid://dxqfyry32nvxd" path="res://Fonts/8-bit-hud-5px.ttf" id="2_4vwan"]
 [ext_resource type="Script" path="res://Scripts/PlayerSelectorbutton.gd" id="3_oaby6"]
+[ext_resource type="Script" path="res://Scripts/maxScore.gd" id="4_e1fu7"]
 
 [sub_resource type="Gradient" id="Gradient_g8ukb"]
 offsets = PackedFloat32Array(0, 0.204819)
@@ -68,14 +69,31 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(174.023, 128)
 
+[node name="Pause Menu Title2" type="Label" parent="Pause Menu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -121.0
+offset_top = -5.5
+offset_right = 171.0
+offset_bottom = 58.5
+grow_horizontal = 2
+scale = Vector2(0.775382, 0.775382)
+text = "Points to win:"
+label_settings = SubResource("LabelSettings_kv7m0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Pause Menu Title" type="Label" parent="Pause Menu"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -128.0
-offset_right = 128.0
-offset_bottom = 64.0
+offset_left = -144.0
+offset_top = 69.5
+offset_right = 148.0
+offset_bottom = 133.5
 grow_horizontal = 2
 text = "How many players"
 label_settings = SubResource("LabelSettings_kv7m0")
@@ -84,35 +102,71 @@ vertical_alignment = 1
 
 [node name="Button" type="Button" parent="Pause Menu"]
 layout_mode = 0
-offset_left = 90.5227
-offset_top = 88.5
-offset_right = 246.523
-offset_bottom = 123.5
+offset_left = 94.523
+offset_top = 140.0
+offset_right = 250.523
+offset_bottom = 175.0
 theme_override_fonts/font = ExtResource("2_4vwan")
 text = "2 Player"
 script = ExtResource("3_oaby6")
 num = 2
 
 [node name="Button2" type="Button" parent="Pause Menu"]
-offset_left = 90.5227
-offset_top = 206.0
-offset_right = 246.523
-offset_bottom = 241.0
+offset_left = 94.523
+offset_top = 257.5
+offset_right = 250.523
+offset_bottom = 292.5
 theme_override_fonts/font = ExtResource("2_4vwan")
 text = "4 Player"
 script = ExtResource("3_oaby6")
 num = 4
 
 [node name="Button3" type="Button" parent="Pause Menu"]
-offset_left = 90.5227
-offset_top = 146.0
-offset_right = 246.523
-offset_bottom = 181.0
+offset_left = 94.523
+offset_top = 197.5
+offset_right = 250.523
+offset_bottom = 232.5
 theme_override_fonts/font = ExtResource("2_4vwan")
 text = "3 Player"
 script = ExtResource("3_oaby6")
 num = 3
 
+[node name="Button4" type="Button" parent="Pause Menu"]
+offset_left = 22.5227
+offset_top = 43.0
+offset_right = 212.523
+offset_bottom = 94.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "200"
+script = ExtResource("4_e1fu7")
+num = 200
+
+[node name="Button5" type="Button" parent="Pause Menu"]
+offset_left = 130.023
+offset_top = 42.5
+offset_right = 320.023
+offset_bottom = 92.5
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "500"
+script = ExtResource("4_e1fu7")
+num = 500
+
+[node name="Button6" type="Button" parent="Pause Menu"]
+offset_left = 239.023
+offset_top = 43.0
+offset_right = 425.023
+offset_bottom = 91.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "1000"
+script = ExtResource("4_e1fu7")
+num = 1000
+
 [connection signal="pressed" from="Pause Menu/Button" to="Pause Menu/Button" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button2" to="Pause Menu/Button2" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button3" to="Pause Menu/Button3" method="_on_pressed"]
+[connection signal="pressed" from="Pause Menu/Button4" to="Pause Menu/Button4" method="_on_pressed"]
+[connection signal="pressed" from="Pause Menu/Button5" to="Pause Menu/Button5" method="_on_pressed"]
+[connection signal="pressed" from="Pause Menu/Button6" to="Pause Menu/Button6" method="_on_pressed"]

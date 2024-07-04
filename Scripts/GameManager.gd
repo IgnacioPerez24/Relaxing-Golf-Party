@@ -42,6 +42,7 @@ var WinnerScene
 var camera
 var player_amount : int = 4
 var Pause : bool
+var max_score : int = 500
 
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
@@ -209,7 +210,7 @@ func _select_random_level() -> PackedScene:
 
 func check_winners_and_top_scorers() -> Player:
 	var winners = []
-	var max_score = 500
+	
 	var max_score_player 
 
 	for player in _player_list:
