@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b86vtsqd6p86k" path="res://Sprites/Items/Incognito/Incognito.png" id="2_tttti"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bw7k7"]
-radius = 6.0
+radius = 4.0
 
 [node name="Incognito" type="Node2D"]
 script = ExtResource("1_fm35j")
