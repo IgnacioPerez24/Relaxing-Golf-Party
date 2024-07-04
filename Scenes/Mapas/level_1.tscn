@@ -57,16 +57,17 @@ layer_0/tile_data = PackedInt32Array(-1245214, 65536, 10, -1179678, 65536, 10, -
 
 [node name="WinnerScene" parent="." instance=ExtResource("5_6kjuc")]
 visible = false
-offset_left = -107.0
-offset_top = -133.0
-offset_right = -107.0
-offset_bottom = -133.0
+z_index = 15
+offset_left = -248.0
+offset_top = -80.0
+offset_right = -248.0
+offset_bottom = -80.0
 scale = Vector2(0.129013, 0.129013)
 
 [node name="Main Camera" parent="." instance=ExtResource("6_6576f")]
 position = Vector2(-120, 8)
 ignore_rotation = false
-zoom = Vector2(2.515, 2.515)
+zoom = Vector2(3.69, 3.69)
 
 [node name="playersPosition" type="Sprite2D" parent="."]
 position = Vector2(-200, -56)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cnt3s4wb3k4bk"]
+[gd_scene load_steps=10 format=3 uid="uid://cnt3s4wb3k4bk"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_6tc8x"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_ouy5d"]
@@ -9,8 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="7_o6nl4"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_mhwlr"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="9_xi5ao"]
-[ext_resource type="PackedScene" uid="uid://cllt1illilwve" path="res://Objects/Items/Black_Hole.tscn" id="10_aynd4"]
-[ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="11_srj5w"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -81,9 +79,3 @@ position = Vector2(8, -56)
 
 [node name="Limits" parent="." instance=ExtResource("9_xi5ao")]
 position = Vector2(8, 64)
-
-[node name="Black_Hole" parent="." instance=ExtResource("10_aynd4")]
-position = Vector2(8, 8)
-
-[node name="Candy_Van" parent="." instance=ExtResource("11_srj5w")]
-position = Vector2(8, 24)
