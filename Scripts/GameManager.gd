@@ -39,6 +39,7 @@ var rng = RandomNumberGenerator.new()
 var WinnerScene
 var camera
 var player_amount : int = 3
+var Pause : bool
 
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []

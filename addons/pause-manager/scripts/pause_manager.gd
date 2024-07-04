@@ -48,12 +48,18 @@ const VERSION = "1.1.0"
 # PRIVATE VARIABLES
 var _paused: bool = false
 var _input_event_pressed: bool = false
+var deadzone: float = 0.2
+var cursor_position
+var sensitivity = 0.5
 
 func _process(_delta):
 	if use_input_map:
 		for action_name in action_names:
 			if Input.is_action_just_pressed(action_name):
 				_toggle_pause()
+	
+	if is_paused():
+		joystick_pause()
 
 func _input(event):
 	if not use_input_map and event is InputEventKey:
@@ -63,6 +69,8 @@ func _input(event):
 				_toggle_pause()
 		else:
 			_input_event_pressed = false
+	
+	
 
 func _notification(what):
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
@@ -75,6 +83,9 @@ func _toggle_pause() -> void:
 		_resume()
 
 func _pause() -> void:
+	
+	cursor_position = get_viewport().get_mouse_position()
+	
 	if is_paused():
 		return
 	
@@ -139,6 +150,10 @@ func remove_action_at(position: int) -> void:
 
 func set_paused(value: bool) -> void:
 	_paused = value
+	if _paused == true:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	elif _paused == false:
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
 func is_paused() -> bool:
 	return _paused
@@ -166,4 +181,28 @@ func set_use_event_handlers(value: bool) -> void:
 
 func is_use_event_handlers() -> bool:
 	return use_event_handlers
+
+func joystick_pause():
+	var joy_x = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
+	var joy_y = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)
+	if abs(joy_x) > deadzone:
+		cursor_position.x += joy_x * sensitivity
+	if abs(joy_y) > deadzone:
+		cursor_position.y += joy_y * sensitivity
+		cursor_position.x = clamp(cursor_position.x, 0, get_viewport().size.x)
+		cursor_position.y = clamp(cursor_position.y, 0, get_viewport().size.y)
+		Input.warp_mouse(cursor_position)
+	if Input.is_joy_button_pressed(0, JOY_BUTTON_A):
+		var mouse_click_event = InputEventMouseButton.new()
+		mouse_click_event.button_index = MOUSE_BUTTON_LEFT
+		mouse_click_event.pressed = true
+		mouse_click_event.position = Vector2(cursor_position.x,cursor_position.y)
+		Input.parse_input_event(mouse_click_event)
+			
+		var mouse_release_event = InputEventMouseButton.new()
+		mouse_release_event.button_index = MOUSE_BUTTON_LEFT
+		mouse_release_event.pressed = false
+		mouse_release_event.position = Vector2(cursor_position.x,cursor_position.y)
+		Input.parse_input_event(mouse_release_event)
+	
 

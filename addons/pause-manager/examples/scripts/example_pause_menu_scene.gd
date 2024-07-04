@@ -3,7 +3,7 @@ extends CanvasLayer
 
 func _on_pause_manager_toggle(paused):
 	$"Pause Menu".visible = paused
-
+	GameManager.Pause = true
 
 func _on_pause_button_pressed():
 	$PauseManager.call("_toggle_pause")
