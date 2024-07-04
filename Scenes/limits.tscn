@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://djqb4ufy1vg8h"]
+
+[ext_resource type="Script" path="res://Scripts/Limits.gd" id="1_slyb1"]
+[ext_resource type="Texture2D" uid="uid://cebj14h3evcgq" path="res://Sprites/Limit.png" id="2_06phx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m2th7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jggik"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_06phx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Limits" type="Area2D"]
+collision_layer = 32
+script = ExtResource("1_slyb1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_m2th7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_jggik")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

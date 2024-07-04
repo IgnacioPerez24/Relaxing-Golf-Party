@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=16 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
@@ -6,32 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="6_np50x"]
 [ext_resource type="PackedScene" uid="uid://caxbsmrihnruk" path="res://Scenes/WinnerScene.tscn" id="7_myg6d"]
 [ext_resource type="PackedScene" uid="uid://7opgqja03hld" path="res://Scenes/Main Camera.tscn" id="8_frb8s"]
-[ext_resource type="Script" path="res://Scripts/Mouse Limits.gd" id="9_6dmym"]
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="9_eefsj"]
-[ext_resource type="Script" path="res://Scripts/Limits.gd" id="10_vx2qc"]
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="10_wxhvc"]
-[ext_resource type="Texture2D" uid="uid://dxmh6rjh5tp2n" path="res://icon.svg" id="11_gbd5t"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="12_5mbwj"]
 [ext_resource type="PackedScene" uid="uid://cc1exj2unm6n1" path="res://Objects/Items/Bush.tscn" id="13_kmn6y"]
 [ext_resource type="PackedScene" uid="uid://dhq7w0dfvpjnk" path="res://Objects/Items/Incognito.tscn" id="14_ct6pd"]
 [ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="15_7dwn8"]
+[ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="15_26mfy"]
 [ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="16_cpdjd"]
 [ext_resource type="PackedScene" uid="uid://kw36eg326rs1" path="res://Objects/Items/Bounceless.tscn" id="17_ncufi"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_m2th7"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wu5o1"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("11_gbd5t")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_yj3vw"]
 
 [node name="Level 0" type="Node2D"]
 
@@ -102,36 +85,6 @@ zoom = Vector2(4.26, 4.26)
 position = Vector2(-40, -40)
 texture = ExtResource("10_wxhvc")
 
-[node name="Mouse Limits" type="Node" parent="."]
-script = ExtResource("9_6dmym")
-
-[node name="Spawn limits" type="Area2D" parent="Mouse Limits"]
-position = Vector2(-40, -40)
-collision_layer = 32
-script = ExtResource("10_vx2qc")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouse Limits/Spawn limits"]
-shape = SubResource("CircleShape2D_m2th7")
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Mouse Limits/Spawn limits"]
-modulate = Color(1, 1, 1, 0.168627)
-scale = Vector2(0.16536, 0.16536)
-sprite_frames = SubResource("SpriteFrames_wu5o1")
-
-[node name="Hole limits" type="Area2D" parent="Mouse Limits"]
-position = Vector2(104, -39)
-collision_layer = 32
-script = ExtResource("10_vx2qc")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouse Limits/Hole limits"]
-shape = SubResource("CircleShape2D_yj3vw")
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Mouse Limits/Hole limits"]
-modulate = Color(1, 1, 1, 0.184314)
-position = Vector2(0, -1)
-scale = Vector2(0.156355, 0.156355)
-sprite_frames = SubResource("SpriteFrames_wu5o1")
-
 [node name="Pause" parent="." instance=ExtResource("12_5mbwj")]
 
 [node name="Bush" parent="." instance=ExtResource("13_kmn6y")]
@@ -149,8 +102,11 @@ position = Vector2(54, -35)
 [node name="Bounceless" parent="." instance=ExtResource("17_ncufi")]
 position = Vector2(8, -80)
 
+[node name="Limits" parent="." instance=ExtResource("15_26mfy")]
+visible = false
+position = Vector2(-40, -40)
+
+[node name="Limits" parent="Limits" instance=ExtResource("15_26mfy")]
+position = Vector2(144, 2)
+
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]
-[connection signal="area_entered" from="Mouse Limits/Spawn limits" to="Mouse Limits/Spawn limits" method="_on_area_entered"]
-[connection signal="body_entered" from="Mouse Limits/Spawn limits" to="Mouse Limits/Spawn limits" method="_on_body_entered"]
-[connection signal="area_entered" from="Mouse Limits/Hole limits" to="Mouse Limits/Hole limits" method="_on_area_entered"]
-[connection signal="body_entered" from="Mouse Limits/Hole limits" to="Mouse Limits/Hole limits" method="_on_body_entered"]
