@@ -1,9 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://bmkoc0b6hil4"]
+[gd_scene load_steps=9 format=3 uid="uid://bmkoc0b6hil4"]
 
 [ext_resource type="Script" path="res://addons/pause-manager/examples/scripts/example_pause_menu_scene.gd" id="1_abeb3"]
 [ext_resource type="PackedScene" uid="uid://cd5tolsiqaeo7" path="res://addons/pause-manager/prefabs/pause_manager.tscn" id="2_ljytk"]
 [ext_resource type="FontFile" uid="uid://dxqfyry32nvxd" path="res://Fonts/8-bit-hud-5px.ttf" id="3_peog2"]
 [ext_resource type="Script" path="res://Scripts/ScoreLabels.gd" id="4_45u6p"]
+[ext_resource type="Texture2D" uid="uid://dq7bc2n3q1pbr" path="res://addons/Kenney/Tiles (White)/tile_0701.png" id="5_e40q8"]
+[ext_resource type="Texture2D" uid="uid://wbfos6fg4s2u" path="res://addons/Kenney/Tiles (White)/tile_0044.png" id="6_0fect"]
+[ext_resource type="Texture2D" uid="uid://bx6or4iigdli0" path="res://addons/Kenney/Tiles (White)/tile_0457.png" id="7_oc7nj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pbvps"]
 font = ExtResource("3_peog2")
@@ -182,6 +185,50 @@ offset_top = 30.0
 offset_right = -218.5
 offset_bottom = 70.0
 grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -673.23
+offset_top = -78.0
+offset_right = 673.06
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(673.145, 35)
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("7_oc7nj")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_peog2")
+text = "Use L to aim and place objects"
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("6_0fect")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_peog2")
+text = "Use X to shoot"
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_e40q8")
+expand_mode = 2
+
+[node name="Label3" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_peog2")
+text = "Press to pause game"
 
 [connection signal="toggle" from="PauseManager" to="." method="_on_pause_manager_toggle" flags=18]
 [connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed" flags=18]

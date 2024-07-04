@@ -14,10 +14,12 @@ position = Vector2(0, -4)
 texture = ExtResource("1_4ksm0")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 4
 position = Vector2(-3, 0)
 texture = ExtResource("1_4ksm0")
 
 [node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+z_index = 4
 position = Vector2(7, -1)
 texture = ExtResource("1_4ksm0")
 
