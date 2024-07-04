@@ -20,4 +20,5 @@ func _on_body_entered(body):
 		body._shoot_number = 100
 		GameManager._win_player_list.append(body.player)
 		print(body.name + " Entered the Black Hole")
+		queue_free()
 	

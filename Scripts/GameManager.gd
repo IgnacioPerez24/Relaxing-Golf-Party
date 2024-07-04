@@ -17,10 +17,8 @@ var Zigzag = preload("res://Objects/Items/ZigZag.tscn")
 var Bush = preload("res://Objects/Items/Bush.tscn")
 var Incognito = preload("res://Objects/Items/Incognito.tscn")
 
-var level0 = preload("res://Scenes/level_0.tscn")
-var level1 = preload("res://Scenes/level_1.tscn")
-var level2 = preload("res://Scenes/level_2.tscn")
-var level3 = preload("res://Scenes/level_3.tscn")
+var level0 = preload("res://Scenes/Mapas/level_0.tscn")
+
 
 
 var _player_list : Array[Player] = []
@@ -45,7 +43,7 @@ var Pause : bool
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
 var _win_player_list : Array[Player] = []
-var _levels : Array[PackedScene] = [level0, level1, level2, level3]
+var _levels : Array[PackedScene] = [level0]
 
 signal GameStarted
 signal GameInitialized

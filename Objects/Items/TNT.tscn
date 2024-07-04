@@ -52,6 +52,7 @@ animations = [{
 
 [node name="TNT" type="Area2D" groups=["Destructible_Object"]]
 z_index = -1
+position = Vector2(1, -1)
 script = ExtResource("1_ygh46")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Destructible_Object"]]

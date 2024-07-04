@@ -7,23 +7,25 @@
 radius = 5.02494
 
 [node name="Bush" type="Node2D"]
+position = Vector2(1, 0)
 script = ExtResource("1_638dg")
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(0, -4)
+position = Vector2(-1, -4)
 texture = ExtResource("1_4ksm0")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-z_index = 4
+z_index = 2
 position = Vector2(-3, 0)
 texture = ExtResource("1_4ksm0")
 
 [node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
-z_index = 4
-position = Vector2(7, -1)
+z_index = 2
+position = Vector2(6, -1)
 texture = ExtResource("1_4ksm0")
 
 [node name="StaticBody2D" type="Area2D" parent="."]
+position = Vector2(-1, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(0, -1)
