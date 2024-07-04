@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=21 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_y13t2"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_t8bmh"]
@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dhq7w0dfvpjnk" path="res://Objects/Items/Incognito.tscn" id="14_ct6pd"]
 [ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="15_7dwn8"]
 [ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="16_cpdjd"]
+[ext_resource type="PackedScene" uid="uid://kw36eg326rs1" path="res://Objects/Items/Bounceless.tscn" id="17_ncufi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m2th7"]
 
@@ -144,6 +145,9 @@ position = Vector2(15, -59)
 
 [node name="Candy_Van" parent="." instance=ExtResource("16_cpdjd")]
 position = Vector2(54, -35)
+
+[node name="Bounceless" parent="." instance=ExtResource("17_ncufi")]
+position = Vector2(8, -80)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered" flags=18]
 [connection signal="area_entered" from="Mouse Limits/Spawn limits" to="Mouse Limits/Spawn limits" method="_on_area_entered"]
