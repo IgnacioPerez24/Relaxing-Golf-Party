@@ -160,6 +160,7 @@ func _input(event):
 				BoxInstance.position = get_global_mouse_position()
 				get_tree().get_root().add_child(BoxInstance)
 				GameManager._item_placed()
+				GameManager.SceneItems.append(BoxInstance)
 			
 			elif test_item_place: # modo de testeo nuevo
 				

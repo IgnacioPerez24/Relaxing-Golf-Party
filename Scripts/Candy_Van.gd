@@ -14,8 +14,7 @@ func _on_area_2d_body_entered(body):
 		body._round_end()
 		await get_tree().create_timer(0.1).timeout
 		body._disable()
-		body._shoot_number = 100
-		GameManager._win_player_list.append(body.player)
+		GameManager._lost_player_list.append(body.player)
 		$Path2D/PathFollow2D/Area2D/CollisionShape2D.queue_free()
 
 func _disapear():

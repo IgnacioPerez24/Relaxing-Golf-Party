@@ -1,0 +1,118 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxp7btra8304s"]
+
+[ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_8iudf"]
+[ext_resource type="FontFile" uid="uid://dxqfyry32nvxd" path="res://Fonts/8-bit-hud-5px.ttf" id="2_4vwan"]
+[ext_resource type="Script" path="res://Scripts/PlayerSelectorbutton.gd" id="3_oaby6"]
+
+[sub_resource type="Gradient" id="Gradient_g8ukb"]
+offsets = PackedFloat32Array(0, 0.204819)
+colors = PackedColorArray(0.847059, 0.827451, 0.811765, 1, 0.846804, 0.827317, 0.813522, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_60bq1"]
+gradient = SubResource("Gradient_g8ukb")
+
+[sub_resource type="LabelSettings" id="LabelSettings_kv7m0"]
+font = ExtResource("2_4vwan")
+
+[node name="Main Menu" type="CanvasLayer"]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -1.0
+offset_right = 2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+offset_left = -2096.0
+offset_top = -676.0
+offset_right = -1184.0
+offset_bottom = -188.0
+scale = Vector2(7.11065, 7.05832)
+texture = SubResource("GradientTexture1D_60bq1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 99.0
+offset_right = 130.0
+offset_bottom = 236.0
+grow_horizontal = 2
+scale = Vector2(1.40846, 1.40846)
+pivot_offset = Vector2(130, 68)
+texture = ExtResource("1_8iudf")
+
+[node name="Pause Menu" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -174.022
+offset_top = -95.0
+offset_right = 174.022
+offset_bottom = 223.495
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(174.023, 128)
+
+[node name="Pause Menu Title" type="Label" parent="Pause Menu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_right = 128.0
+offset_bottom = 64.0
+grow_horizontal = 2
+text = "How many players"
+label_settings = SubResource("LabelSettings_kv7m0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu"]
+layout_mode = 0
+offset_left = 90.5227
+offset_top = 88.5
+offset_right = 246.523
+offset_bottom = 123.5
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "2 Player"
+script = ExtResource("3_oaby6")
+num = 2
+
+[node name="Button2" type="Button" parent="Pause Menu"]
+offset_left = 90.5227
+offset_top = 206.0
+offset_right = 246.523
+offset_bottom = 241.0
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "4 Player"
+script = ExtResource("3_oaby6")
+num = 4
+
+[node name="Button3" type="Button" parent="Pause Menu"]
+offset_left = 90.5227
+offset_top = 146.0
+offset_right = 246.523
+offset_bottom = 181.0
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "3 Player"
+script = ExtResource("3_oaby6")
+num = 3
+
+[connection signal="pressed" from="Pause Menu/Button" to="Pause Menu/Button" method="_on_pressed"]
+[connection signal="pressed" from="Pause Menu/Button2" to="Pause Menu/Button2" method="_on_pressed"]
+[connection signal="pressed" from="Pause Menu/Button3" to="Pause Menu/Button3" method="_on_pressed"]

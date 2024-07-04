@@ -18,7 +18,10 @@ var Bush = preload("res://Objects/Items/Bush.tscn")
 var Incognito = preload("res://Objects/Items/Incognito.tscn")
 
 var level0 = preload("res://Scenes/Mapas/level_0.tscn")
-
+var level1 = preload("res://Scenes/Mapas/level_1.tscn")
+var level2 = preload("res://Scenes/Mapas/level_2.tscn")
+var level3 = preload("res://Scenes/Mapas/level_3.tscn")
+var level4 = preload("res://Scenes/Mapas/level_4.tscn")
 
 
 var _player_list : Array[Player] = []
@@ -43,14 +46,16 @@ var Pause : bool
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
 var _win_player_list : Array[Player] = []
-var _levels : Array[PackedScene] = [level0]
+var _levels : Array[PackedScene] = [level0, level1, level2, level3, level4]
 
 signal GameStarted
 signal GameInitialized
 
 func _process(delta):
 	if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
-		_change_player()
+		await get_tree().create_timer(0.1).timeout 
+		if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
+			_change_player()
 	if _finished_player_list.size() + _win_player_list.size() + _lost_player_list.size() >= _player_list.size():
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		_calculate_players_scores()
@@ -68,8 +73,8 @@ func _change_player():
 		_player_index_current = (_player_index_current + 1) % _player_list.size()
 		_actual_player = _player_list[_player_index_current]
 		_actual_player._player_activated_animation()
-		if _actual_player._has_ended or _actual_player._ball_finish:
-			_change_player()
+#		if _actual_player._has_ended or _actual_player._ball_finish:
+#			_change_player()
 		_activate_actual_player()
 	else:
 		print("Round Ended")
@@ -216,5 +221,9 @@ func check_winners_and_top_scorers() -> Player:
 				max_score_player = player
 	
 	return max_score_player
+
+func clear_scene_items():
+	for item in SceneItems:
+		item.queue_free()
 
 
