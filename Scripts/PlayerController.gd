@@ -25,6 +25,7 @@ var score : float = 0
 var shots = 0
 var string_color
 var test_item_place : bool = false # cambiar esto para la forma de ubicar objetos 
+var player_label
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
