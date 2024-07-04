@@ -40,6 +40,10 @@ func _process(delta):
 		$AnimatedSprite2D.play("End")
 		_disable()
 	
+	if _shoot_number >= 10:
+		_round_end()
+		GameManager._lost_player_list.append(player)
+	
 	if incognito_mode:
 		if not player._available:
 			get_parent().modulate.a = 0

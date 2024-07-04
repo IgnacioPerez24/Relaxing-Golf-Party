@@ -37,7 +37,7 @@ var editModeHasEnded : bool = false
 var rng = RandomNumberGenerator.new()
 var WinnerScene
 var camera
-var player_amount : int = 3
+var player_amount : int = 4
 var Pause : bool
 
 var _finished_player_list : Array[Player] = []
@@ -165,6 +165,7 @@ func _calculate_players_scores():
 			puntos = 0
 		player.score += puntos
 		print(str(player.get_name()) + " has " + str(player.score) + " points")
+	
 
 func _item_placed():
 	items_placed += 1
