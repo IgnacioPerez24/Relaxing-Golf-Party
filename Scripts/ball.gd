@@ -43,8 +43,12 @@ func _process(delta):
 	if _shoot_number >= 10:
 		_round_end()
 		GameManager._lost_player_list.append(player)
+		
+	if has_sticky_item:
+		$AnimatedSprite2D.play("Chew")
 	
 	if incognito_mode:
+		$AnimatedSprite2D.play("Incognito")
 		if not player._available:
 			get_parent().modulate.a = 0
 			trail.visible = false

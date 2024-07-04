@@ -18,8 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://bsy6pig67knr4" path="res://Sprites/Bomb/bomb15.png" id="16_7on02"]
 [ext_resource type="Texture2D" uid="uid://bbdayapgnlgsl" path="res://Sprites/Bomb/bomb16.png" id="17_xhe5s"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbp6h"]
-size = Vector2(10, 11)
+[sub_resource type="CircleShape2D" id="CircleShape2D_oetgt"]
+radius = 8.0
 
 [sub_resource type="Animation" id="Animation_grfqs"]
 resource_name = "Explosion"
@@ -31,10 +31,10 @@ tracks/0/path = NodePath("AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [1, 0, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12, 13, 14, 15]
+"values": [0, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12, 13, 14, 15]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -131,8 +131,7 @@ z_index = 1
 script = ExtResource("1_gkwhw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1.5)
-shape = SubResource("RectangleShape2D_lbp6h")
+shape = SubResource("CircleShape2D_oetgt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -140,8 +139,8 @@ libraries = {
 }
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_1a75y")
-frame = 10
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

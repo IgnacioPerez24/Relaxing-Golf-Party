@@ -1,10 +1,12 @@
-[gd_scene load_steps=19 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=21 format=3 uid="uid://bdlav3gwev2yf"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
+[ext_resource type="Texture2D" uid="uid://cbuqp42n8ec5w" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Chew.png" id="2_xnfqy"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_y03uf"]
 [ext_resource type="Texture2D" uid="uid://duv6agg5cqls0" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-1.png" id="3_ocrvh"]
 [ext_resource type="Texture2D" uid="uid://dlvq542yhkeqr" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-2.png" id="4_rvavs"]
 [ext_resource type="Texture2D" uid="uid://dgrfwbow7cv0o" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-3.png" id="5_if05n"]
+[ext_resource type="Texture2D" uid="uid://bsfnp4b0hmg61" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Incognito.png" id="5_rv0fj"]
 [ext_resource type="Texture2D" uid="uid://yepn7rfmj1o7" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-4.png" id="6_67slu"]
 [ext_resource type="Texture2D" uid="uid://chrr63s7sjx7u" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-5.png" id="7_ml54b"]
 [ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="8_154i0"]
@@ -19,6 +21,14 @@ bounce = 1.0
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("2_xnfqy")
+}],
+"loop": true,
+"name": &"Chew",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("2_y03uf")
 }],
 "loop": true,
@@ -31,6 +41,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_rv0fj")
+}],
+"loop": true,
+"name": &"Incognito",
 "speed": 5.0
 }, {
 "frames": [{
@@ -215,7 +233,7 @@ script = ExtResource("1_uy86h")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_agdae")
-animation = &"Win"
+animation = &"Idle"
 speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -112,6 +112,7 @@ script = ExtResource("3_oaby6")
 num = 2
 
 [node name="Button2" type="Button" parent="Pause Menu"]
+layout_mode = 0
 offset_left = 94.523
 offset_top = 257.5
 offset_right = 250.523
@@ -122,6 +123,7 @@ script = ExtResource("3_oaby6")
 num = 4
 
 [node name="Button3" type="Button" parent="Pause Menu"]
+layout_mode = 0
 offset_left = 94.523
 offset_top = 197.5
 offset_right = 250.523
@@ -132,6 +134,7 @@ script = ExtResource("3_oaby6")
 num = 3
 
 [node name="Button4" type="Button" parent="Pause Menu"]
+layout_mode = 0
 offset_left = 22.5227
 offset_top = 43.0
 offset_right = 212.523
@@ -143,6 +146,7 @@ script = ExtResource("4_e1fu7")
 num = 200
 
 [node name="Button5" type="Button" parent="Pause Menu"]
+layout_mode = 0
 offset_left = 130.023
 offset_top = 42.5
 offset_right = 320.023
@@ -154,6 +158,7 @@ script = ExtResource("4_e1fu7")
 num = 500
 
 [node name="Button6" type="Button" parent="Pause Menu"]
+layout_mode = 0
 offset_left = 239.023
 offset_top = 43.0
 offset_right = 425.023

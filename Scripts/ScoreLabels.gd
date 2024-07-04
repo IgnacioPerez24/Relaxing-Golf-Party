@@ -51,6 +51,6 @@ func _process(delta):
 			texture_rect.texture = bluePhoto
 		elif PlayerWithScores.string_color == "Green":
 			texture_rect.texture = greenPhoto
-		elif PlayerWithScores.string_color == "Pruple":
+		elif PlayerWithScores.string_color == "Purple":
 			texture_rect.texture = purplePhoto
 		
