@@ -39,7 +39,7 @@ func _ready():
 
 func _process(delta):
 	if PlayerWithScores != null:
-		text = str(PlayerWithScores.name) + " " + str(PlayerWithScores.score)
+		text =str(PlayerWithScores.score)
 	else:
 		text = ""
 	

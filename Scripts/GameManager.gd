@@ -95,6 +95,10 @@ func _start_game():
 	for player in _player_list:
 		player._available = false
 	_actual_player = _player_list[0]
+	
+	var cont: int = 0
+	for i in _player_list.size():
+		cont += 1
 	GameStarted.emit()
 	_activate_actual_player()
 
