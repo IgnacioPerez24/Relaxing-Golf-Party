@@ -27,9 +27,10 @@ var string_color
 var test_item_place : bool = false # cambiar esto para la forma de ubicar objetos 
 var player_label
 
-var player_int
+var player_int = 1
 var horizontal_Axis
 var vertical_Axis
+var controller_strings = ["", "", "", "", ""]
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -51,14 +52,22 @@ var _joy_smoothing_factor : float = 1
 var _joy_sensitivity : float = 0.3
 var _smoothed_joy_position : Vector2 = Vector2.ZERO
 
+
 func _add_player_to_list():
 	GameManager._player_list.append(self)
 
 func _ready():
 	GameManager.GameInitialized.connect(_add_player_to_list)
+	var controller_str_array : Array = []
 
 	if not _available:
 		pass
+	#left right up down shoot
+	controller_strings[0]="Player_" + str(player_int) + "_Left"
+	controller_strings[1]="Player_" + str(player_int) + "_Right"
+	controller_strings[2]="Player_" + str(player_int) + "_Up"
+	controller_strings[3]="Player_" + str(player_int) + "_Down"
+	controller_strings[4]="Player_" + str(player_int) + "_Shoot"
 
 func _process(delta):
 	if _ball != null:
@@ -130,10 +139,13 @@ func Desactivate():
 		_ball._disable()
 
 func _input(event):
-	horizontal_Axis = Input.get_action_strength("Player_1_Right") - Input.get_action_strength("Player_1_Left")
-	vertical_Axis = Input.get_action_strength("Player_1_Down") - Input.get_action_strength("Player_1_Up")
+	horizontal_Axis = Input.get_action_strength(controller_strings[1]) - Input.get_action_strength(controller_strings[0])
+	vertical_Axis = Input.get_action_strength(controller_strings[3]) - Input.get_action_strength(controller_strings[2])
+	
+	_joystick_movement()
+	
 	if _available and not _use_joystick:  # Solo procesa el input del mouse si no se usa el joystick
-		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed("place_object"):
+		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed(controller_strings[4]):
 			
 			if not test_item_place:
 				await get_tree().create_timer(0.1).timeout
@@ -279,7 +291,7 @@ func _player_activated_animation():
 		_ball._ball_activated_animation()
 
 func _joystick_movement():
-	var joy_button_state = Input.is_action_just_pressed("Player_1_Shoot")
+	var joy_button_state = Input.is_action_just_pressed(controller_strings[4])
 	if joy_button_state and not _previous_joy_button_state:
 		_is_mouse_down = true
 		_use_joystick = true
@@ -289,15 +301,16 @@ func _joystick_movement():
 		_mouse_released()
 	_previous_joy_button_state = joy_button_state
 		
-	var joy_x = horizontal_Axis  # Eje X del joystick izquierdo
-	var joy_y = vertical_Axis  # Eje Y del joystick izquierdo
-	
-	var raw_joy_position = Vector2(joy_x, joy_y) * _joy_sensitivity
-	_smoothed_joy_position = _smoothed_joy_position.lerp(raw_joy_position, _joy_smoothing_factor)
-	
-	if _smoothed_joy_position.length() > 0:
-		if _ball != null:
-			_mouse_position = _ball.position + _smoothed_joy_position * 100
-	else:
-		_mouse_position = null
-	queue_redraw()
+	if (horizontal_Axis != 0 or null) and (vertical_Axis != 0 or null):
+		var joy_x = horizontal_Axis  # Eje X del joystick izquierdo
+		var joy_y = vertical_Axis  # Eje Y del joystick izquierdo
+		
+		var raw_joy_position = Vector2(joy_x, joy_y) * _joy_sensitivity
+		_smoothed_joy_position = _smoothed_joy_position.lerp(raw_joy_position, _joy_smoothing_factor)
+		
+		if _smoothed_joy_position.length() > 0:
+			if _ball != null:
+				_mouse_position = _ball.position + _smoothed_joy_position * 100
+		else:
+			_mouse_position = null
+		queue_redraw()
