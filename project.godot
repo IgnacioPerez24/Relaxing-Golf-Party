@@ -199,6 +199,7 @@ Player_4_Shoot={
 [physics]
 
 common/physics_ticks_per_second=480
+2d/physics_engine="Box2D"
 
 [rendering]
 
