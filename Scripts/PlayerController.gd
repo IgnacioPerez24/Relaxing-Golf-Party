@@ -1,36 +1,60 @@
 extends Node2D
 class_name Player
 
+#region Variables
+
+# Enums
 enum color {None, Red, Blue, Green, Purple}
 enum ShotType {Normal, Circular, Zigzag}
 
+# Variables Onready and Export 
 @onready var item_placer = $"Item Placer"
-
 @export var _available : bool = false
 @export var _player_color : color = color.None
 @export var _shot_type : ShotType = ShotType.Normal
 
+# Variables de las Pelotas
 var _ball : RigidBody2D = null
 var _ball_non_instance
+var _ball_finish : bool = false
+var _ball_enabled_state : bool = false
+
+# Variables del Mouse
 var _mouse_position 
 var _is_mouse_down : bool = false
 var _mouse_pointer
+
+# Variables de estado
 var _was_available : bool = false
 var _has_ended : bool = false
-var _item_selected
 var _game_phase
-var _ball_finish : bool = false
-var _ball_enabled_state : bool = false
+var _item_selected
+var test_item_place : bool = false # cambiar esto para la forma de ubicar objetos
+
+# Variables de score y estadisticas
 var score : float = 0
 var shots = 0
-var string_color
-var test_item_place : bool = false # cambiar esto para la forma de ubicar objetos 
-var player_label
 
+# Variables de Jugador
+var string_color
+var player_label
 var player_int = 1
+
+# Variables de Joystick
+var _previous_joy_button_state : bool = false
+var _use_joystick : bool = false
 var horizontal_Axis
 var vertical_Axis
 var controller_strings = ["", "", "", "", ""]
+
+# Variables de Suavizado 
+var _joy_smoothing_factor : float = 1
+var _joy_sensitivity : float = 0.3
+var _smoothed_joy_position : Vector2 = Vector2.ZERO
+
+#endregion
+
+#region Precargas de Pelotas y Cursores
 
 var _red_pointer = load("res://Cursors/Pointer_Red.png")
 var _blue_pointer = load("res://Cursors/Pointer_Blue.png")
@@ -43,16 +67,9 @@ var _blue_Ball = preload("res://Objects/Balls/Blue_Ball.tscn")
 var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
+#endregion
 
-var _previous_joy_button_state : bool = false
-var _use_joystick : bool = false
-
-# Variables para suavizado y sensibilidad
-var _joy_smoothing_factor : float = 1
-var _joy_sensitivity : float = 0.3
-var _smoothed_joy_position : Vector2 = Vector2.ZERO
-
-
+#region Ready y Process
 func _add_player_to_list():
 	GameManager._player_list.append(self)
 
@@ -87,57 +104,14 @@ func _process(delta):
 	
 	if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and test_item_place:
 		item_placer._enable()
-	
 	elif !_game_phase == GameManager.GamePhaseEnum.GameEditModeOn or !test_item_place:
 		item_placer._disable()
 
 	# Control joystick movement
 	_joystick_movement()
-	
+#endregion
 
-func _change_mouse_color():
-	match _player_color:
-		color.Red:
-			Input.set_custom_mouse_cursor(_red_pointer)
-			string_color = "Red"
-		color.Blue:
-			Input.set_custom_mouse_cursor(_blue_pointer)
-			string_color = "Blue"
-		color.Green:
-			Input.set_custom_mouse_cursor(_green_pointer)
-			string_color = "Green"
-		color.Purple:
-			Input.set_custom_mouse_cursor(_purple_pointer)
-			string_color = "Purple"
-		color.None:
-			Input.set_custom_mouse_cursor(_default_pointer)
-
-func Activate():
-	_was_available = true
-	match _player_color:
-		color.Red:
-			Input.set_custom_mouse_cursor(_red_pointer)
-			_ball_non_instance = _red_Ball
-		color.Blue:
-			Input.set_custom_mouse_cursor(_blue_pointer)
-			_ball_non_instance = _blue_Ball
-		color.Green:
-			Input.set_custom_mouse_cursor(_green_pointer)
-			_ball_non_instance = _green_Ball
-		color.Purple:
-			Input.set_custom_mouse_cursor(_purple_pointer)
-			_ball_non_instance = _purple_Ball
-		color.None:
-			Input.set_custom_mouse_cursor(_default_pointer)
-			_ball_non_instance = _default_Ball
-		
-	_ball = _ball_non_instance.instantiate()
-	add_child(_ball)
-
-func Desactivate():
-	if _ball != null:
-		_ball._disable()
-
+#region Input de Mouse y Joystick
 func _input(event):
 	horizontal_Axis = Input.get_action_strength(controller_strings[1]) - Input.get_action_strength(controller_strings[0])
 	vertical_Axis = Input.get_action_strength(controller_strings[3]) - Input.get_action_strength(controller_strings[2])
@@ -157,7 +131,6 @@ func _input(event):
 				GameManager.SceneItems.append(BoxInstance)
 			
 			elif test_item_place: # modo de testeo nuevo
-				
 				if event.button_index == MOUSE_BUTTON_LEFT:
 					if event.is_pressed():
 						_is_mouse_down = true
@@ -182,7 +155,9 @@ func _input(event):
 		else:
 			_mouse_position = null
 		queue_redraw()
+#endregion
 
+#region Funciones de Dibujado
 func _draw():
 	if _available or item_placer._is_enabled:
 		if _mouse_position != null and _ball != null and _ball._is_enabled:
@@ -216,8 +191,9 @@ func _draw():
 				var arrow_point_2 = end_point - direction * 5 - perp
 				
 				draw_polygon([end_point, arrow_point_1, arrow_point_2], [color])
-				#GameManager.camera.shake(0.2, clamped_distance / 300)
+#endregion
 
+#region Funciones de Tiro
 func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
@@ -285,11 +261,54 @@ func _apply_zigzag_shot(force, initial_direction, _item_to_shot):
 		var impulse = rotated_direction * zigzag_impulse_strength
 		_item_to_shot.apply_impulse(impulse)
 		await get_tree().create_timer(0.2).timeout 
+#endregion
 
-func _player_activated_animation():
+#region Activar jugador y asignar pelota
+func Activate():
+	_was_available = true
+	match _player_color:
+		color.Red:
+			Input.set_custom_mouse_cursor(_red_pointer)
+			_ball_non_instance = _red_Ball
+		color.Blue:
+			Input.set_custom_mouse_cursor(_blue_pointer)
+			_ball_non_instance = _blue_Ball
+		color.Green:
+			Input.set_custom_mouse_cursor(_green_pointer)
+			_ball_non_instance = _green_Ball
+		color.Purple:
+			Input.set_custom_mouse_cursor(_purple_pointer)
+			_ball_non_instance = _purple_Ball
+		color.None:
+			Input.set_custom_mouse_cursor(_default_pointer)
+			_ball_non_instance = _default_Ball
+		
+	_ball = _ball_non_instance.instantiate()
+	add_child(_ball)
+
+func Desactivate():
 	if _ball != null:
-		_ball._ball_activated_animation()
+		_ball._disable()
 
+func _change_mouse_color():
+	match _player_color:
+		color.Red:
+			Input.set_custom_mouse_cursor(_red_pointer)
+			string_color = "Red"
+		color.Blue:
+			Input.set_custom_mouse_cursor(_blue_pointer)
+			string_color = "Blue"
+		color.Green:
+			Input.set_custom_mouse_cursor(_green_pointer)
+			string_color = "Green"
+		color.Purple:
+			Input.set_custom_mouse_cursor(_purple_pointer)
+			string_color = "Purple"
+		color.None:
+			Input.set_custom_mouse_cursor(_default_pointer)
+#endregion
+
+#region Funciones de Movimiento
 func _joystick_movement():
 	var joy_button_state = Input.is_action_just_pressed(controller_strings[4])
 	if joy_button_state and not _previous_joy_button_state:
@@ -314,3 +333,4 @@ func _joystick_movement():
 		else:
 			_mouse_position = null
 		queue_redraw()
+#endregion

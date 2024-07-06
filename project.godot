@@ -34,6 +34,24 @@ project/assembly_name="Golf-UCH"
 
 enabled=PackedStringArray("res://addons/RaycastSignals/plugin.cfg", "res://addons/sprite_painter/plugin.cfg", "res://addons/trail_2d/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://Aseprite Files/": "gray",
+"res://Cursors/": "gray",
+"res://Fonts/": "gray",
+"res://Objects/": "orange",
+"res://Physics Materials/": "gray",
+"res://Players/": "teal",
+"res://Scenes/": "yellow",
+"res://Scripts/": "blue",
+"res://Shaders/": "purple",
+"res://Sprites/": "pink",
+"res://Terrain/": "gray",
+"res://addons/": "gray",
+"res://trails/": "gray"
+}
+
 [input]
 
 ui_select={

@@ -2,6 +2,7 @@ extends Node
 
 enum GamePhaseEnum {StartMenu, Game, GameEditModeOn, ItemSelectionMenu}
 
+#region Preloads de Items y Niveles
 var BlackHole = preload("res://Objects/Items/Black_Hole.tscn")
 var Bomb = preload("res://Objects/Items/bomb.tscn")
 var BoxinGlove = preload("res://Objects/Items/Boxing_Glove.tscn")
@@ -9,8 +10,8 @@ var CandyVan = preload("res://Objects/Items/Candy_Van.tscn")
 var Cart = preload("res://Objects/Items/Path_Cart.tscn")
 var Tnt = preload("res://Objects/Items/TNT.tscn")
 var PositionChange = preload("res://Objects/Items/Change_Position.tscn")
-var Chew = preload ("res://Objects/Items/Chew.tscn")
-var Dumbbell = preload ("res://Objects/Items/dumbbell.tscn")
+var Chew = preload("res://Objects/Items/Chew.tscn")
+var Dumbbell = preload("res://Objects/Items/dumbbell.tscn")
 var Bounceless = preload("res://Objects/Items/Bounceless.tscn")
 var Snake = preload("res://Objects/Items/Snake.tscn")
 var Zigzag = preload("res://Objects/Items/ZigZag.tscn")
@@ -22,8 +23,9 @@ var level1 = preload("res://Scenes/Mapas/level_1.tscn")
 var level2 = preload("res://Scenes/Mapas/level_2.tscn")
 var level3 = preload("res://Scenes/Mapas/level_3.tscn")
 var level4 = preload("res://Scenes/Mapas/level_4.tscn")
+#endregion
 
-
+#region Variables del Juego
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
@@ -43,15 +45,21 @@ var camera
 var player_amount : int = 4
 var Pause : bool
 var max_score : int = 500
+#endregion
 
+#region Variables de Estado de Jugadores
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
 var _win_player_list : Array[Player] = []
 var _levels : Array[PackedScene] = [level0, level1, level2, level3, level4]
+#endregion
 
+#region Señales
 signal GameStarted
 signal GameInitialized
+#endregion
 
+#region Funciones del Ciclo de Juego
 func _process(delta):
 	if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
 		await get_tree().create_timer(0.1).timeout 
@@ -68,14 +76,11 @@ func _process(delta):
 		WinnerScene.show()
 		ObjectSelectionMenu.hide()
 
-
 func _change_player():
 	if not _round_ended():
 		_player_index_current = (_player_index_current + 1) % _player_list.size()
 		_actual_player = _player_list[_player_index_current]
 		_actual_player._player_activated_animation()
-#		if _actual_player._has_ended or _actual_player._ball_finish:
-#			_change_player()
 		_activate_actual_player()
 	else:
 		print("Round Ended")
@@ -107,7 +112,6 @@ func _activate_actual_player():
 		player._available = false
 	_actual_player._available = true
 	
-	
 	if editModeHasEnded:
 		_reposition_player()
 
@@ -117,13 +121,20 @@ func _activate_actual_player():
 
 	_actual_player._change_mouse_color()
 	print(_actual_player.name + " is playing")
+#endregion
 
+#region Funciones de Rondas
 func _round_ended() -> bool:
 	for player in _player_list:
 		if not player._has_ended:
 			return false
 	return true
 
+func _round_end():
+	print("Round Ended")
+#endregion
+
+#region Funciones de Items y Escenas
 func Give_Item(item):
 	itemsSelected += 1
 	_actual_player._item_selected = item
@@ -176,7 +187,6 @@ func _calculate_players_scores():
 		player.score += puntos
 		print(str(player.get_name()) + " has " + str(player.score) + " points")
 	
-
 func _item_placed():
 	items_placed += 1
 	if items_placed >= _player_list.size():
@@ -194,9 +204,13 @@ func _reposition_player():
 		editModeHasEnded = false
 		players_reposited = 0
 
-func _round_end():
-	print("Round Ended")
+func _select_random_level() -> PackedScene:
+	var i = 0
+	i = rng.randf_range(0,4)
+	return _levels[i]
+#endregion
 
+#region Funciones Utilitarias
 func _all_players_initialized() -> bool:
 	_await(0.1)
 	for player in _player_list:
@@ -206,11 +220,6 @@ func _all_players_initialized() -> bool:
 
 func _await(seconds):
 	await get_tree().create_timer(seconds).timeout
-
-func _select_random_level() -> PackedScene:
-	var i = 0
-	i = rng.randf_range(0,4)
-	return _levels[i]
 
 func check_winners_and_top_scorers() -> Player:
 	var winners = []
@@ -230,5 +239,4 @@ func check_winners_and_top_scorers() -> Player:
 func clear_scene_items():
 	for item in SceneItems:
 		item.queue_free()
-
-
+#endregion
