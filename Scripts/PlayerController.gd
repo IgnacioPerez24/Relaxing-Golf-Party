@@ -144,7 +144,7 @@ func _input(event):
 	
 	_joystick_movement()
 	
-	if _available and not _use_joystick:  # Solo procesa el input del mouse si no se usa el joystick
+	if _available:  # Solo procesa el input del mouse si no se usa el joystick
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed(controller_strings[4]):
 			
 			if not test_item_place:
