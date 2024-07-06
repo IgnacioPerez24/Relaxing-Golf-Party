@@ -244,6 +244,6 @@ theme_override_fonts/font = ExtResource("3_peog2")
 text = "Pause"
 horizontal_alignment = 1
 
-[connection signal="toggle" from="PauseManager" to="." method="_on_pause_manager_toggle" flags=18]
-[connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed" flags=18]
-[connection signal="pressed" from="Pause Menu/Main Scene Button" to="." method="_on_main_scene_button_pressed" flags=18]
+[connection signal="toggle" from="PauseManager" to="." method="_on_pause_manager_toggle"]
+[connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Pause Menu/Main Scene Button" to="." method="_on_main_scene_button_pressed"]

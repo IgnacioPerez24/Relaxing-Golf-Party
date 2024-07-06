@@ -301,7 +301,7 @@ func _joystick_movement():
 		_mouse_released()
 	_previous_joy_button_state = joy_button_state
 		
-	if (horizontal_Axis != 0 or null) and (vertical_Axis != 0 or null):
+	if horizontal_Axis != null and vertical_Axis !=  null:
 		var joy_x = horizontal_Axis  # Eje X del joystick izquierdo
 		var joy_y = vertical_Axis  # Eje Y del joystick izquierdo
 		
