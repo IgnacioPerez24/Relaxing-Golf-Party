@@ -80,7 +80,7 @@ func _change_player():
 	if not _round_ended():
 		_player_index_current = (_player_index_current + 1) % _player_list.size()
 		_actual_player = _player_list[_player_index_current]
-		_actual_player._player_activated_animation()
+		#_actual_player._player_activated_animation()
 		_activate_actual_player()
 	else:
 		print("Round Ended")
@@ -104,6 +104,8 @@ func _start_game():
 	var cont: int = 0
 	for i in _player_list.size():
 		cont += 1
+		_player_list[i].player_int = cont
+		_player_list[i].init_joy_strings()
 	GameStarted.emit()
 	_activate_actual_player()
 

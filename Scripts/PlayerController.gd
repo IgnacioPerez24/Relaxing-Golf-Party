@@ -38,7 +38,7 @@ var shots = 0
 # Variables de Jugador
 var string_color
 var player_label
-var player_int = 1
+var player_int 
 
 # Variables de Joystick
 var _previous_joy_button_state : bool = false
@@ -79,12 +79,8 @@ func _ready():
 
 	if not _available:
 		pass
-	#left right up down shoot
-	controller_strings[0]="Player_" + str(player_int) + "_Left"
-	controller_strings[1]="Player_" + str(player_int) + "_Right"
-	controller_strings[2]="Player_" + str(player_int) + "_Up"
-	controller_strings[3]="Player_" + str(player_int) + "_Down"
-	controller_strings[4]="Player_" + str(player_int) + "_Shoot"
+	
+	
 
 func _process(delta):
 	if _ball != null:
@@ -334,3 +330,10 @@ func _joystick_movement():
 			_mouse_position = null
 		queue_redraw()
 #endregion
+
+func init_joy_strings():
+	controller_strings[0]="Player_" + str(player_int) + "_Left"
+	controller_strings[1]="Player_" + str(player_int) + "_Right"
+	controller_strings[2]="Player_" + str(player_int) + "_Up"
+	controller_strings[3]="Player_" + str(player_int) + "_Down"
+	controller_strings[4]="Player_" + str(player_int) + "_Shoot"
