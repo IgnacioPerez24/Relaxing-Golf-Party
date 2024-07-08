@@ -23,6 +23,7 @@ var _ball_enabled_state : bool = false
 var _mouse_position 
 var _is_mouse_down : bool = false
 var _mouse_pointer
+var cursor_position : Vector2
 
 # Variables de estado
 var _was_available : bool = false
@@ -76,10 +77,10 @@ func _add_player_to_list():
 func _ready():
 	GameManager.GameInitialized.connect(_add_player_to_list)
 	var controller_str_array : Array = []
+	cursor_position = get_viewport().get_mouse_position()
 
 	if not _available:
 		pass
-	
 	
 
 func _process(delta):
@@ -337,3 +338,28 @@ func init_joy_strings():
 	controller_strings[2]="Player_" + str(player_int) + "_Up"
 	controller_strings[3]="Player_" + str(player_int) + "_Down"
 	controller_strings[4]="Player_" + str(player_int) + "_Shoot"
+
+func mouse_joy_control():
+	if GameManager.actual_phase != GameManager.GamePhaseEnum.Game:
+		if Input.get_mouse_mode() == Input.MOUSE_MODE_HIDDEN:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		var joy_x = horizontal_Axis 
+		var joy_y = vertical_Axis
+		cursor_position.x = clamp(cursor_position.x, 0, get_viewport().size.x)
+		cursor_position.y = clamp(cursor_position.y, 0, get_viewport().size.y)
+		Input.warp_mouse(cursor_position)
+		if Input.is_action_just_pressed(controller_strings[4]):
+			var mouse_click_event = InputEventMouseButton.new()
+			mouse_click_event.button_index = MOUSE_BUTTON_LEFT
+			mouse_click_event.pressed = true
+			mouse_click_event.position = Vector2(cursor_position.x,cursor_position.y)
+			Input.parse_input_event(mouse_click_event)
+			
+			var mouse_release_event = InputEventMouseButton.new()
+			mouse_release_event.button_index = MOUSE_BUTTON_LEFT
+			mouse_release_event.pressed = false
+			mouse_release_event.position = Vector2(cursor_position.x,cursor_position.y)
+			Input.parse_input_event(mouse_release_event)
+			
+	else :
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
