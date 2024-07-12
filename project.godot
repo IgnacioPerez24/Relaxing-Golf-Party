@@ -217,7 +217,7 @@ Player_4_Shoot={
 [physics]
 
 common/physics_ticks_per_second=480
-2d/physics_engine="Rapier2D"
+2d/physics_engine="GodotPhysics2D"
 
 [rendering]
 

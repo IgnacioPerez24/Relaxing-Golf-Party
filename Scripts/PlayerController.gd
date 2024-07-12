@@ -39,7 +39,7 @@ var shots = 0
 # Variables de Jugador
 var string_color
 var player_label
-var player_int 
+var player_int
 
 # Variables de Joystick
 var _previous_joy_button_state : bool = false

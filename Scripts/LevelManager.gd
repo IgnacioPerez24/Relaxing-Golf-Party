@@ -32,11 +32,24 @@ func _ready():
 
 func _process(delta):
 	
+	joy_ui_controller(0)
+	joy_ui_controller(1)
+	joy_ui_controller(2)
+	joy_ui_controller(3)
+
+func instance_player (player, player_name):
+	var players_position_node = $"../playersPosition"
+	var player_instance = player.instantiate()
+	player_instance.position = players_position_node.position
+	player_instance.name = player_name
+	add_child(player_instance)
+
+func joy_ui_controller(joy):
 	if GameManager.actual_phase != GameManager.GamePhaseEnum.Game:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_HIDDEN:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		var joy_x = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
-		var joy_y = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)
+		var joy_x = Input.get_joy_axis(joy, JOY_AXIS_LEFT_X)
+		var joy_y = Input.get_joy_axis(joy, JOY_AXIS_LEFT_Y)
 		if abs(joy_x) > deadzone:
 			cursor_position.x += joy_x * sensitivity
 		if abs(joy_y) > deadzone:
@@ -44,7 +57,7 @@ func _process(delta):
 		cursor_position.x = clamp(cursor_position.x, 0, get_viewport().size.x)
 		cursor_position.y = clamp(cursor_position.y, 0, get_viewport().size.y)
 		Input.warp_mouse(cursor_position)
-		if Input.is_joy_button_pressed(0, JOY_BUTTON_A):
+		if Input.is_joy_button_pressed(joy, JOY_BUTTON_A):
 			var mouse_click_event = InputEventMouseButton.new()
 			mouse_click_event.button_index = MOUSE_BUTTON_LEFT
 			mouse_click_event.pressed = true
@@ -59,10 +72,3 @@ func _process(delta):
 			
 	else :
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-
-func instance_player (player, player_name):
-	var players_position_node = $"../playersPosition"
-	var player_instance = player.instantiate()
-	player_instance.position = players_position_node.position
-	player_instance.name = player_name
-	add_child(player_instance)
