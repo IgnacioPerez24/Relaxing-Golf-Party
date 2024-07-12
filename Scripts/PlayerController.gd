@@ -339,16 +339,15 @@ func init_joy_strings():
 	controller_strings[3]="Player_" + str(player_int) + "_Down"
 	controller_strings[4]="Player_" + str(player_int) + "_Shoot"
 
-func mouse_joy_control():
+func joy_ui_controller(joy):
 	if GameManager.actual_phase != GameManager.GamePhaseEnum.Game:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_HIDDEN:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		var joy_x = horizontal_Axis 
-		var joy_y = vertical_Axis
+		var joy_x = Input.get_joy_axis(joy, JOY_AXIS_LEFT_X)
 		cursor_position.x = clamp(cursor_position.x, 0, get_viewport().size.x)
 		cursor_position.y = clamp(cursor_position.y, 0, get_viewport().size.y)
 		Input.warp_mouse(cursor_position)
-		if Input.is_action_just_pressed(controller_strings[4]):
+		if Input.is_joy_button_pressed(joy, JOY_BUTTON_A):
 			var mouse_click_event = InputEventMouseButton.new()
 			mouse_click_event.button_index = MOUSE_BUTTON_LEFT
 			mouse_click_event.pressed = true
