@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bmkoc0b6hil4"]
+[gd_scene load_steps=10 format=3 uid="uid://bmkoc0b6hil4"]
 
 [ext_resource type="Script" path="res://addons/pause-manager/examples/scripts/example_pause_menu_scene.gd" id="1_abeb3"]
 [ext_resource type="PackedScene" uid="uid://cd5tolsiqaeo7" path="res://addons/pause-manager/prefabs/pause_manager.tscn" id="2_ljytk"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dq7bc2n3q1pbr" path="res://addons/Kenney/Tiles (White)/tile_0701.png" id="5_e40q8"]
 [ext_resource type="Texture2D" uid="uid://wbfos6fg4s2u" path="res://addons/Kenney/Tiles (White)/tile_0044.png" id="6_0fect"]
 [ext_resource type="Texture2D" uid="uid://bx6or4iigdli0" path="res://addons/Kenney/Tiles (White)/tile_0457.png" id="7_oc7nj"]
+[ext_resource type="PackedScene" uid="uid://de2o6t61p110x" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="8_2mxvf"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pbvps"]
 font = ExtResource("3_peog2")
@@ -244,6 +245,34 @@ theme_override_fonts/font = ExtResource("3_peog2")
 text = "Pause"
 horizontal_alignment = 1
 
+[node name="Virtual Joystick" parent="." instance=ExtResource("8_2mxvf")]
+visible = false
+offset_left = 146.0
+offset_top = -560.0
+offset_right = 545.0
+offset_bottom = -227.0
+visibility_mode = 1
+
+[node name="Pause Button" type="Button" parent="Virtual Joystick"]
+process_mode = 3
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -337.5
+offset_top = -674.5
+offset_right = -209.5
+offset_bottom = -610.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.4461, 2.4461)
+text = "Pause"
+flat = true
+
 [connection signal="toggle" from="PauseManager" to="." method="_on_pause_manager_toggle"]
 [connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Pause Menu/Main Scene Button" to="." method="_on_main_scene_button_pressed"]
+[connection signal="pressed" from="Virtual Joystick/Pause Button" to="PauseManager" method="_on_pause_button_pressed"]

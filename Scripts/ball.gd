@@ -110,7 +110,6 @@ func _on_body_entered(body):
 		_create_pin_joint(body)
 		pin_joined_body = body
 		print(str(self.name) + " sticked to " + str(body.name))
-		has_sticky_item = false
 	
 	if body != pin_joined_body:
 		GameManager.camera.shake(0.25, linear_velocity.length() / 100)
