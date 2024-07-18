@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=22 format=3 uid="uid://bdlav3gwev2yf"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
 [ext_resource type="Texture2D" uid="uid://cbuqp42n8ec5w" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Chew.png" id="2_xnfqy"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="8_154i0"]
 [ext_resource type="Curve" uid="uid://hla4j63jso2u" path="res://trails/Ball.tres" id="8_kckle"]
 [ext_resource type="Shader" path="res://Shaders/PlayerAvailable.gdshader" id="10_ayuir"]
+[ext_resource type="AudioStream" uid="uid://pvp2k25cugj" path="res://Sounds/Golf kick 2.mp3" id="13_r10wd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fx84q"]
 friction = 0.15
@@ -283,6 +284,9 @@ material = SubResource("ShaderMaterial_8inj5")
 position = Vector2(0, -2.38419e-07)
 scale = Vector2(10.4875, 9.93927)
 texture = ExtResource("3_ocrvh")
+
+[node name="Ball Sounds" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_r10wd")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

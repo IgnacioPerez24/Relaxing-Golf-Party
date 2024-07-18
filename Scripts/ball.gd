@@ -22,6 +22,10 @@ var _is_bounceless= false
 var pin_joined_body
 var incognito_mode : bool = false
 
+const GOLF_KICK = preload("res://Sounds/Golf kick 2.mp3")
+const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
+const GOLF_SHOT = preload("res://Sounds/Golf-shot-1.mp3")
+@onready var ball_sounds = $"Ball Sounds"
 
 
 var default_physics_material = preload("res://Physics Materials/Ball.tres")
@@ -113,6 +117,23 @@ func _on_body_entered(body):
 	
 	if body != pin_joined_body:
 		GameManager.camera.shake(0.25, linear_velocity.length() / 100)
+		var vel = linear_velocity.length()
+		var pitch
+		
+		if vel > 100:
+			pitch = 0.30
+		elif vel > 80:
+			pitch = 0.50
+		elif vel > 60:
+			pitch = 0.80
+		elif vel > 40:
+			pitch = 1.20
+		elif vel > 20:
+			pitch = 1.60
+		else:
+			pitch = 2.0
+		
+		play_sound(GOLF_KICK , pitch)
 		Input.start_joy_vibration(0,0.5,0.5,0.2)
 
 func _create_pin_joint(other_ball):
@@ -155,3 +176,17 @@ func disable_modes():
 	physics_material_override = default_physics_material
 	has_sticky_item = false
 	incognito_mode = false
+
+func set_sound( ball_sound ):
+	ball_sounds.stream = ball_sound
+
+func get_pitch() -> float:
+	return ball_sounds.pitch_scale
+
+func set_pitch( pitch ):
+	ball_sounds.pitch_scale = pitch
+
+func play_sound( ball_sound , pitch):
+	ball_sounds.stream = ball_sound
+	ball_sounds.pitch_scale = pitch
+	ball_sounds.playing = true

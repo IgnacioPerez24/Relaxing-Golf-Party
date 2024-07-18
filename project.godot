@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*res://Scripts/GameManager.gd"
+MusicManager="*res://Scenes/Music_Manager.tscn"
 
 [display]
 
@@ -40,15 +41,18 @@ folder_colors={
 "res://Aseprite Files/": "gray",
 "res://Cursors/": "gray",
 "res://Fonts/": "gray",
-"res://Objects/": "orange",
+"res://Objects/": "red",
 "res://Physics Materials/": "gray",
 "res://Players/": "teal",
 "res://Scenes/": "yellow",
 "res://Scripts/": "blue",
 "res://Shaders/": "purple",
+"res://Sounds/": "teal",
 "res://Sprites/": "pink",
 "res://Terrain/": "gray",
 "res://addons/": "gray",
+"res://android/": "gray",
+"res://samples/": "gray",
 "res://trails/": "gray"
 }
 

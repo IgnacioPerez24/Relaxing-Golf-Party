@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxohu1nif8r7n"
+path="res://.godot/imported/Golf Kick.mp3-4d4f0b39799a187acfd8af5a71cdb7d0.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Golf Kick.mp3"
+dest_files=["res://.godot/imported/Golf Kick.mp3-4d4f0b39799a187acfd8af5a71cdb7d0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
