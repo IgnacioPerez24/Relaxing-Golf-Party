@@ -41,8 +41,12 @@ func _process(delta):
 		_disable()
 	
 	if _shoot_number >= 10:
+		_shoot_number = 0
+		finish = true
 		_round_end()
-		GameManager._lost_player_list.append(player)
+		await get_tree().create_timer(0.1).timeout
+		_disable()
+		GameManager._lost_player_list.append(self)
 		
 	if has_sticky_item:
 		$AnimatedSprite2D.play("Chew")

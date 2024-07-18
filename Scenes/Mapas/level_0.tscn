@@ -112,12 +112,12 @@ position = Vector2(13, -51)
 position = Vector2(-40, -67)
 
 [node name="Snake" parent="." instance=ExtResource("21_ewpn7")]
-position = Vector2(12, -26)
+position = Vector2(91, -40)
 
 [node name="TNT" parent="." instance=ExtResource("22_bl5g0")]
 position = Vector2(12, -15)
 
 [node name="ZigZag" parent="." instance=ExtResource("23_pwyei")]
-position = Vector2(11, 3)
+position = Vector2(101, -40)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

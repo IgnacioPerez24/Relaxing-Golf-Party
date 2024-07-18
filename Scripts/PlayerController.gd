@@ -7,7 +7,7 @@ class_name Player
 enum color {None, Red, Blue, Green, Purple}
 enum ShotType {Normal, Circular, Zigzag}
 
-# Variables Onready and Export 
+# Variables Onready y Export 
 @onready var item_placer = $"Item Placer"
 @export var _available : bool = false
 @export var _player_color : color = color.None
@@ -19,11 +19,13 @@ var _ball_non_instance
 var _ball_finish : bool = false
 var _ball_enabled_state : bool = false
 
-# Variables del Mouse
+# Variables del Mouse y Touch
 var _mouse_position 
 var _is_mouse_down : bool = false
 var _mouse_pointer
 var cursor_position : Vector2
+var _touch_position : Vector2
+var _is_touch_down : bool = false
 
 # Variables de estado
 var _was_available : bool = false
@@ -108,14 +110,14 @@ func _process(delta):
 	_joystick_movement()
 #endregion
 
-#region Input de Mouse y Joystick
+#region Input de Mouse, Touch y Joystick
 func _input(event):
 	horizontal_Axis = Input.get_action_strength(controller_strings[1]) - Input.get_action_strength(controller_strings[0])
 	vertical_Axis = Input.get_action_strength(controller_strings[3]) - Input.get_action_strength(controller_strings[2])
 	
 	_joystick_movement()
 	
-	if _available:  # Solo procesa el input del mouse si no se usa el joystick
+	if _available:  # Solo procesa el input del mouse y táctil si no se usa el joystick
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed(controller_strings[4]):
 			
 			if not test_item_place:
@@ -128,27 +130,38 @@ func _input(event):
 				GameManager.SceneItems.append(BoxInstance)
 			
 			elif test_item_place: # modo de testeo nuevo
-				if event.button_index == MOUSE_BUTTON_LEFT:
-					if event.is_pressed():
-						_is_mouse_down = true
-					else: 
-						_is_mouse_down = false
+				if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+					_is_mouse_down = event.is_pressed()
+					if not _is_mouse_down:
 						_mouse_released()
+				elif event is InputEventScreenTouch:
+					_is_touch_down = event.is_pressed()
+					_touch_position = event.position
+					if not _is_touch_down:
+						_touch_released()
 				if _is_mouse_down:
 					_mouse_position = get_local_mouse_position()
+				elif _is_touch_down:
+					_mouse_position = _touch_position
 				else:
 					_mouse_position = null
 				queue_redraw()
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
 			if event.button_index == MOUSE_BUTTON_LEFT:
-				if event.is_pressed():
-					_is_mouse_down = true
-				else: 
-					_is_mouse_down = false
+				_is_mouse_down = event.is_pressed()
+				if not _is_mouse_down:
 					_mouse_released()
+		elif event is InputEventScreenTouch and _game_phase == GameManager.GamePhaseEnum.Game:
+			_is_touch_down = event.is_pressed()
+			_touch_position = event.position
+			if not _is_touch_down:
+				_touch_released()
+		
 		if _is_mouse_down:
 			_mouse_position = get_local_mouse_position()
+		elif _is_touch_down:
+			_mouse_position = _touch_position
 		else:
 			_mouse_position = null
 		queue_redraw()
@@ -179,7 +192,6 @@ func _draw():
 			
 			if not _ball.is_moving():
 				var direction = (end_point - start_point).normalized()
-				direction = direction
 				end_point = start_point + direction * clamped_distance
 				var line_end_point = end_point - direction * 5
 				draw_line(start_point, line_end_point, color, 1.75)
@@ -193,6 +205,11 @@ func _draw():
 #region Funciones de Tiro
 func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
+		if _ball._is_enabled and not _ball.is_moving():
+			_apply_shot(_ball)
+
+func _touch_released():
+	if _available and _touch_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
 			_apply_shot(_ball)
 
@@ -224,7 +241,9 @@ func _apply_shot(_item_to_shot):
 				
 			# Restablecer los valores después de un tiro
 			_mouse_position = null
+			_touch_position = Vector2()
 			_is_mouse_down = false
+			_is_touch_down = false
 			
 			_item_to_shot._shoot_number += 1
 			await get_tree().create_timer(1).timeout
