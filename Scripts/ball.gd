@@ -81,6 +81,7 @@ func _round_end():
 	global_position = finish_position
 	$AnimatedSprite2D.play("Win", 1)
 	trail.visible = false
+	await get_tree().create_timer(0.2).timeout
 
 func _disable():
 	_remove_all_pin_joints()
