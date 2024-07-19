@@ -1,5 +1,6 @@
 extends Area2D
 
+@onready var audio = $AudioStreamPlayer
 
 func _ready():
 	$AnimatedSprite2D.play()
@@ -16,6 +17,7 @@ func _on_body_entered(body):
 		
 		if body.get_linear_velocity().length() < 30:
 			
+			audio.playing = true
 			body._remove_all_pin_joints()
 			await get_tree().create_timer(0.1).timeout
 			body.trail.visible = true

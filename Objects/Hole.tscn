@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://coqlfuqnutp2n"]
+[gd_scene load_steps=11 format=3 uid="uid://coqlfuqnutp2n"]
 
 [ext_resource type="Texture2D" uid="uid://dpvaanmhelc2t" path="res://Sprites/Flag/Sprite-0005.png" id="1_aa0hm"]
 [ext_resource type="Script" path="res://Scripts/Hole.gd" id="1_m25xa"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cir680tixjtvf" path="res://Sprites/Flag/Sprite-0008.png" id="4_lo2x8"]
 [ext_resource type="Texture2D" uid="uid://bqlnt5c4wlmn2" path="res://Sprites/Flag/Sprite-0009.png" id="5_s7xwk"]
 [ext_resource type="Texture2D" uid="uid://dtqg32pfy1cvw" path="res://Sprites/Flag/Sprite-0010.png" id="6_036qf"]
+[ext_resource type="AudioStream" uid="uid://db5i6ccdillk" path="res://Sounds/Hole.mp3" id="8_r3vfj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gpkyq"]
 animations = [{
@@ -52,5 +53,11 @@ position = Vector2(-5.96046e-08, 1.5)
 rotation = 1.5722
 scale = Vector2(0.252464, 0.239704)
 shape = SubResource("RectangleShape2D_iyis6")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_r3vfj")
+volume_db = -20.0
+pitch_scale = 0.7
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

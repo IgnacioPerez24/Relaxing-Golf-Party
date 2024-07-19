@@ -25,6 +25,7 @@ var incognito_mode : bool = false
 const GOLF_KICK = preload("res://Sounds/Golf kick 2.mp3")
 const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
 const GOLF_SHOT = preload("res://Sounds/Golf-shot-1.mp3")
+const SPAWN = preload("res://Sounds/Spawn.mp3")
 @onready var ball_sounds = $"Ball Sounds"
 
 
@@ -32,6 +33,7 @@ var default_physics_material = preload("res://Physics Materials/Ball.tres")
 var bounceless_physics_material = preload("res://Physics Materials/Ball2.tres")
 
 func _ready():
+	play_sound(SPAWN, 1.2)
 	player = self.get_parent()
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	starting_position = position
@@ -95,6 +97,7 @@ func _disable():
 	pin_joined_body = null
 
 func _enable():
+	play_sound(SPAWN, 1.2)
 	_is_enabled = true
 	_shoot_number = 0
 	finish = false
