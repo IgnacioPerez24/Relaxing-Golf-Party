@@ -1,7 +1,8 @@
 extends Node2D
 
+@onready var animation = $AnimationPlayer
+@onready var audio = $AudioStreamPlayer
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
 
@@ -13,5 +14,10 @@ func _process(delta):
 
 func _on_area_2d_body_entered(body):
 	if body is Ball:
+		audio.playing = true
+		animation.play("Grabbed")
 		body._apply_dumbbell()
-		queue_free()
+		
+
+func destroy():
+	queue_free()

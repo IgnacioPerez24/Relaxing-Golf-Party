@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=20 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_1miil"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_wd1iv"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://b0iwujgg3vg6e" path="res://Objects/Items/Change_Position.tscn" id="16_droxa"]
 [ext_resource type="PackedScene" uid="uid://wcdy5wjohw6y" path="res://Objects/Items/Boxing_Glove.tscn" id="17_rqhu1"]
 [ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="18_3kuql"]
+[ext_resource type="PackedScene" uid="uid://kw36eg326rs1" path="res://Objects/Items/Bounceless.tscn" id="18_thtk7"]
+[ext_resource type="PackedScene" uid="uid://p1bc2nqgfw0c" path="res://Objects/Items/dumbbell.tscn" id="19_txnkg"]
 
 [node name="Level 1" type="Node2D"]
 
@@ -94,6 +96,12 @@ position = Vector2(30, -83)
 position = Vector2(48, -85)
 
 [node name="Boxing_Glove" parent="." instance=ExtResource("17_rqhu1")]
-position = Vector2(-10, -37)
+position = Vector2(69, -85)
+
+[node name="Bounceless" parent="." instance=ExtResource("18_thtk7")]
+position = Vector2(86, -86)
+
+[node name="dumbbell" parent="." instance=ExtResource("19_txnkg")]
+position = Vector2(-20, -40)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

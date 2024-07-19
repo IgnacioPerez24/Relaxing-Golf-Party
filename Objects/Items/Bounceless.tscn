@@ -1,10 +1,73 @@
-[gd_scene load_steps=4 format=3 uid="uid://kw36eg326rs1"]
+[gd_scene load_steps=19 format=3 uid="uid://kw36eg326rs1"]
 
 [ext_resource type="Script" path="res://Scripts/Bounceless.gd" id="1_2xtve"]
-[ext_resource type="Texture2D" uid="uid://dpa65q84ri5nf" path="res://Sprites/Items/BounceLess/bounceless-1.png" id="2_ghtbt"]
+[ext_resource type="Texture2D" uid="uid://b741ma4qm420y" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed1.png" id="2_4wtmm"]
+[ext_resource type="AudioStream" uid="uid://c6aasb21wh7ix" path="res://Sounds/Bounceless.mp3" id="3_eqx3d"]
+[ext_resource type="Texture2D" uid="uid://cvg0achf3bube" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed3.png" id="4_8a3nn"]
+[ext_resource type="Texture2D" uid="uid://b4kg1jxl3k1c" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed.png" id="4_jqsox"]
+[ext_resource type="Texture2D" uid="uid://due2vb4q0x5ai" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed4.png" id="5_4d74n"]
+[ext_resource type="Texture2D" uid="uid://d040aoi4l0tyq" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed5.png" id="6_f3k3j"]
+[ext_resource type="Texture2D" uid="uid://ctb3efkb0qkqd" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed6.png" id="7_c6j71"]
+[ext_resource type="Texture2D" uid="uid://c5kua5nfe7l87" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed7.png" id="8_toeth"]
+[ext_resource type="Texture2D" uid="uid://c5br3vvl1seb7" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed8.png" id="9_aljvv"]
+[ext_resource type="Texture2D" uid="uid://u4u2kdhy5mic" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed9.png" id="10_rcni2"]
+[ext_resource type="Texture2D" uid="uid://bfbvbl28mmqgy" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed10.png" id="11_65620"]
+[ext_resource type="Texture2D" uid="uid://br7mbiyyyulq6" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed11.png" id="12_cmis4"]
+[ext_resource type="Texture2D" uid="uid://54lnh773ku55" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed12.png" id="13_exji2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bs5y"]
 size = Vector2(8, 8)
+
+[sub_resource type="Animation" id="Animation_mxspn"]
+resource_name = "Grabbed"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bounceless-1:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_jqsox"), ExtResource("2_4wtmm"), ExtResource("4_8a3nn"), ExtResource("5_4d74n"), ExtResource("6_f3k3j"), ExtResource("7_c6j71"), ExtResource("8_toeth"), ExtResource("9_aljvv"), ExtResource("10_rcni2"), ExtResource("11_65620"), ExtResource("12_cmis4"), ExtResource("13_exji2")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"destroy"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_2h3h6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bounceless-1:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_4wtmm")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lviwg"]
+_data = {
+"Grabbed": SubResource("Animation_mxspn"),
+"RESET": SubResource("Animation_2h3h6")
+}
 
 [node name="Bounceless" type="Node2D"]
 script = ExtResource("1_2xtve")
@@ -15,6 +78,16 @@ script = ExtResource("1_2xtve")
 shape = SubResource("RectangleShape2D_4bs5y")
 
 [node name="Bounceless-1" type="Sprite2D" parent="."]
-texture = ExtResource("2_ghtbt")
+texture = ExtResource("2_4wtmm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_eqx3d")
+volume_db = -19.772
+pitch_scale = 0.98
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_lviwg")
+}
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
