@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://wcdy5wjohw6y"]
+[gd_scene load_steps=9 format=3 uid="uid://wcdy5wjohw6y"]
 
 [ext_resource type="Texture2D" uid="uid://f0x5hv8vkdgs" path="res://Sprites/Items/Glove/Boxing_Glove1.png" id="1_githc"]
 [ext_resource type="Texture2D" uid="uid://dwbmwmsg0gj7m" path="res://Sprites/Items/Glove/Boxing_Glove2.png" id="2_mabif"]
 [ext_resource type="Texture2D" uid="uid://b1c5xob51ab6u" path="res://Sprites/Items/Glove/Boxing_Glove3.png" id="3_8bbfb"]
 [ext_resource type="Script" path="res://Scripts/Boxing_Glove.gd" id="4_ojijo"]
 [ext_resource type="Script" path="res://addons/RaycastSignals/src/RaycastSignals.gd" id="5_jfhg8"]
+[ext_resource type="AudioStream" uid="uid://dne02efofwyxs" path="res://Sounds/punch.mp3" id="6_8h0kf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8dpiv"]
 animations = [{
@@ -55,5 +56,8 @@ target_position = Vector2(-12, 0)
 [node name="RaycastSignals" type="Node" parent="RayCast2D"]
 process_physics_priority = 2
 script = ExtResource("5_jfhg8")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_8h0kf")
 
 [connection signal="body_inside" from="RayCast2D/RaycastSignals" to="." method="_on_raycast_signals_body_inside"]

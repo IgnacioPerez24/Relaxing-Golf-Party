@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://beqeldx6emutj"]
+[gd_scene load_steps=8 format=3 uid="uid://beqeldx6emutj"]
 
 [ext_resource type="Script" path="res://Scripts/CartPath.gd" id="1_uqegu"]
 [ext_resource type="PackedScene" uid="uid://cjl8lwqdjblc5" path="res://Objects/Items/Cart.tscn" id="2_2mjwx"]
+[ext_resource type="AudioStream" uid="uid://c7wy7ux2yf5xa" path="res://Sounds/car_horn.mp3" id="3_nkspd"]
 
 [sub_resource type="Curve2D" id="Curve2D_pnrd4"]
 _data = {
@@ -52,8 +53,9 @@ position = Vector2(8, 1)
 curve = SubResource("Curve2D_pnrd4")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="." groups=["Destructible_Object"]]
-position = Vector2(-33, 0)
+position = Vector2(-15.3872, -0.359445)
 rotation = -0.0204053
+progress = 17.6437
 script = ExtResource("1_uqegu")
 
 [node name="Cart" parent="PathFollow2D" instance=ExtResource("2_2mjwx")]
@@ -62,3 +64,7 @@ script = ExtResource("1_uqegu")
 libraries = {
 "": SubResource("AnimationLibrary_fuv3t")
 }
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_nkspd")
+volume_db = -19.323
