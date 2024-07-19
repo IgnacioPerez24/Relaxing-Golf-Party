@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://c5euqypgyxwju"]
+[gd_scene load_steps=5 format=3 uid="uid://c5euqypgyxwju"]
 
 [ext_resource type="Script" path="res://Scripts/Snake.gd" id="1_wvy3q"]
 [ext_resource type="Texture2D" uid="uid://csssj6gsfjusl" path="res://Sprites/Items/Snake/snake.png" id="2_nyrmn"]
+[ext_resource type="AudioStream" uid="uid://lwkhxeyafaqp" path="res://Sounds/Snake.mp3" id="3_jjo7m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kur8u"]
 size = Vector2(7, 8)
@@ -17,5 +18,8 @@ shape = SubResource("RectangleShape2D_kur8u")
 
 [node name="Snake" type="Sprite2D" parent="."]
 texture = ExtResource("2_nyrmn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jjo7m")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
