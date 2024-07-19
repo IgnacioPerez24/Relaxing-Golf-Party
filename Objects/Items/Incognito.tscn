@@ -1,20 +1,90 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhq7w0dfvpjnk"]
+[gd_scene load_steps=17 format=3 uid="uid://dhq7w0dfvpjnk"]
 
 [ext_resource type="Script" path="res://Scripts/Incognito.gd" id="1_fm35j"]
-[ext_resource type="Texture2D" uid="uid://b86vtsqd6p86k" path="res://Sprites/Items/Incognito/Incognito.png" id="2_tttti"]
+[ext_resource type="Texture2D" uid="uid://dsqhnudfa28bg" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed1.png" id="2_u5us4"]
+[ext_resource type="AudioStream" uid="uid://dab6kslc407lx" path="res://Sounds/incognito_smoke.mp3" id="3_8rfv3"]
+[ext_resource type="Texture2D" uid="uid://xgnotd37avt7" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed2.png" id="4_lpf8a"]
+[ext_resource type="Texture2D" uid="uid://b5ukwbq5l0ik6" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed3.png" id="5_el6hy"]
+[ext_resource type="Texture2D" uid="uid://cbohkdt4rjcjg" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed4.png" id="6_2nmig"]
+[ext_resource type="Texture2D" uid="uid://dtnsciu2r4df" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed5.png" id="7_dqxvw"]
+[ext_resource type="Texture2D" uid="uid://b7s5gw1pmny4o" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed6.png" id="8_46r4r"]
+[ext_resource type="Texture2D" uid="uid://c0f0he7hghhh0" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed7.png" id="9_heddm"]
+[ext_resource type="Texture2D" uid="uid://dun4kk1hvsxp3" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed8.png" id="10_bddai"]
+[ext_resource type="Texture2D" uid="uid://u4icjqifquwu" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed9.png" id="11_ht5db"]
+[ext_resource type="Texture2D" uid="uid://ch1l6k4packmp" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed10.png" id="12_h0x7a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bw7k7"]
 radius = 4.0
+
+[sub_resource type="Animation" id="Animation_8n2f6"]
+resource_name = "Grabbed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Incognito:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_u5us4"), ExtResource("4_lpf8a"), ExtResource("5_el6hy"), ExtResource("6_2nmig"), ExtResource("7_dqxvw"), ExtResource("8_46r4r"), ExtResource("9_heddm"), ExtResource("10_bddai"), ExtResource("11_ht5db"), ExtResource("12_h0x7a")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"destroy"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_1vsjy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Incognito:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_u5us4")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xng56"]
+_data = {
+"Grabbed": SubResource("Animation_8n2f6"),
+"RESET": SubResource("Animation_1vsjy")
+}
 
 [node name="Incognito" type="Node2D"]
 script = ExtResource("1_fm35j")
 
 [node name="Incognito" type="Sprite2D" parent="."]
-texture = ExtResource("2_tttti")
+texture = ExtResource("2_u5us4")
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_bw7k7")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_8rfv3")
+volume_db = -20.507
+pitch_scale = 1.37
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_xng56")
+}
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
