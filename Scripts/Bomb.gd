@@ -5,6 +5,7 @@ var _object_list = []
 
 func _ready():
 	$AnimationPlayer.play("Explosion")
+	await get_tree().create_timer(0.8).timeout 
 	audio.playing = true
 
 func _on_body_entered(body):

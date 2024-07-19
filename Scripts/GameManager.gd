@@ -18,7 +18,11 @@ var Zigzag = preload("res://Objects/Items/ZigZag.tscn")
 var Bush = preload("res://Objects/Items/Bush.tscn")
 var Incognito = preload("res://Objects/Items/Incognito.tscn")
 
-var level0 = preload("res://Scenes/Mapas/level_0.tscn")
+var LEVEL_0 = preload("res://Scenes/Mapas/level_0.tscn")
+var LEVEL_1 = preload("res://Scenes/Mapas/level_1.tscn")
+var LEVEL_2 = preload("res://Scenes/Mapas/level_2.tscn")
+var LEVEL_3 = preload("res://Scenes/Mapas/level_3.tscn")
+var LEVEL_4 = preload("res://Scenes/Mapas/level_4.tscn")
 #endregion
 
 #region Variables del Juego
@@ -47,7 +51,7 @@ var max_score : int = 500
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
 var _win_player_list : Array[Player] = []
-var _levels : Array[PackedScene] = [level0]
+var _levels : Array[PackedScene] = [LEVEL_0,LEVEL_1,LEVEL_2,LEVEL_3,LEVEL_4]
 #endregion
 
 #region Señales
