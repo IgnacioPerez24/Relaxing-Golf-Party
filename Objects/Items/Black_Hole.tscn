@@ -12,8 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://o1m4f1bqogr7" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed5.png" id="11_f4nnh"]
 [ext_resource type="Texture2D" uid="uid://xctnceu2i2a1" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed6.png" id="12_57ilh"]
 [ext_resource type="Texture2D" uid="uid://b646sok00kivf" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed7.png" id="13_a2vn4"]
-[ext_resource type="AudioStream" uid="uid://b3u4qixwtpu7n" path="res://Sounds/401542__conarb13__pop-sound.mp3" id="14_38ppc"]
 [ext_resource type="Texture2D" uid="uid://bbunjm8f5t34h" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed8.png" id="14_antqc"]
+[ext_resource type="AudioStream" uid="uid://bpbaj1e1d26mr" path="res://Sounds/Black HOle.mp3" id="14_ctvpk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fv3lk"]
 
@@ -103,8 +103,9 @@ autoplay = "Idle"
 texture = ExtResource("4_536ng")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("14_38ppc")
-pitch_scale = 1.52
+stream = ExtResource("14_ctvpk")
+volume_db = -29.086
+pitch_scale = 2.0
 bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

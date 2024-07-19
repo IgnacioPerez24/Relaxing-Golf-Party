@@ -26,6 +26,7 @@ const GOLF_KICK = preload("res://Sounds/Golf kick 2.mp3")
 const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
 const GOLF_SHOT = preload("res://Sounds/Golf-shot-1.mp3")
 const SPAWN = preload("res://Sounds/Spawn.mp3")
+const ACTIVATE = preload("res://Sounds/Activate.mp3")
 @onready var ball_sounds = $"Ball Sounds"
 
 
@@ -177,6 +178,7 @@ func _activate_incognito():
 func _ball_activated_animation():
 	if _is_enabled:
 		$AnimationPlayer.play("player_activated")
+		play_sound(ACTIVATE)
 
 func disable_modes():
 	player._shot_type = Player.ShotType.Normal
