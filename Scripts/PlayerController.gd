@@ -159,8 +159,6 @@ func _input(event):
 				_touch_released()
 		
 		if _is_mouse_down:
-			if _ball != null:
-				_ball.ball_aiming()
 			_mouse_position = get_local_mouse_position()
 		elif _is_touch_down:
 			_mouse_position = _touch_position

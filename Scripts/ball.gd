@@ -115,7 +115,6 @@ func ball_shot():
 func ball_aiming():
 	play_sound(GOLF_STRETCH)
 
-
 func _on_body_entered(body):
 	if body is Ball and has_sticky_item:
 		_create_pin_joint(body)
