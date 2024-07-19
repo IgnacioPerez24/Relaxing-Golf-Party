@@ -17,6 +17,7 @@ func _on_body_entered(body):
 		if body.get_linear_velocity().length() < 30:
 			
 			body._remove_all_pin_joints()
+			await get_tree().create_timer(0.1).timeout
 			body.trail.visible = true
 			body.finish_position = position
 			body.finish = true

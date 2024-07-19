@@ -108,6 +108,12 @@ func _enable():
 	await get_tree().create_timer(2).timeout
 	trail.visible = true
 
+func ball_shot():
+	play_sound(GOLF_SHOT)
+
+func ball_aiming():
+	play_sound(GOLF_STRETCH)
+
 
 func _on_body_entered(body):
 	if body is Ball and has_sticky_item:
@@ -180,13 +186,17 @@ func disable_modes():
 func set_sound( ball_sound ):
 	ball_sounds.stream = ball_sound
 
+func stop_sound():
+	ball_sounds.stream = null
+
 func get_pitch() -> float:
 	return ball_sounds.pitch_scale
 
 func set_pitch( pitch ):
 	ball_sounds.pitch_scale = pitch
 
-func play_sound( ball_sound , pitch):
+func play_sound( ball_sound , pitch : float = 1):
+	stop_sound()
 	ball_sounds.stream = ball_sound
-	ball_sounds.pitch_scale = pitch
+	set_pitch(pitch)
 	ball_sounds.playing = true

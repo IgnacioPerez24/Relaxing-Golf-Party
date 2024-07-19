@@ -159,6 +159,8 @@ func _input(event):
 				_touch_released()
 		
 		if _is_mouse_down:
+			if _ball != null:
+				_ball.ball_aiming()
 			_mouse_position = get_local_mouse_position()
 		elif _is_touch_down:
 			_mouse_position = _touch_position
@@ -199,6 +201,7 @@ func _draw():
 				var arrow_point_1 = end_point - direction * 5 + perp
 				var arrow_point_2 = end_point - direction * 5 - perp
 				
+				
 				draw_polygon([end_point, arrow_point_1, arrow_point_2], [color])
 #endregion
 
@@ -206,11 +209,13 @@ func _draw():
 func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
+			_ball.ball_shot()
 			_apply_shot(_ball)
 
 func _touch_released():
 	if _available and _touch_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
+			_ball.ball_shot()
 			_apply_shot(_ball)
 
 func _apply_shot(_item_to_shot):
@@ -226,6 +231,7 @@ func _apply_shot(_item_to_shot):
 			var normalized_distance = clamp((distance - min_distance) / (max_distance - min_distance), 0.0, 1.0)
 			var force = lerp(min_force, max_force, normalized_distance)
 			var direction = (end_point - _item_to_shot.position).normalized()
+			
 			
 			match _shot_type:
 				ShotType.Normal:
