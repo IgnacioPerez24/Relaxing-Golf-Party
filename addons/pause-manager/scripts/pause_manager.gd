@@ -59,7 +59,10 @@ func _process(_delta):
 				_toggle_pause()
 	
 	if is_paused():
-		joystick_pause()
+		joystick_pause(0)
+		joystick_pause(1)
+		joystick_pause(2)
+		joystick_pause(3)
 
 func _input(event):
 	if not use_input_map and event is InputEventKey:
@@ -182,9 +185,9 @@ func set_use_event_handlers(value: bool) -> void:
 func is_use_event_handlers() -> bool:
 	return use_event_handlers
 
-func joystick_pause():
-	var joy_x = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
-	var joy_y = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)
+func joystick_pause(joy):
+	var joy_x = Input.get_joy_axis(joy, JOY_AXIS_LEFT_X)
+	var joy_y = Input.get_joy_axis(joy, JOY_AXIS_LEFT_Y)
 	if abs(joy_x) > deadzone:
 		cursor_position.x += joy_x * sensitivity
 	if abs(joy_y) > deadzone:
@@ -192,7 +195,7 @@ func joystick_pause():
 		cursor_position.x = clamp(cursor_position.x, 0, get_viewport().size.x)
 		cursor_position.y = clamp(cursor_position.y, 0, get_viewport().size.y)
 		Input.warp_mouse(cursor_position)
-	if Input.is_joy_button_pressed(0, JOY_BUTTON_A):
+	if Input.is_joy_button_pressed(joy, JOY_BUTTON_A):
 		var mouse_click_event = InputEventMouseButton.new()
 		mouse_click_event.button_index = MOUSE_BUTTON_LEFT
 		mouse_click_event.pressed = true

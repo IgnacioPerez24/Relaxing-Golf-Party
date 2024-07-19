@@ -32,10 +32,9 @@ func _ready():
 
 func _process(delta):
 	
-	joy_ui_controller(0)
-	joy_ui_controller(1)
-	joy_ui_controller(2)
-	joy_ui_controller(3)
+	joy_ui_controller(GameManager.get_actual_player_int()-1)
+	
+	
 
 func instance_player (player, player_name):
 	var players_position_node = $"../playersPosition"

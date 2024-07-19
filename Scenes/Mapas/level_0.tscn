@@ -106,6 +106,6 @@ position = Vector2(86, -86)
 position = Vector2(102, -85)
 
 [node name="TNT" parent="." instance=ExtResource("20_1n5r0")]
-position = Vector2(-24, -41)
+position = Vector2(-81, -85)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

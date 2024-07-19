@@ -42,7 +42,7 @@ var editModeHasEnded : bool = false
 var rng = RandomNumberGenerator.new()
 var WinnerScene
 var camera
-var player_amount : int = 4
+var player_amount : int = 2
 var Pause : bool
 var max_score : int = 500
 #endregion
@@ -104,7 +104,7 @@ func _start_game():
 	var cont: int = 0
 	for i in _player_list.size():
 		cont += 1
-		_player_list[i].player_int = 1
+		_player_list[i].player_int = cont
 		_player_list[i].init_joy_strings()
 	GameStarted.emit()
 	_activate_actual_player()
@@ -242,3 +242,6 @@ func clear_scene_items():
 	for item in SceneItems:
 		item.queue_free()
 #endregion
+
+func get_actual_player_int() -> int:
+	return _actual_player.player_int 
