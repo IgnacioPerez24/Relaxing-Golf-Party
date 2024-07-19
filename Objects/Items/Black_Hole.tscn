@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cllt1illilwve"]
+[gd_scene load_steps=20 format=3 uid="uid://cllt1illilwve"]
 
 [ext_resource type="Script" path="res://Scripts/Black_Hole.gd" id="1_pfhur"]
 [ext_resource type="Texture2D" uid="uid://bceip0r5lkm1p" path="res://Sprites/Items/Black Hole/Black_Hole1.png" id="2_lmduw"]
@@ -6,31 +6,84 @@
 [ext_resource type="Texture2D" uid="uid://cfh8ledjou5fm" path="res://Sprites/Items/Black Hole/Black_Hole3.png" id="4_536ng"]
 [ext_resource type="Texture2D" uid="uid://cheb2x44rqbxc" path="res://Sprites/Items/Black Hole/Black_Hole4.png" id="5_d2cev"]
 [ext_resource type="Texture2D" uid="uid://8t47dt2hd3cw" path="res://Sprites/Items/Black Hole/Black_Hole5.png" id="6_6380k"]
+[ext_resource type="Texture2D" uid="uid://dbagnd88fp22h" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed2.png" id="8_4k64q"]
+[ext_resource type="Texture2D" uid="uid://2vrqv01fbyur" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed3.png" id="9_jrus2"]
+[ext_resource type="Texture2D" uid="uid://vn7v8bjf5egi" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed4.png" id="10_5h752"]
+[ext_resource type="Texture2D" uid="uid://o1m4f1bqogr7" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed5.png" id="11_f4nnh"]
+[ext_resource type="Texture2D" uid="uid://xctnceu2i2a1" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed6.png" id="12_57ilh"]
+[ext_resource type="Texture2D" uid="uid://b646sok00kivf" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed7.png" id="13_a2vn4"]
+[ext_resource type="AudioStream" uid="uid://b3u4qixwtpu7n" path="res://Sounds/401542__conarb13__pop-sound.mp3" id="14_38ppc"]
+[ext_resource type="Texture2D" uid="uid://bbunjm8f5t34h" path="res://Sprites/Items/Black Hole/Grabbed/Black_Hole_Grabbed8.png" id="14_antqc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fv3lk"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_oeqqy"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_lmduw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_6lmt1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_536ng")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_d2cev")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_6380k")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
+[sub_resource type="Animation" id="Animation_beph2"]
+resource_name = "Grabbed"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_lmduw"), ExtResource("8_4k64q"), ExtResource("9_jrus2"), ExtResource("10_5h752"), ExtResource("11_f4nnh"), ExtResource("12_57ilh"), ExtResource("13_a2vn4"), ExtResource("14_antqc")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"destroy"
 }]
+}
+
+[sub_resource type="Animation" id="Animation_8oc4o"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_lmduw"), ExtResource("3_6lmt1"), ExtResource("4_536ng"), ExtResource("5_d2cev"), ExtResource("6_6380k")]
+}
+
+[sub_resource type="Animation" id="Animation_3f8ld"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_536ng")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j1yh6"]
+_data = {
+"Grabbed": SubResource("Animation_beph2"),
+"Idle": SubResource("Animation_8oc4o"),
+"RESET": SubResource("Animation_3f8ld")
+}
 
 [node name="Black_Hole" type="Area2D" groups=["Destructible_Object"]]
 z_index = -1
@@ -40,10 +93,18 @@ script = ExtResource("1_pfhur")
 scale = Vector2(0.737067, 0.718693)
 shape = SubResource("CircleShape2D_fv3lk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Destructible_Object"]]
-texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_oeqqy")
-frame_progress = 0.593322
-speed_scale = 1.5
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_j1yh6")
+}
+autoplay = "Idle"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("4_536ng")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_38ppc")
+pitch_scale = 1.52
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

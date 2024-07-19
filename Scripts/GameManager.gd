@@ -61,10 +61,10 @@ signal GameInitialized
 
 #region Funciones del Ciclo de Juego
 func _process(delta):
-	if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
-		await get_tree().create_timer(0.1).timeout 
-		if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
-			_change_player()
+	#if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
+		#await get_tree().create_timer(0.1).timeout 
+		#if _actual_player in _finished_player_list or _actual_player in _win_player_list or _actual_player in _lost_player_list:
+			#_change_player()
 	if _finished_player_list.size() + _win_player_list.size() + _lost_player_list.size() >= _player_list.size():
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		_calculate_players_scores()
