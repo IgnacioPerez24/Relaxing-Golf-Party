@@ -1248,7 +1248,6 @@ texture = ExtResource("1_buh2i")
 1:19/0/physics_layer_2/angular_velocity = 0.0
 1:19/0/physics_layer_3/linear_velocity = Vector2(0, 0)
 1:19/0/physics_layer_3/angular_velocity = 0.0
-1:19/0/terrains_peering_bit/top_right_corner = 1
 2:19/0 = 0
 2:19/0/terrain_set = 0
 2:19/0/physics_layer_0/linear_velocity = Vector2(0, 0)

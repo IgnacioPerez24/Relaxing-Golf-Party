@@ -385,3 +385,7 @@ func joy_ui_controller(joy):
 			
 	else :
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+func _player_activated_animation():
+	if _ball != null:
+		_ball._ball_activated_animation()
