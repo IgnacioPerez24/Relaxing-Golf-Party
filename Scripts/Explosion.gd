@@ -1,4 +1,5 @@
 extends Area2D
+@onready var audio = $AudioStreamPlayer
 
 func _physics_process(delta):
 	if $AnimatedSprite2D.frame >= 6:
@@ -13,6 +14,6 @@ func _on_body_entered(body):
 			var force = (o.global_position - global_position).normalized()
 			force *= 200
 			o.apply_central_impulse(force)
-		
+		audio.playing = true
 		$AnimatedSprite2D.play("Explosion")
 	

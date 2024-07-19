@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://22i2k1f8xgt1"]
+[gd_scene load_steps=13 format=3 uid="uid://22i2k1f8xgt1"]
 
 [ext_resource type="Script" path="res://Scripts/Explosion.gd" id="1_ygh46"]
 [ext_resource type="Texture2D" uid="uid://cfc051f4eenus" path="res://Sprites/Items/TNT/Tnt_Nueva2.png" id="2_3uinf"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d0hg2abh8lfio" path="res://Sprites/Items/TNT/Tnt_Nueva6.png" id="6_wlmle"]
 [ext_resource type="Texture2D" uid="uid://buywxuhoq354x" path="res://Sprites/Items/TNT/Tnt_Nueva7.png" id="7_li2rp"]
 [ext_resource type="Texture2D" uid="uid://di2lwxhdkif5e" path="res://Sprites/Items/TNT/Tnt_Nueva8.png" id="8_8u8ux"]
+[ext_resource type="AudioStream" uid="uid://bo3hw4c7khnpi" path="res://Sounds/explosion.mp3" id="10_v30pv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb73k"]
 size = Vector2(7, 5)
@@ -67,5 +68,10 @@ wait_time = 0.1
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_bjls8")
 speed_scale = 2.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_v30pv")
+volume_db = -15.865
+pitch_scale = 1.73
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
