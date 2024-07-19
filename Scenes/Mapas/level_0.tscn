@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=13 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_1miil"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_wd1iv"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_o5e1k"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="9_mckoa"]
 [ext_resource type="PackedScene" uid="uid://cllt1illilwve" path="res://Objects/Items/Black_Hole.tscn" id="10_7xcfm"]
+[ext_resource type="PackedScene" uid="uid://djmt6d0v0y3ot" path="res://Objects/Items/bomb.tscn" id="12_og56p"]
+[ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="18_3kuql"]
 
 [node name="Level 1" type="Node2D"]
 
@@ -66,6 +68,12 @@ position = Vector2(-56, -40)
 [node name="Pause" parent="." instance=ExtResource("8_o5e1k")]
 
 [node name="Black_Hole" parent="." instance=ExtResource("10_7xcfm")]
-position = Vector2(-17, -35)
+position = Vector2(-66, -84)
+
+[node name="Chew" parent="." instance=ExtResource("18_3kuql")]
+position = Vector2(-49, -84)
+
+[node name="Bomb" parent="." instance=ExtResource("12_og56p")]
+position = Vector2(-55, -83)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

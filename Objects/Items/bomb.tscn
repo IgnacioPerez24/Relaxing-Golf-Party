@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://djmt6d0v0y3ot"]
+[gd_scene load_steps=23 format=3 uid="uid://djmt6d0v0y3ot"]
 
 [ext_resource type="Script" path="res://Scripts/Bomb.gd" id="1_gkwhw"]
 [ext_resource type="Texture2D" uid="uid://bvqnmjghfvfdi" path="res://Sprites/Bomb/bomb1.png" id="2_hugok"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bvrbe841a8ar8" path="res://Sprites/Bomb/bomb14.png" id="15_ogi0j"]
 [ext_resource type="Texture2D" uid="uid://bsy6pig67knr4" path="res://Sprites/Bomb/bomb15.png" id="16_7on02"]
 [ext_resource type="Texture2D" uid="uid://bbdayapgnlgsl" path="res://Sprites/Bomb/bomb16.png" id="17_xhe5s"]
+[ext_resource type="AudioStream" uid="uid://bo3hw4c7khnpi" path="res://Sounds/explosion.mp3" id="18_5ltwl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oetgt"]
 radius = 8.0
@@ -57,7 +58,7 @@ tracks/2/path = NodePath(".")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(1.5),
+"times": PackedFloat32Array(2),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -141,6 +142,11 @@ libraries = {
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_1a75y")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_5ltwl")
+volume_db = -13.183
+pitch_scale = 1.22
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

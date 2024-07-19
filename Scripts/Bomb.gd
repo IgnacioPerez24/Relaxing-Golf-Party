@@ -1,6 +1,7 @@
 extends Area2D
 
 var _object_list = []
+@onready var audio = $AudioStreamPlayer
 
 func _ready():
 	$AnimationPlayer.play("Explosion")
@@ -15,6 +16,7 @@ func _on_area_entered(area):
 
 func _eliminate_objects():
 	for i in _object_list:
+		audio.playing = true
 		i.queue_free()
 
 func _destroy():

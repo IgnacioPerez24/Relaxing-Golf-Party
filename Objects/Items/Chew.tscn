@@ -1,10 +1,71 @@
-[gd_scene load_steps=4 format=3 uid="uid://dx15qm6w2spvm"]
+[gd_scene load_steps=13 format=3 uid="uid://dx15qm6w2spvm"]
 
 [ext_resource type="Script" path="res://Scripts/Chew.gd" id="1_rmu1t"]
-[ext_resource type="Texture2D" uid="uid://db1wovvjn7wn1" path="res://Sprites/Items/Gum/Gum.png" id="2_7fflk"]
+[ext_resource type="Texture2D" uid="uid://cog6y6ydbic4s" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed.png" id="2_8tyc1"]
+[ext_resource type="Texture2D" uid="uid://hyiu2dekhqep" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed2.png" id="3_b8pf6"]
+[ext_resource type="Texture2D" uid="uid://djpeokk0ggrpc" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed3.png" id="4_35a08"]
+[ext_resource type="Texture2D" uid="uid://b3lbqhb1u7n8y" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed4.png" id="5_jrq4b"]
+[ext_resource type="Texture2D" uid="uid://icp0org1cl55" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed5.png" id="6_oa6tk"]
+[ext_resource type="Texture2D" uid="uid://cjhrcok27wxxs" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed6.png" id="7_kstsx"]
+[ext_resource type="AudioStream" uid="uid://bnbebvjoj7v73" path="res://Sounds/chewing gum.mp3" id="8_0u2mk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wuor2"]
 radius = 3.73885
+
+[sub_resource type="Animation" id="Animation_jq6pk"]
+resource_name = "Grabbed"
+length = 0.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gum:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_8tyc1"), ExtResource("3_b8pf6"), ExtResource("4_35a08"), ExtResource("5_jrq4b"), ExtResource("6_oa6tk"), ExtResource("7_kstsx")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_audio"
+}, {
+"args": [],
+"method": &"destroy"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_cksna"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gum:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_8tyc1")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yghhy"]
+_data = {
+"Grabbed": SubResource("Animation_jq6pk"),
+"RESET": SubResource("Animation_cksna")
+}
 
 [node name="Chew" type="Node2D" groups=["Destructible_Object"]]
 rotation = -0.845748
@@ -13,7 +74,7 @@ script = ExtResource("1_rmu1t")
 [node name="Gum" type="Sprite2D" parent="."]
 position = Vector2(0, 1)
 rotation = 0.847168
-texture = ExtResource("2_7fflk")
+texture = ExtResource("2_8tyc1")
 
 [node name="Area2D" type="Area2D" parent="."]
 
@@ -21,5 +82,15 @@ texture = ExtResource("2_7fflk")
 position = Vector2(0, 1)
 rotation = -0.724115
 shape = SubResource("CircleShape2D_wuor2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_yghhy")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_0u2mk")
+volume_db = -19.775
+pitch_scale = 1.15
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
