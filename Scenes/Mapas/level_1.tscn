@@ -30,21 +30,21 @@ script = ExtResource("2_3dkm1")
 
 [node name="ObjectSelectionMenu" parent="." instance=ExtResource("3_otcnh")]
 visible = false
-offset_left = -95.9999
-offset_top = -99.0
-offset_right = -95.9999
-offset_bottom = -99.0
-scale = Vector2(0.183268, 0.183268)
+offset_left = -136.0
+offset_top = -112.0
+offset_right = -136.0
+offset_bottom = -112.0
+scale = Vector2(0.291978, 0.291978)
 
 [node name="TileMap" parent="." instance=ExtResource("4_r7lu2")]
 position = Vector2(-31, -45)
 
 [node name="WinnerScene" parent="." instance=ExtResource("5_6kjuc")]
 visible = false
-offset_left = -107.0
-offset_top = -133.0
-offset_right = -107.0
-offset_bottom = -133.0
+offset_left = -96.0
+offset_top = -80.0
+offset_right = -96.0
+offset_bottom = -80.0
 scale = Vector2(0.129013, 0.129013)
 
 [node name="Main Camera" parent="." instance=ExtResource("6_6576f")]
