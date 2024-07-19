@@ -1,9 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://fvh81p73eybf"]
+[gd_scene load_steps=13 format=3 uid="uid://fvh81p73eybf"]
 
 [ext_resource type="Texture2D" uid="uid://dqnao63x2y2mx" path="res://Sprites/Candy_van1.png" id="1_f2h87"]
 [ext_resource type="Script" path="res://Scripts/Candy_Van.gd" id="1_xdh7b"]
 [ext_resource type="Texture2D" uid="uid://bgnoju3ri2xbs" path="res://Sprites/Candy_van2.png" id="2_5kwd0"]
 [ext_resource type="Texture2D" uid="uid://c3fa7g87hga0u" path="res://Sprites/Candy_van3.png" id="3_fipss"]
+[ext_resource type="AudioStream" uid="uid://67ubj3ei2hqs" path="res://Sounds/Scream.mp3" id="5_um0hp"]
+[ext_resource type="AudioStream" uid="uid://l3fi6wtkco8n" path="res://Sounds/Car Acceleration.mp3" id="6_5rgcm"]
 
 [sub_resource type="Curve2D" id="Curve2D_gv2cy"]
 _data = {
@@ -105,6 +107,15 @@ sprite_frames = SubResource("SpriteFrames_f12my")
 libraries = {
 "": SubResource("AnimationLibrary_knqge")
 }
+
+[node name="Door Close" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_um0hp")
+volume_db = -5.126
+pitch_scale = 0.97
+
+[node name="Acceleration" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_5rgcm")
+volume_db = -15.38
 
 [connection signal="area_entered" from="Path2D/PathFollow2D/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Path2D/PathFollow2D/Area2D" to="." method="_on_area_2d_body_entered"]
