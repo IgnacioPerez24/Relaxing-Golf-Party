@@ -1,4 +1,5 @@
 extends Area2D
+@onready var audio = $"../AudioStreamPlayer"
 
 func _ready():
 	$"../AnimatedSprite2D".play("default")
@@ -14,6 +15,7 @@ func _process(delta):
 
 func _on_body_entered(body):
 	if body is Ball :
+		audio.playing = true
 		_swap_players_positions()
 
 func _swap_players_positions():

@@ -5,6 +5,7 @@ var _object_list = []
 
 func _ready():
 	$AnimationPlayer.play("Explosion")
+	audio.playing = true
 
 func _on_body_entered(body):
 		if body.is_in_group("Destructible_Object"):
@@ -16,7 +17,6 @@ func _on_area_entered(area):
 
 func _eliminate_objects():
 	for i in _object_list:
-		audio.playing = true
 		i.queue_free()
 
 func _destroy():

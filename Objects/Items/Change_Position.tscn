@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b0iwujgg3vg6e"]
+[gd_scene load_steps=13 format=3 uid="uid://b0iwujgg3vg6e"]
 
 [ext_resource type="Script" path="res://Scripts/Change_Position.gd" id="1_yhwoe"]
 [ext_resource type="Texture2D" uid="uid://dl74ln6ly4eru" path="res://Sprites/Items/Change Position/Change_position1.png" id="2_p0hdh"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bmkyr705ehdyu" path="res://Sprites/Items/Change Position/Change_position6.png" id="7_1d13n"]
 [ext_resource type="Texture2D" uid="uid://dc0cxm7o3t2ob" path="res://Sprites/Items/Change Position/Change_position7.png" id="8_4c3ib"]
 [ext_resource type="Texture2D" uid="uid://bsthl3eurmppx" path="res://Sprites/Items/Change Position/Change_position8.png" id="9_ctm6a"]
+[ext_resource type="AudioStream" uid="uid://csy2w4hjfdttc" path="res://Sounds/change positions.mp3" id="10_i2h5g"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_11wbx"]
 radius = 9.0
@@ -56,5 +57,8 @@ shape = SubResource("CircleShape2D_11wbx")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_g6rhk")
 frame_progress = 0.0231702
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_i2h5g")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
