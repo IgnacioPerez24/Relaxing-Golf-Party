@@ -1,11 +1,69 @@
-[gd_scene load_steps=5 format=3 uid="uid://c5euqypgyxwju"]
+[gd_scene load_steps=15 format=3 uid="uid://c5euqypgyxwju"]
 
 [ext_resource type="Script" path="res://Scripts/Snake.gd" id="1_wvy3q"]
 [ext_resource type="Texture2D" uid="uid://csssj6gsfjusl" path="res://Sprites/Items/Snake/snake.png" id="2_nyrmn"]
 [ext_resource type="AudioStream" uid="uid://lwkhxeyafaqp" path="res://Sounds/Snake.mp3" id="3_jjo7m"]
+[ext_resource type="Texture2D" uid="uid://88hci3oxkpom" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed2.png" id="4_upvwp"]
+[ext_resource type="Texture2D" uid="uid://dv5ypfngfq6ql" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed3.png" id="5_sre8c"]
+[ext_resource type="Texture2D" uid="uid://dw674ccbf14qn" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed4.png" id="6_005a3"]
+[ext_resource type="Texture2D" uid="uid://xxgey71sxil6" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed5.png" id="7_6bcsp"]
+[ext_resource type="Texture2D" uid="uid://cprfqimbu6fi2" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed6.png" id="8_q226b"]
+[ext_resource type="Texture2D" uid="uid://b2sf6epomrwaj" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed7.png" id="9_81ofd"]
+[ext_resource type="Texture2D" uid="uid://df6x01j60rilj" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed8.png" id="10_ddtqw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kur8u"]
 size = Vector2(7, 8)
+
+[sub_resource type="Animation" id="Animation_ls2xg"]
+resource_name = "Grabbed"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Snake:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_nyrmn"), ExtResource("4_upvwp"), ExtResource("5_sre8c"), ExtResource("6_005a3"), ExtResource("7_6bcsp"), ExtResource("8_q226b"), ExtResource("9_81ofd"), ExtResource("10_ddtqw")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"destroy"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_sqp6q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Snake:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_nyrmn")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_358b2"]
+_data = {
+"Grabbed": SubResource("Animation_ls2xg"),
+"RESET": SubResource("Animation_sqp6q")
+}
 
 [node name="Snake" type="Node2D"]
 script = ExtResource("1_wvy3q")
@@ -21,5 +79,10 @@ texture = ExtResource("2_nyrmn")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_jjo7m")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_358b2")
+}
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
