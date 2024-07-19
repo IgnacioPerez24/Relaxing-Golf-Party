@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=10 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_1miil"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_wd1iv"]
@@ -9,17 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="7_trhk7"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_o5e1k"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="9_mckoa"]
-[ext_resource type="PackedScene" uid="uid://cllt1illilwve" path="res://Objects/Items/Black_Hole.tscn" id="10_7xcfm"]
-[ext_resource type="PackedScene" uid="uid://dhq7w0dfvpjnk" path="res://Objects/Items/Incognito.tscn" id="12_n80ki"]
-[ext_resource type="PackedScene" uid="uid://cc1exj2unm6n1" path="res://Objects/Items/Bush.tscn" id="13_jlrui"]
-[ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="14_skbx7"]
-[ext_resource type="PackedScene" uid="uid://c5euqypgyxwju" path="res://Objects/Items/Snake.tscn" id="15_xdlxn"]
-[ext_resource type="PackedScene" uid="uid://b0iwujgg3vg6e" path="res://Objects/Items/Change_Position.tscn" id="16_droxa"]
-[ext_resource type="PackedScene" uid="uid://wcdy5wjohw6y" path="res://Objects/Items/Boxing_Glove.tscn" id="17_rqhu1"]
-[ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="18_3kuql"]
-[ext_resource type="PackedScene" uid="uid://kw36eg326rs1" path="res://Objects/Items/Bounceless.tscn" id="18_thtk7"]
-[ext_resource type="PackedScene" uid="uid://p1bc2nqgfw0c" path="res://Objects/Items/dumbbell.tscn" id="19_txnkg"]
-[ext_resource type="PackedScene" uid="uid://22i2k1f8xgt1" path="res://Objects/Items/TNT.tscn" id="20_1n5r0"]
 
 [node name="Level 1" type="Node2D"]
 
@@ -74,38 +63,3 @@ position = Vector2(72, -40)
 position = Vector2(-56, -40)
 
 [node name="Pause" parent="." instance=ExtResource("8_o5e1k")]
-
-[node name="Black_Hole" parent="." instance=ExtResource("10_7xcfm")]
-position = Vector2(-66, -84)
-
-[node name="Chew" parent="." instance=ExtResource("18_3kuql")]
-position = Vector2(-49, -84)
-
-[node name="Incognito" parent="." instance=ExtResource("12_n80ki")]
-position = Vector2(-12, -84)
-
-[node name="Bush" parent="." instance=ExtResource("13_jlrui")]
-position = Vector2(-31, -84)
-
-[node name="Candy_Van" parent="." instance=ExtResource("14_skbx7")]
-position = Vector2(10, -86)
-
-[node name="Snake" parent="." instance=ExtResource("15_xdlxn")]
-position = Vector2(30, -83)
-
-[node name="Change_Position" parent="." instance=ExtResource("16_droxa")]
-position = Vector2(48, -85)
-
-[node name="Boxing_Glove" parent="." instance=ExtResource("17_rqhu1")]
-position = Vector2(69, -85)
-
-[node name="Bounceless" parent="." instance=ExtResource("18_thtk7")]
-position = Vector2(86, -86)
-
-[node name="dumbbell" parent="." instance=ExtResource("19_txnkg")]
-position = Vector2(102, -85)
-
-[node name="TNT" parent="." instance=ExtResource("20_1n5r0")]
-position = Vector2(-81, -85)
-
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

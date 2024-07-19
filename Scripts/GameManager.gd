@@ -19,10 +19,6 @@ var Bush = preload("res://Objects/Items/Bush.tscn")
 var Incognito = preload("res://Objects/Items/Incognito.tscn")
 
 var level0 = preload("res://Scenes/Mapas/level_0.tscn")
-var level1 = preload("res://Scenes/Mapas/level_1.tscn")
-var level2 = preload("res://Scenes/Mapas/level_2.tscn")
-var level3 = preload("res://Scenes/Mapas/level_3.tscn")
-var level4 = preload("res://Scenes/Mapas/level_4.tscn")
 #endregion
 
 #region Variables del Juego
@@ -51,7 +47,7 @@ var max_score : int = 500
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
 var _win_player_list : Array[Player] = []
-var _levels : Array[PackedScene] = [level0, level1, level2, level3, level4]
+var _levels : Array[PackedScene] = [level0]
 #endregion
 
 #region Señales
