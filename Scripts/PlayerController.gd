@@ -18,6 +18,7 @@ var _ball : RigidBody2D = null
 var _ball_non_instance
 var _ball_finish : bool = false
 var _ball_enabled_state : bool = false
+var _ball_force
 
 # Variables del Mouse y Touch
 var _mouse_position 
@@ -185,10 +186,13 @@ func _draw():
 				
 			if clamped_distance < 15:
 				color = Color.YELLOW
+				_ball_force = 60
 			elif clamped_distance < 25:
 				color = Color.ORANGE
+				_ball_force = 80
 			else:
 				color = Color.RED
+				_ball_force = 100
 			
 			if not _ball.is_moving():
 				var direction = (end_point - start_point).normalized()
@@ -207,13 +211,14 @@ func _draw():
 func _mouse_released():
 	if _available and _mouse_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
-			_ball.ball_shot()
+			
+			_ball.ball_shot(_ball_force)
 			_apply_shot(_ball)
 
 func _touch_released():
 	if _available and _touch_position != null and _ball != null:
 		if _ball._is_enabled and not _ball.is_moving():
-			_ball.ball_shot()
+			_ball.ball_shot(_ball_force)
 			_apply_shot(_ball)
 
 func _apply_shot(_item_to_shot):

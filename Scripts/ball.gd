@@ -115,8 +115,20 @@ func _enable():
 	await get_tree().create_timer(2).timeout
 	trail.visible = true
 
-func ball_shot():
-	play_sound(GOLF_SHOT)
+func ball_shot(shoot_force):
+	var volume
+	if shoot_force > 80:
+		volume = 0
+	elif shoot_force > 60:
+		volume = -5
+	elif shoot_force > 40:
+		volume = -10
+	elif shoot_force > 20:
+		volume = -15
+	else:
+		volume = -20
+	
+	play_sound(GOLF_SHOT , 1 , volume)
 
 func ball_aiming():
 	play_sound(GOLF_STRETCH)
@@ -202,8 +214,9 @@ func get_pitch() -> float:
 func set_pitch( pitch ):
 	ball_sounds.pitch_scale = pitch
 
-func play_sound( ball_sound , pitch : float = 1):
+func play_sound( ball_sound , pitch : float = 1 , volume : float = 0):
 	stop_sound()
+	ball_sounds.volume_db = volume
 	ball_sounds.stream = ball_sound
 	set_pitch(pitch)
 	ball_sounds.playing = true
