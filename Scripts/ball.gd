@@ -16,7 +16,7 @@ var player : Player
 var has_sticky_item = false
 var pin_joints = []
 var _is_dumbbell = false
-var _original_mass = 0.75
+var _original_mass = 0.4
 var _is_bounceless= false
 @onready var trail = $Trail
 var pin_joined_body
@@ -39,6 +39,7 @@ func _ready():
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	starting_position = position
 	mass = _original_mass
+	
 
 func _process(delta):
 	
@@ -106,6 +107,7 @@ func _enable():
 	$CollisionShape2D.disabled = false
 	$AnimatedSprite2D.play("Idle")
 	collision_layer = 1
+	lock_rotation = false
 	mass = _original_mass
 	physics_material_override = default_physics_material
 	player._shot_type = Player.ShotType.Normal
@@ -126,7 +128,7 @@ func _on_body_entered(body):
 		print(str(self.name) + " sticked to " + str(body.name))
 	
 	if body != pin_joined_body:
-		GameManager.camera.shake(0.25, linear_velocity.length() / 100)
+		#GameManager.camera.shake(0.25, linear_velocity.length() / 100)
 		var vel = linear_velocity.length()
 		var pitch
 		
@@ -161,7 +163,7 @@ func _remove_all_pin_joints():
 	pin_joints.clear()
 
 func _apply_dumbbell():
-	mass = 3
+	mass = 1
 
 func _apply_bounceless():
 	physics_material_override = bounceless_physics_material

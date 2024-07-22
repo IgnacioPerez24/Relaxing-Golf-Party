@@ -218,11 +218,11 @@ _data = {
 
 [node name="Red_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
-mass = 0.75
+mass = 0.1
 physics_material_override = ExtResource("1_rprt5")
 gravity_scale = 0.0
 continuous_cd = 2
-max_contacts_reported = 3
+max_contacts_reported = 5
 contact_monitor = true
 linear_damp = 1.0
 script = ExtResource("1_qahl6")
