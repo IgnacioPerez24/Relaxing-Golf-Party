@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://j3npfiu8drnt"]
+[gd_scene load_steps=23 format=3 uid="uid://j3npfiu8drnt"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_qahl6"]
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_rprt5"]
@@ -216,6 +216,9 @@ _data = {
 "player_activated": SubResource("Animation_ci5ek")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nfpo6"]
+radius = 2.0
+
 [node name="Red_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
 mass = 0.1
@@ -275,5 +278,15 @@ libraries = {
 stream = ExtResource("15_33hcm")
 bus = &"SFX"
 
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_nfpo6")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="area_shape_entered" from="Area2D" to="." method="_on_area_2d_area_shape_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_shape_entered" from="Area2D" to="." method="_on_area_2d_body_shape_entered"]

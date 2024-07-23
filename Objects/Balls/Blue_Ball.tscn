@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=23 format=3 uid="uid://bdlav3gwev2yf"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
 [ext_resource type="Texture2D" uid="uid://cbuqp42n8ec5w" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Chew.png" id="2_xnfqy"]
@@ -221,6 +221,9 @@ shader_parameter/thickness = 0.03
 shader_parameter/frequency = 10.0
 shader_parameter/phase = 0.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_x13hh"]
+radius = 2.0
+
 [node name="Blue_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
 mass = 0.75
@@ -288,5 +291,13 @@ texture = ExtResource("3_ocrvh")
 [node name="Ball Sounds" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13_r10wd")
 
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_x13hh")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_shape_entered" from="Area2D" to="." method="_on_area_2d_body_shape_entered"]

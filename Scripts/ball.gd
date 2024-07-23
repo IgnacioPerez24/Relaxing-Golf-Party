@@ -160,7 +160,9 @@ func _on_body_entered(body):
 		play_sound(GOLF_KICK , pitch)
 		Input.start_joy_vibration(0,0.5,0.5,0.2)
 	
-	
+	if body.has_method("get_collision_layer"):
+		var collision_layer = body.collision_layer
+		print("Cuerpo colisionado en capa: ", collision_layer)
 
 
 func _create_pin_joint(other_ball):
@@ -225,14 +227,19 @@ func play_sound( ball_sound , pitch : float = 1 , volume : float = 0):
 	ball_sounds.playing = true
 
 
-func _on_body_shape_entered(body_rid, body, body_shape_index, local_shape_index):
+func _on_area_2d_body_shape_entered(body_rid, body, body_shape_index, local_shape_index):
 	if body is TileMap:
-		var tile_coordinates = body.map_rid_to_coords(body_rid)
+		var tile_coordinates = body.get_coords_for_body_rid(body_rid)
 		
-		for layer_index in range(body.get_layers_count()): # Fixed the iteration range
-			if layer_index != 3 and layer_index != 4: # Fixed the logical condition
-				continue
+		print("on_area_2d_body_shape_entered")
+		print(body.get_layers_count())
+		
+		for layer_index in body.get_layers_count():
 			var tile_data = body.get_cell_tile_data(layer_index, tile_coordinates)
 			
-			if tile_data is TileData:
-				print("Collided with tile in layer %d" % layer_index)
+			if not (tile_data is TileData):
+				continue
+			else:
+				print("collided with tile in layer %d" % layer_index)
+
+
