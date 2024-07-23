@@ -71,6 +71,8 @@ var _blue_Ball = preload("res://Objects/Balls/Blue_Ball.tscn")
 var _green_Ball = preload("res://Objects/Balls/Green_Ball.tscn")
 var _purple_Ball = preload("res://Objects/Balls/Purple_Ball.tscn")
 var _default_Ball = preload("res://Objects/Balls/Default_Ball.tscn")
+
+var _item_instancer_animation = preload("res://Scenes/Item instancer.tscn")
 #endregion
 
 #region Ready y Process
@@ -123,12 +125,15 @@ func _input(event):
 			
 			if not test_item_place:
 				await get_tree().create_timer(0.1).timeout
-				GameManager._change_player()
 				var BoxInstance = _item_selected.instantiate()
 				BoxInstance.position = get_global_mouse_position()
+				var instanceAnimation = _item_instancer_animation.instantiate()
+				instanceAnimation.position = BoxInstance.position
 				get_tree().get_root().add_child(BoxInstance)
+				get_tree().get_root().add_child(instanceAnimation)
 				GameManager._item_placed()
 				GameManager.SceneItems.append(BoxInstance)
+				GameManager._change_player()
 			
 			elif test_item_place: # modo de testeo nuevo
 				if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:

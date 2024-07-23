@@ -1,0 +1,76 @@
+[gd_scene load_steps=13 format=3 uid="uid://c4ia6udqoxpyr"]
+
+[ext_resource type="Script" path="res://Scripts/Item instancer.gd" id="1_46uya"]
+[ext_resource type="Texture2D" uid="uid://bcwjnr8gb5n42" path="res://Sprites/Item instancer/Sprite-0002.png" id="1_wjing"]
+[ext_resource type="Texture2D" uid="uid://cr85c83707qnw" path="res://Sprites/Item instancer/Sprite-0003.png" id="2_2rpy4"]
+[ext_resource type="Texture2D" uid="uid://cbcnbxciujf4w" path="res://Sprites/Item instancer/Sprite-0004.png" id="3_nh3md"]
+[ext_resource type="Texture2D" uid="uid://bjbs041l482m0" path="res://Sprites/Item instancer/Sprite-0005.png" id="4_r1a81"]
+[ext_resource type="Texture2D" uid="uid://c2hqkxb8dadab" path="res://Sprites/Item instancer/Sprite-0006.png" id="5_jkaau"]
+[ext_resource type="Texture2D" uid="uid://dkks88cd61jsc" path="res://Sprites/Item instancer/Sprite-0007.png" id="6_bpwx1"]
+[ext_resource type="Texture2D" uid="uid://bmofhr46hrey6" path="res://Sprites/Item instancer/Sprite-0008.png" id="7_4c6eg"]
+[ext_resource type="Texture2D" uid="uid://dhrjecu6aufeu" path="res://Sprites/Item instancer/Sprite-0009.png" id="8_ccqyj"]
+
+[sub_resource type="Animation" id="Animation_8cgn2"]
+resource_name = "Instance"
+length = 0.6
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.2, 0.25, 0.35, 0.45, 0.525, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_wjing"), ExtResource("2_2rpy4"), ExtResource("3_nh3md"), ExtResource("4_r1a81"), ExtResource("5_jkaau"), ExtResource("6_bpwx1"), ExtResource("7_4c6eg"), ExtResource("8_ccqyj"), null]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"destroy"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_gqp64"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_wjing")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qsem8"]
+_data = {
+"Instance": SubResource("Animation_8cgn2"),
+"RESET": SubResource("Animation_gqp64")
+}
+
+[node name="ItemInstancer" type="Node2D"]
+script = ExtResource("1_46uya")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_wjing")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_qsem8")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
