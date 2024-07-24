@@ -2,8 +2,8 @@ extends RigidBody2D
 class_name Ball
 
 const MOVEMENT_THRESHOLD = 1.2
-const MOVEMENT_FACTOR_GRASS = 2.0
-const MOVEMENT_FACTOR_SAND = 1.0
+const MOVEMENT_FACTOR_GRASS = 1
+const MOVEMENT_FACTOR_SAND = 0.5
 
 var movement_factor : float
 var _can_particle : bool = false
@@ -39,7 +39,6 @@ func _ready():
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	starting_position = position
 	mass = _original_mass
-	
 
 func _process(delta):
 	
@@ -226,7 +225,6 @@ func play_sound( ball_sound , pitch : float = 1 , volume : float = 0):
 	set_pitch(pitch)
 	ball_sounds.playing = true
 
-
 func _on_area_2d_body_shape_entered(body_rid, body, body_shape_index, local_shape_index):
 	if body is TileMap:
 		var tile_coordinates = body.get_coords_for_body_rid(body_rid)
@@ -237,15 +235,22 @@ func _on_area_2d_body_shape_entered(body_rid, body, body_shape_index, local_shap
 			if not (tile_data is TileData):
 				continue
 			else:
-				if layer_index == 3:
-					_is_on_sand()
+				if layer_index != 3 and layer_index != 2:
+					movement_factor = MOVEMENT_FACTOR_GRASS
 				
-				if layer_index == 2:
+				elif layer_index == 3:
+					_is_on_sand(true)
+				
+				elif layer_index == 2:
 					_is_on_water()
+				
+				
 
-func _is_on_sand():
-	print(str(name) + " is on sand" )
-	
+func _is_on_sand(state : bool):
+	if state == true:
+		print(str(name) + " is on sand" )
+		linear_velocity = linear_velocity/ 4
+		movement_factor = MOVEMENT_FACTOR_SAND
 
 func _is_on_water():
 	print(str(name) + " is on water" )

@@ -80,6 +80,11 @@ func _change_player():
 	if not _round_ended():
 		_player_index_current = (_player_index_current + 1) % _player_list.size()
 		_actual_player = _player_list[_player_index_current]
+		
+		# hacer logica de chequear si el jugador esta en una lista de jugadores que terminaron
+		#
+		#
+		
 		_actual_player._player_activated_animation()
 		_activate_actual_player()
 	else:

@@ -243,7 +243,7 @@ func _apply_shot(_item_to_shot):
 			
 			match _shot_type:
 				ShotType.Normal:
-					var impulse = direction * force
+					var impulse = (direction * force) * _ball.movement_factor
 					_item_to_shot.apply_impulse(impulse)
 				ShotType.Circular:
 					var initial_impulse = direction * force
