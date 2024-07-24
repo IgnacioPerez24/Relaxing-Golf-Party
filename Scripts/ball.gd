@@ -21,6 +21,7 @@ var _is_bounceless= false
 @onready var trail = $Trail
 var pin_joined_body
 var incognito_mode : bool = false
+var was_water : bool = false
 
 const GOLF_KICK = preload("res://Sounds/Golf kick 2.mp3")
 const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
@@ -51,7 +52,7 @@ func _process(delta):
 		_shoot_number = 0
 		finish = true
 		_round_end()
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(1).timeout
 		_disable()
 		GameManager._lost_player_list.append(self)
 		
@@ -253,4 +254,31 @@ func _is_on_sand():
 	movement_factor = MOVEMENT_FACTOR_SAND
 
 func _is_on_water():
+	if linear_velocity.length() >= 200:
+		return
+	print(linear_velocity.length())
 	print(str(name) + " is on water" )
+	linear_velocity = linear_velocity/ 2
+	await get_tree().create_timer(0.5).timeout
+	$CollisionShape2D.disabled = true
+	sleeping = true
+	rotation = 0
+	lock_rotation = true
+	rotation_degrees = 0
+	$AnimatedSprite2D.play("Win", 1)
+	trail.visible = false
+	await get_tree().create_timer(0.5).timeout
+	$AnimatedSprite2D.play("End")
+	was_water = true
+
+func water_enable():
+	play_sound(SPAWN, 1.2)
+	movement_factor = MOVEMENT_FACTOR_GRASS
+	_is_enabled = true
+	position = starting_position
+	$CollisionShape2D.disabled = false
+	$AnimatedSprite2D.play("Idle")
+	collision_layer = 1
+	lock_rotation = false
+	await get_tree().create_timer(2).timeout
+	trail.visible = true

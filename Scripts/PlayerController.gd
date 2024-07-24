@@ -90,10 +90,12 @@ func _ready():
 
 func _process(delta):
 	if _ball != null:
-		item_placer.starting_position = _ball.starting_position
 		_ball_finish = _ball.finish
 		_ball_enabled_state = _ball._is_enabled
 		shots = _ball._shoot_number
+		if _ball.was_water and _available:
+			_ball.was_water = false
+			_ball.water_enable()
 	
 	if _available and not _was_available:
 		Activate()
@@ -104,11 +106,6 @@ func _process(delta):
 		_ball.finish = false
 		_has_ended = false
 	
-	if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and test_item_place:
-		item_placer._enable()
-	elif !_game_phase == GameManager.GamePhaseEnum.GameEditModeOn or !test_item_place:
-		item_placer._disable()
-
 	# Control joystick movement
 	_joystick_movement()
 #endregion
