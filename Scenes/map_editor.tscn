@@ -7,23 +7,6 @@
 script = ExtResource("1_d0ii8")
 
 [node name="World" parent="." instance=ExtResource("2_vofxv")]
-metadata/terrain_autotiler = {
-"layers": {
-0: {
-"locked_cells": {}
-},
-1: {
-"locked_cells": {}
-},
-2: {
-"locked_cells": {}
-},
-3: {
-"locked_cells": {}
-}
-},
-"version": "0.3.0"
-}
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(2.005, 2.005)
