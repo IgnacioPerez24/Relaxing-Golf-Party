@@ -178,6 +178,7 @@ func _player_finished():
 	
 	if players_finished >= _player_list.size():
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
+		await get_tree().create_timer(1).timeout
 		ObjectSelectionMenu.show()
 		ObjectSelectionMenu._activate()
 		players_finished = 0
