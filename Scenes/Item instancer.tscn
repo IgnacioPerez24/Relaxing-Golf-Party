@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://c4ia6udqoxpyr"]
+[gd_scene load_steps=14 format=3 uid="uid://c4ia6udqoxpyr"]
 
 [ext_resource type="Script" path="res://Scripts/Item instancer.gd" id="1_46uya"]
 [ext_resource type="Texture2D" uid="uid://bcwjnr8gb5n42" path="res://Sprites/Item instancer/Sprite-0002.png" id="1_wjing"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dkks88cd61jsc" path="res://Sprites/Item instancer/Sprite-0007.png" id="6_bpwx1"]
 [ext_resource type="Texture2D" uid="uid://bmofhr46hrey6" path="res://Sprites/Item instancer/Sprite-0008.png" id="7_4c6eg"]
 [ext_resource type="Texture2D" uid="uid://dhrjecu6aufeu" path="res://Sprites/Item instancer/Sprite-0009.png" id="8_ccqyj"]
+[ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="10_s0m1i"]
 
 [sub_resource type="Animation" id="Animation_8cgn2"]
 resource_name = "Instance"
@@ -74,3 +75,6 @@ libraries = {
 }
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_s0m1i")
+volume_db = -10.531
+autoplay = true

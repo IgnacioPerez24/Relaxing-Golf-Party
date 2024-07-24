@@ -2,10 +2,10 @@ extends RigidBody2D
 class_name Ball
 
 const MOVEMENT_THRESHOLD = 1.2
-const MOVEMENT_FACTOR_GRASS = 1
-const MOVEMENT_FACTOR_SAND = 0.5
+var MOVEMENT_FACTOR_GRASS = 0.7
+var MOVEMENT_FACTOR_SAND = 0.4
 
-var movement_factor : float
+var movement_factor : float = 1
 var _can_particle : bool = false
 var finish_position : Vector2
 var finish : bool = false
@@ -99,6 +99,7 @@ func _disable():
 
 func _enable():
 	play_sound(SPAWN, 1.2)
+	movement_factor = MOVEMENT_FACTOR_GRASS
 	_is_enabled = true
 	_shoot_number = 0
 	finish = false
@@ -239,18 +240,17 @@ func _on_area_2d_body_shape_entered(body_rid, body, body_shape_index, local_shap
 					movement_factor = MOVEMENT_FACTOR_GRASS
 				
 				elif layer_index == 3:
-					_is_on_sand(true)
+					_is_on_sand()
 				
 				elif layer_index == 2:
 					_is_on_water()
 				
 				
 
-func _is_on_sand(state : bool):
-	if state == true:
-		print(str(name) + " is on sand" )
-		linear_velocity = linear_velocity/ 4
-		movement_factor = MOVEMENT_FACTOR_SAND
+func _is_on_sand():
+	print(str(name) + " is on sand" )
+	linear_velocity = linear_velocity/ 4
+	movement_factor = MOVEMENT_FACTOR_SAND
 
 func _is_on_water():
 	print(str(name) + " is on water" )
