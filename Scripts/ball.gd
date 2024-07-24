@@ -265,6 +265,7 @@ func _is_on_water():
 	rotation = 0
 	lock_rotation = true
 	rotation_degrees = 0
+	_remove_all_pin_joints()
 	$AnimatedSprite2D.play("Win", 1)
 	trail.visible = false
 	await get_tree().create_timer(0.5).timeout
