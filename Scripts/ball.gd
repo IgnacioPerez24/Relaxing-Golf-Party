@@ -128,6 +128,7 @@ func ball_shot(shoot_force):
 	else:
 		volume = -20
 	
+	GameManager.camera.shake(0.25, volume )
 	play_sound(GOLF_SHOT , 1 , volume)
 
 func ball_aiming():
