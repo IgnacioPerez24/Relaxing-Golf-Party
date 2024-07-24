@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://y4fi6712ukml"]
+
+[ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
+[ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
+
+[node name="Map Editor" type="Node2D"]
+script = ExtResource("1_d0ii8")
+
+[node name="World" parent="." instance=ExtResource("2_vofxv")]
+metadata/terrain_autotiler = {
+"layers": {
+0: {
+"locked_cells": {}
+},
+1: {
+"locked_cells": {}
+},
+2: {
+"locked_cells": {}
+},
+3: {
+"locked_cells": {}
+}
+},
+"version": "0.3.0"
+}
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.005, 2.005)

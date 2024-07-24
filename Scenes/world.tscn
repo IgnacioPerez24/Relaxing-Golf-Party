@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcs0cq02ji8w5"]
+
+[ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_2ukoh"]
+
+[node name="World" type="TileMap"]
+z_index = -1
+texture_filter = 1
+tile_set = ExtResource("1_2ukoh")
+format = 2
+layer_1/name = "Flag"
+layer_1/tile_data = PackedInt32Array()
+layer_2/name = "Water"
+layer_2/tile_data = PackedInt32Array()
+layer_3/name = "Sand"
+layer_3/tile_data = PackedInt32Array()
+metadata/terrain_autotiler = {
+"layers": {
+0: {
+"locked_cells": {}
+},
+1: {
+"locked_cells": {}
+},
+2: {
+"locked_cells": {}
+},
+3: {
+"locked_cells": {}
+}
+},
+"version": "0.3.0"
+}

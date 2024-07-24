@@ -165,7 +165,7 @@ func _change_phase(new_phase):
 	if actual_phase == GamePhaseEnum.Game and ObjectSelectionMenu != null:
 		ObjectSelectionMenu.hide()
 
-	print(str(actual_phase))
+	#print(str(actual_phase))
 
 	for player in _player_list:
 		player._game_phase = actual_phase
