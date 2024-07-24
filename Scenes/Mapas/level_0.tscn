@@ -41,6 +41,7 @@ position = Vector2(-31, -45)
 
 [node name="WinnerScene" parent="." instance=ExtResource("5_cyhbd")]
 visible = false
+z_index = 80
 offset_left = -107.0
 offset_top = -133.0
 offset_right = -107.0

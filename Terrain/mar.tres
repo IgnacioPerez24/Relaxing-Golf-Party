@@ -1,6 +1,7 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://deomw8n32c7ak"]
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://deomw8n32c7ak"]
 
 [ext_resource type="Texture2D" uid="uid://dnaa7cp66310w" path="res://Sprites/Tileset-Golf.png" id="1_oujha"]
+[ext_resource type="Texture2D" uid="uid://yp2wurxcn4jm" path="res://Sprites/Water/water.png" id="2_6iem7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkfw1"]
 texture = ExtResource("1_oujha")
@@ -118,5 +119,16 @@ texture = ExtResource("1_oujha")
 2:19/0 = 0
 3:19/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tqwnb"]
+texture = ExtResource("2_6iem7")
+0:0/animation_columns = 5
+0:0/animation_frame_0/duration = 0.15
+0:0/animation_frame_1/duration = 0.15
+0:0/animation_frame_2/duration = 0.15
+0:0/animation_frame_3/duration = 0.15
+0:0/animation_frame_4/duration = 0.15
+0:0/0 = 0
+
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_vkfw1")
+sources/9 = SubResource("TileSetAtlasSource_tqwnb")

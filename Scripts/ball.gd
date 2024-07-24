@@ -34,7 +34,7 @@ var default_physics_material = preload("res://Physics Materials/Ball.tres")
 var bounceless_physics_material = preload("res://Physics Materials/Ball2.tres")
 
 func _ready():
-	play_sound(SPAWN, 1.2)
+	play_sound(SPAWN, 1.2, -10)
 	player = self.get_parent()
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	starting_position = position
@@ -128,7 +128,6 @@ func ball_shot(shoot_force):
 	else:
 		volume = -20
 	
-	GameManager.camera.shake(0.25, volume )
 	play_sound(GOLF_SHOT , 1 , volume)
 
 func ball_aiming():
@@ -141,7 +140,7 @@ func _on_body_entered(body):
 		print(str(self.name) + " sticked to " + str(body.name))
 	
 	if body != pin_joined_body:
-		#GameManager.camera.shake(0.25, linear_velocity.length() / 100)
+		GameManager.camera.shake(0.25, linear_velocity.length() / 200)
 		var vel = linear_velocity.length()
 		var pitch
 		

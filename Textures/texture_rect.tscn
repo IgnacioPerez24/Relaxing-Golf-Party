@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://pwvoua0t8m76"]
+
+[ext_resource type="Material" uid="uid://clnmfvqslf2ka" path="res://samples/godot-rapier2d/water_shader.tres" id="1_yp0y5"]
+
+[sub_resource type="Gradient" id="Gradient_a8eky"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tsrr8"]
+gradient = SubResource("Gradient_a8eky")
+
+[node name="TextureRect" type="Sprite2D"]
+z_index = -2
+material = ExtResource("1_yp0y5")
+scale = Vector2(0.216, 54)
+texture = SubResource("GradientTexture1D_tsrr8")
