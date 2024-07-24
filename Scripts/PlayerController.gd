@@ -131,24 +131,6 @@ func _input(event):
 				GameManager._item_placed()
 				GameManager.SceneItems.append(BoxInstance)
 				GameManager._change_player()
-			
-			elif test_item_place: # modo de testeo nuevo
-				if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-					_is_mouse_down = event.is_pressed()
-					if not _is_mouse_down:
-						_mouse_released()
-				elif event is InputEventScreenTouch:
-					_is_touch_down = event.is_pressed()
-					_touch_position = event.position
-					if not _is_touch_down:
-						_touch_released()
-				if _is_mouse_down:
-					_mouse_position = get_local_mouse_position()
-				elif _is_touch_down:
-					_mouse_position = _touch_position
-				else:
-					_mouse_position = null
-				queue_redraw()
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
 			if event.button_index == MOUSE_BUTTON_LEFT:
