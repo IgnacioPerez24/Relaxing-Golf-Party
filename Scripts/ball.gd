@@ -231,15 +231,21 @@ func _on_area_2d_body_shape_entered(body_rid, body, body_shape_index, local_shap
 	if body is TileMap:
 		var tile_coordinates = body.get_coords_for_body_rid(body_rid)
 		
-		print("on_area_2d_body_shape_entered")
-		print(body.get_layers_count())
-		
 		for layer_index in body.get_layers_count():
 			var tile_data = body.get_cell_tile_data(layer_index, tile_coordinates)
 			
 			if not (tile_data is TileData):
 				continue
 			else:
-				print("collided with tile in layer %d" % layer_index)
+				if layer_index == 3:
+					_is_on_sand()
+				
+				if layer_index == 2:
+					_is_on_water()
 
+func _is_on_sand():
+	print(str(name) + " is on sand" )
+	
 
+func _is_on_water():
+	print(str(name) + " is on water" )
