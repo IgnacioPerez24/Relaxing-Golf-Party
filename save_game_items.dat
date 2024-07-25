@@ -1,1 +1,1 @@
-[{"position":"(-80, -32)","scene":"res://Objects/Hole.tscn"},{"position":"(-48, -32)","scene":"res://Objects/Items/Chew.tscn"},{"position":"(-64, -48)","scene":"res://Objects/Items/Candy_Van.tscn"},{"position":"(-80, -16)","scene":"res://Objects/Items/Bush.tscn"}]
+[{"position":"(-32, -32)","scene":"res://Objects/Hole.tscn"},{"position":"(16, -32)","scene":"res://Objects/Items/Candy_Van.tscn"},{"position":"(16, -16)","scene":"res://Objects/Items/Black_Hole.tscn"}]

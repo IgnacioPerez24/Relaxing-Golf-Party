@@ -126,6 +126,7 @@ func remove_tile(numero_de_terreno):
 	var atlas_coord: Vector2i = Vector2i(11, 1)
 	var ground_layer: int = 0
 	
+	
 	if previous_tile_position != tile_mouse_pos:
 		if numero_de_terreno == 4:
 			if previous_tile_position != tile_mouse_pos:
@@ -255,3 +256,20 @@ func _on_land_button_pressed():
 func _on_water_button_pressed():
 	actual_mode = Mode.tile
 	actual_tile_mode = TileMode.water
+
+
+func _on_clear_button_pressed():
+	for x in range(tilemap.get_used_rect().position.x, tilemap.get_used_rect().size.x):
+		for y in range(tilemap.get_used_rect().position.y, tilemap.get_used_rect().size.y):
+			tilemap.set_cell(0, Vector2i(x, y), -1)
+	
+	for x in range(tilemap_water.get_used_rect().position.x, tilemap_water.get_used_rect().size.x):
+		for y in range(tilemap_water.get_used_rect().position.y, tilemap_water.get_used_rect().size.y):
+			tilemap_water.set_cell(0, Vector2i(x, y), -1)
+	
+	for obj in objects.get_children():
+		obj.queue_free()
+	
+	terrain_tiles.clear()
+	terrain_water_tiles.clear()
+	print("All tiles and objects have been cleared.")

@@ -120,6 +120,46 @@ func _on_zig_zag_button_mouse_exited():
 	not_on_button.emit() # Replace with function body.
 
 
+func _on_load_button_mouse_entered():
+	is_on_button.emit()
+
+
+func _on_button_2_mouse_exited():
+	not_on_button.emit()
+
+
+func _on_save_button_mouse_entered():
+	is_on_button.emit()
+
+
+func _on_save_button_mouse_exited():
+	not_on_button.emit()
+
+
+func _on_sand_button_mouse_entered():
+	is_on_button.emit()
+
+
+func _on_sand_button_mouse_exited():
+	not_on_button.emit()
+
+
+func _on_land_button_mouse_entered():
+	is_on_button.emit()
+
+
+func _on_land_button_mouse_exited():
+	not_on_button.emit()
+
+
+func _on_water_button_mouse_entered():
+	is_on_button.emit()
+
+
+func _on_water_button_mouse_exited():
+	not_on_button.emit()
+
+
 func _on_flag_button_pressed():
 	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Flag Button"
 	if button is AnimatedButton:
@@ -203,3 +243,4 @@ func _on_zig_zag_button_pressed():
 	if button is AnimatedButton:
 		selected_button_packed_scene = button.packed_scene
 		packed_scene_changed.emit()
+
