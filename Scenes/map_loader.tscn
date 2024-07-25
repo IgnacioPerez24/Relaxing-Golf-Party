@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://dj17s7psq6hcu"]
+
+[ext_resource type="Script" path="res://Scripts/Map Loader.gd" id="1_bqh0s"]
+[ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_1xlf0"]
+[ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="3_2otb6"]
+
+[node name="Map Loader" type="Node2D"]
+script = ExtResource("1_bqh0s")
+
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="World" parent="." instance=ExtResource("2_1xlf0")]
+z_index = -5
+
+[node name="World Water" parent="." instance=ExtResource("2_1xlf0")]
+z_index = -4
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3.3, 3.3)
+
+[node name="Water" parent="." instance=ExtResource("3_2otb6")]
+position = Vector2(-4, -1)
+metadata/terrain_autotiler = {
+"layers": {
+0: {
+"locked_cells": {}
+}
+},
+"version": "0.3.0"
+}
