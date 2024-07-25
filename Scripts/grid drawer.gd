@@ -26,3 +26,28 @@ func _draw():
 		draw_line(Vector2(x , 0), Vector2(x - offset_x, height), grid_color)
 	for y in range(cell_size.y/2, height + cell_size.y, cell_size.y):
 		draw_line(Vector2(0, y - offset_y), Vector2(width, y - offset_y), grid_color)
+
+func save(path:String, tile_map:TileMap) -> void:
+	# Get the number of layers
+	var layers = tile_map.get_layers_count()
+	var tile_map_layers = []
+	# Resize the array to the number of layers
+	tile_map_layers.resize(layers)
+
+	# Get the tile_data from each layer
+	for layer in layers:
+		tile_map_layers[layer] = tile_map.get("layer_%s/tile_data" % layer)
+
+	# Save the array to a file as a JSON
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(tile_map_layers))
+	file.close()
+	
+
+func load(path:String, tile_map:TileMap) -> void:
+	# Read the file as a String and parse the JSON
+	var layer_data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	# For each entry in the array, set the tilemap layer tile_data
+	for layer in layer_data.size():
+		var tiles = layer_data[layer]
+		tile_map.set('layer_%s/tile_data' % layer, tiles)

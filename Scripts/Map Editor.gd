@@ -9,6 +9,8 @@ var _is_mouse_down = false
 var _is_touch_down = false
 var _touch_position = Vector2()
 
+var path = load("res://")
+
 
 @onready var audio = $AudioStreamPlayer
 
@@ -62,3 +64,36 @@ func _mouse_released():
 
 func _touch_released():
 	pass
+	
+	
+func save(path: String, tile_map: TileMap) -> void:
+	var layers = tile_map.get_layers_count()
+	var tile_map_layers = []
+	tile_map_layers.resize(layers)
+
+	for layer in range(layers):
+		tile_map_layers[layer] = tile_map.get("layer_%s/tile_data" % layer)
+
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	
+	file.store_string(JSON.stringify(tile_map_layers))
+	
+	print("file saved at path " + path)
+	file.close()
+
+
+func loade(path:String, tile_map:TileMap) -> void:
+	var layer_data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for layer in layer_data.size():
+		var tiles = layer_data[layer]
+		tile_map.set('layer_%s/tile_data' % layer, tiles)
+
+
+func _save_button_pressed():
+	print("Saved")
+	save("res://save_game.dat", tilemap)
+
+
+func _load_button_pressed():
+	print("Loaded")
+	loade("res://save_game.dat",tilemap)

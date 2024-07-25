@@ -34,3 +34,20 @@ pitch_scale = 1.6
 position = Vector2(-400, -400)
 script = ExtResource("5_tuufg")
 grid_color = Color(0, 0.458824, 0.2, 0.258824)
+
+[node name="Button" type="Button" parent="."]
+offset_left = -129.0
+offset_top = 34.0
+offset_right = -43.0
+offset_bottom = 65.0
+text = "SAVE MAP"
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 39.0
+offset_top = 34.0
+offset_right = 125.0
+offset_bottom = 65.0
+text = "LOAD MAP"
+
+[connection signal="pressed" from="Button" to="." method="_save_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_load_button_pressed"]
