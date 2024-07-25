@@ -1,12 +1,15 @@
 extends Node2D
 # Referencia al TileMap
 @onready var tilemap = $World
+@onready var tilemap_water = $"World Water"
 
 enum Mode {tile, packedscene}
 enum TileMode {land, sand, water}
 
 var autotiler
+var autotiler_water
 var terrain_tiles =  []
+var terrain_water_tiles = []
 var previous_tile_position
 var previous_cell
 var can_place_item : = true
@@ -27,7 +30,9 @@ var _selected_object
 
 func _ready():
 	autotiler = Autotiler.new(tilemap)
+	autotiler_water = Autotiler.new(tilemap_water)
 	autotiler.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
+	autotiler_water.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
 
 func _process(delta):
 	if _is_mouse_down and can_place_item:
@@ -60,12 +65,23 @@ func _input(event):
 			_touch_released()
 
 func place_tiles(numero_de_terreno : int): # 3 es Land 4 es Water 5 es Sand
+	
 	var mouse_pos : Vector2 = get_global_mouse_position()
 	var tile_mouse_pos : Vector2i = tilemap.local_to_map(mouse_pos)
 	var atlas_coord : Vector2i = Vector2i(11,1)
 	var ground_layer : int = 0
 	
-	if previous_tile_position != tile_mouse_pos:
+	if numero_de_terreno == 4:
+		if previous_tile_position != tile_mouse_pos:
+			terrain_water_tiles.append(tile_mouse_pos)
+			autotiler_water.set_cells_terrain_connect(0, terrain_water_tiles, 0, numero_de_terreno)
+			if !audio.playing:
+				audio.playing = true
+			autotiler_water.update_terrains_data()
+			
+			previous_tile_position = tile_mouse_pos
+	
+	elif previous_tile_position != tile_mouse_pos:
 		terrain_tiles.append(tile_mouse_pos)
 		autotiler.set_cells_terrain_connect(0, terrain_tiles, 0, numero_de_terreno)
 		if !audio.playing:

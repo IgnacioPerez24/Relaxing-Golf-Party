@@ -52,6 +52,8 @@ script = ExtResource("23_cng6j")
 
 [node name="World" parent="." instance=ExtResource("2_vofxv")]
 
+[node name="World Water" parent="." instance=ExtResource("2_vofxv")]
+
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(3.3, 3.3)
 
