@@ -50,6 +50,8 @@ script = ExtResource("1_d0ii8")
 [node name="Gui controller" type="Node" parent="."]
 script = ExtResource("23_cng6j")
 
+[node name="Objects" type="Node2D" parent="."]
+
 [node name="World" parent="." instance=ExtResource("2_vofxv")]
 z_index = -5
 

@@ -1,8 +1,5 @@
 extends Node2D
 # Referencia al TileMap
-@onready var tilemap = $World
-@onready var tilemap_water = $"World Water"
-
 enum Mode {tile, packedscene}
 enum TileMode {land, sand, water}
 
@@ -25,14 +22,21 @@ var actual_tile_mode : TileMode
 var _selected_object
 
 @onready var gui_controller = $"Gui controller"
-
+@onready var objects = $Objects
 @onready var audio = $AudioStreamPlayer
+
+
+@onready var tilemap = $World
+@onready var tilemap_water = $"World Water"
+
+
 
 func _ready():
 	autotiler = Autotiler.new(tilemap)
 	autotiler_water = Autotiler.new(tilemap_water)
 	autotiler.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
 	autotiler_water.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
+	
 
 func _process(delta):
 	if _is_mouse_down and can_place_item:
@@ -111,7 +115,7 @@ func place_other_tiles(floorToLoad):
 		var cell_position = tilemap.map_to_local(Vector2(cell))
 		#floorToInstance.layer = 0
 		floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
-		get_parent().add_child(floorToInstance)
+		objects.add_child(floorToInstance)
 		previous_cell = cell
 
 func remove_tile(numero_de_terreno):
@@ -164,11 +168,21 @@ func save_tilemap(path: String, tile_map: TileMap) -> void:
 	
 	file.store_string(JSON.stringify(tile_map_layers))
 	
-	print("file saved at path " + path)
+	print("tilemap saved at path " + path)
 	file.close()
 
-func save_item(path: String, item):
-	pass
+func save_item(path: String, objects_node) -> void:
+	var scene_objects = []
+	for object in objects_node.get_children():
+		scene_objects.append({
+			"scene": object.scene_file_path,
+			"position": object.position
+		})
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(scene_objects))
+	print("objects saved at path " + path)
+	file.close()
+
 
 
 func load_tilemap(path:String, tile_map:TileMap) -> void:
@@ -177,18 +191,43 @@ func load_tilemap(path:String, tile_map:TileMap) -> void:
 		var tiles = layer_data[layer]
 		tile_map.set('layer_%s/tile_data' % layer, tiles)
 
+func load_objects(path: String) -> void:
+	var file = FileAccess.open(path, FileAccess.READ)
+	var scene_objects = JSON.parse_string(file.get_as_text())
+	for obj_data in scene_objects:
+		var scene_path = obj_data["scene"]
+		var item_position = obj_data["position"]
+		var packed_scene = ResourceLoader.load(scene_path)
+		if packed_scene:
+			var instance = packed_scene.instantiate()
+			#var position_vector = Vector2(item_position.split(",")[0].strip_edges().to_float(), item_position.split(",")[1].strip_edges().to_float())
+			instance.position = string_to_vector2(item_position)
+			objects.add_child(instance)
+	file.close()
 
+static func string_to_vector2(string := "") -> Vector2:
+	if string:
+		var new_string: String = string
+		new_string = new_string.erase(0, 1)
+		new_string = new_string.erase(new_string.length() - 1, 1)
+		var array: Array = new_string.split(", ")
+
+		return Vector2(int(array[0]), int(array[1]))
+
+	return Vector2.ZERO
 
 func _save_button_pressed():
 	print("Saved")
 	save_tilemap("res://save_game.dat", tilemap)
 	save_tilemap("res://save_game_water.dat", tilemap_water)
+	save_item("res://save_game_items.dat", objects)
 
 
 func _load_button_pressed():
 	print("Loaded")
 	load_tilemap("res://save_game.dat",tilemap)
 	load_tilemap("res://save_game_water.dat", tilemap_water)
+	load_objects("res://save_game_items.dat")
 
 
 func _on_node_is_on_button():
