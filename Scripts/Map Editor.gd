@@ -1,6 +1,9 @@
 extends Node2D
 # Referencia al TileMap
 @onready var tilemap = $World
+
+enum Mode {tile, packedscene}
+
 var autotiler
 var terrain_tiles =  []
 var previous_tile_position
@@ -11,6 +14,8 @@ var _is_mouse_down = false
 var _is_right_mouse_down = false
 var _is_touch_down = false
 var _touch_position = Vector2()
+
+var actual_mode : Mode
 
 var _selected_object
 

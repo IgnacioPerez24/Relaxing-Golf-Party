@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=41 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
@@ -36,6 +36,9 @@
 [ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="32_duhc1"]
 [ext_resource type="PackedScene" uid="uid://p1bc2nqgfw0c" path="res://Objects/Items/dumbbell.tscn" id="34_unuu2"]
 [ext_resource type="PackedScene" uid="uid://bbia542xp05oj" path="res://Objects/Items/ZigZag.tscn" id="36_d0yod"]
+[ext_resource type="Texture2D" uid="uid://0peydgf5ywvt" path="res://Sprites/Items Image/Sand.png" id="37_f60me"]
+[ext_resource type="Texture2D" uid="uid://lup1okmk62ob" path="res://Sprites/Items Image/Land.png" id="38_qr0f5"]
+[ext_resource type="Texture2D" uid="uid://b01lfykr31710" path="res://Sprites/Items Image/Water.png" id="39_kl5r4"]
 
 [sub_resource type="Theme" id="Theme_riqi5"]
 Button/colors/font_color = Color(0.570116, 0.981924, 0.735713, 1)
@@ -389,6 +392,84 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("21_worb6")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("36_d0yod")
+
+[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.964706)
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -127.0
+offset_top = -215.0
+offset_right = 127.0
+offset_bottom = -139.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/PanelContainer3"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 1
+columns = 3
+
+[node name="Sand Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("37_f60me")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("36_d0yod")
+
+[node name="Land Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("38_qr0f5")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("36_d0yod")
+
+[node name="Water Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("39_kl5r4")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
