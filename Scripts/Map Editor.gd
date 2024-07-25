@@ -48,7 +48,13 @@ func _process(delta):
 			place_other_tiles(_selected_object)
 		
 	if _is_right_mouse_down and can_place_item:
-		remove_tile()
+		match actual_tile_mode:
+				TileMode.land:
+					remove_tile(3)
+				TileMode.water:
+					remove_tile(4)
+				TileMode.sand:
+					remove_tile(5)
 
 func _input(event):
 	if event is InputEventMouseButton:
@@ -103,27 +109,40 @@ func place_other_tiles(floorToLoad):
 		
 		var floorToInstance = floorToLoad.instantiate()
 		var cell_position = tilemap.map_to_local(Vector2(cell))
+		#floorToInstance.layer = 0
 		floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
-		tilemap.add_child(floorToInstance)
+		get_parent().add_child(floorToInstance)
 		previous_cell = cell
 
-func remove_tile():
+func remove_tile(numero_de_terreno):
 	autotiler.update_terrains_data()
 	
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	var tile_mouse_pos: Vector2i = tilemap.local_to_map(mouse_pos)
 	var atlas_coord: Vector2i = Vector2i(11, 1)
 	var ground_layer: int = 0
-
+	
 	if previous_tile_position != tile_mouse_pos:
-		if tile_mouse_pos in terrain_tiles:
-			terrain_tiles.erase(tile_mouse_pos)
-			tilemap.set_cell(ground_layer, tile_mouse_pos, -1)  # Remove the tile from the tilemap
-			autotiler.set_cells_terrain_connect(0, terrain_tiles, 0, 3)
-			if not audio.playing:
-				audio.playing = true
-			autotiler.update_terrains_data()
-		previous_tile_position = tile_mouse_pos
+		if numero_de_terreno == 4:
+			if previous_tile_position != tile_mouse_pos:
+				terrain_water_tiles.erase(tile_mouse_pos)
+				tilemap_water.set_cell(ground_layer, tile_mouse_pos, -1)
+				autotiler_water.set_cells_terrain_connect(0, terrain_water_tiles, 0, numero_de_terreno)
+				if !audio.playing:
+					audio.playing = true
+				autotiler_water.update_terrains_data()
+			
+			previous_tile_position = tile_mouse_pos
+		
+		elif numero_de_terreno == 3:
+			if tile_mouse_pos in terrain_tiles:
+				terrain_tiles.erase(tile_mouse_pos)
+				tilemap.set_cell(ground_layer, tile_mouse_pos, -1)  # Remove the tile from the tilemap
+				autotiler.set_cells_terrain_connect(0, terrain_tiles, 0, 3)
+				if not audio.playing:
+					audio.playing = true
+				autotiler.update_terrains_data()
+			previous_tile_position = tile_mouse_pos
 	
 
 func _mouse_released():
@@ -163,11 +182,13 @@ func load_tilemap(path:String, tile_map:TileMap) -> void:
 func _save_button_pressed():
 	print("Saved")
 	save_tilemap("res://save_game.dat", tilemap)
+	save_tilemap("res://save_game_water.dat", tilemap_water)
 
 
 func _load_button_pressed():
 	print("Loaded")
 	load_tilemap("res://save_game.dat",tilemap)
+	load_tilemap("res://save_game_water.dat", tilemap_water)
 
 
 func _on_node_is_on_button():

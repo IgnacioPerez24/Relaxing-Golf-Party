@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://coqlfuqnutp2n"]
+[gd_scene load_steps=12 format=3 uid="uid://coqlfuqnutp2n"]
 
 [ext_resource type="Texture2D" uid="uid://dpvaanmhelc2t" path="res://Sprites/Flag/Sprite-0005.png" id="1_aa0hm"]
 [ext_resource type="Script" path="res://Scripts/Hole.gd" id="1_m25xa"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bqlnt5c4wlmn2" path="res://Sprites/Flag/Sprite-0009.png" id="5_s7xwk"]
 [ext_resource type="Texture2D" uid="uid://dtqg32pfy1cvw" path="res://Sprites/Flag/Sprite-0010.png" id="6_036qf"]
 [ext_resource type="AudioStream" uid="uid://db5i6ccdillk" path="res://Sounds/Hole.mp3" id="8_r3vfj"]
+[ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="9_qfnuf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gpkyq"]
 animations = [{
@@ -59,5 +60,7 @@ stream = ExtResource("8_r3vfj")
 volume_db = -20.0
 pitch_scale = 0.7
 bus = &"SFX"
+
+[node name="Limits" parent="." instance=ExtResource("9_qfnuf")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
