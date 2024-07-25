@@ -5,6 +5,7 @@ var autotiler
 var terrain_tiles =  []
 var previous_tile_position
 var previous_cell
+var can_place_item : = true
 
 var _is_mouse_down = false
 var _is_right_mouse_down = false
@@ -19,9 +20,9 @@ func _ready():
 	autotiler.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
 
 func _process(delta):
-	if _is_mouse_down:
+	if _is_mouse_down and can_place_item:
 		place_other_tiles()
-	if _is_right_mouse_down:
+	if _is_right_mouse_down and can_place_item:
 		remove_tile()
 
 func _input(event):
@@ -131,3 +132,12 @@ func _save_button_pressed():
 func _load_button_pressed():
 	print("Loaded")
 	load_tilemap("res://save_game.dat",tilemap)
+
+
+func _on_node_is_on_button():
+	can_place_item = false
+
+
+func _on_node_not_on_button():
+	can_place_item = true
+

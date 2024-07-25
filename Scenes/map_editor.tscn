@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=25 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dkcxm5vqulaqs" path="res://Sprites/Items Image/flag.png" id="7_soy6w"]
 [ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="7_xm51i"]
 [ext_resource type="Texture2D" uid="uid://dxssfthjwkm0p" path="res://Sprites/Items Image/Chew.png" id="8_74tws"]
+[ext_resource type="PackedScene" uid="uid://coqlfuqnutp2n" path="res://Objects/Hole.tscn" id="9_a426e"]
 [ext_resource type="Texture2D" uid="uid://do60ltgvk8mr" path="res://Sprites/Items Image/bush.png" id="10_ctc1h"]
 [ext_resource type="Texture2D" uid="uid://bum4cglgc2tah" path="res://Sprites/Items Image/CandyGolf.png" id="11_5ygx7"]
 [ext_resource type="Texture2D" uid="uid://d02y8livdutbd" path="res://Sprites/Items Image/BoxingGlove.png" id="12_27hn7"]
@@ -21,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cp4ci1aaobcb0" path="res://Sprites/Items Image/Kart.png" id="19_gpr2c"]
 [ext_resource type="Texture2D" uid="uid://b07iwhrvspnvj" path="res://Sprites/Items Image/dumbbell.png" id="20_3muh1"]
 [ext_resource type="Texture2D" uid="uid://doqikeal2qv2h" path="res://Sprites/Items Image/ZigZag.png" id="21_worb6"]
+[ext_resource type="Script" path="res://Scripts/MouseGuiControllMapEditor.gd" id="23_cng6j"]
 
 [sub_resource type="Theme" id="Theme_riqi5"]
 Button/colors/font_color = Color(0.570116, 0.981924, 0.735713, 1)
@@ -28,6 +30,9 @@ Button/font_sizes/font_size = 24
 
 [node name="Map Editor" type="Node2D"]
 script = ExtResource("1_d0ii8")
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("23_cng6j")
 
 [node name="World" parent="." instance=ExtResource("2_vofxv")]
 
@@ -127,6 +132,7 @@ icon = ExtResource("7_soy6w")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
+packed_scene = ExtResource("9_a426e")
 
 [node name="Chewing Gum Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
 layout_mode = 2
@@ -362,5 +368,35 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
 
+[connection signal="is_on_button" from="Node" to="." method="_on_node_is_on_button"]
+[connection signal="not_on_button" from="Node" to="." method="_on_node_not_on_button"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Button2" to="." method="_load_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Button" to="." method="_save_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Node" method="_on_flag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Node" method="_on_flag_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Chewing Gum Button" to="Node" method="_on_chewing_gum_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Chewing Gum Button" to="Node" method="_on_chewing_gum_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Bush Button" to="Node" method="_on_bush_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Bush Button" to="Node" method="_on_bush_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Candy Button" to="Node" method="_on_candy_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Candy Button" to="Node" method="_on_candy_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Boxing Button" to="Node" method="_on_boxing_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Boxing Button" to="Node" method="_on_boxing_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Bounceless Button" to="Node" method="_on_bounceless_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Bounceless Button" to="Node" method="_on_bounceless_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Snake Button" to="Node" method="_on_snake_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Snake Button" to="Node" method="_on_snake_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Tnt Button" to="Node" method="_on_tnt_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Tnt Button" to="Node" method="_on_tnt_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Incognito Button" to="Node" method="_on_incognito_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Incognito Button" to="Node" method="_on_incognito_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Position change Button" to="Node" method="_on_position_change_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Position change Button" to="Node" method="_on_position_change_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Black hole Button" to="Node" method="_on_black_hole_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Black hole Button" to="Node" method="_on_black_hole_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Kart Button" to="Node" method="_on_kart_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Kart Button" to="Node" method="_on_kart_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Dumbell Button" to="Node" method="_on_dumbell_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Dumbell Button" to="Node" method="_on_dumbell_button_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Node" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Node" method="_on_zig_zag_button_mouse_exited"]
