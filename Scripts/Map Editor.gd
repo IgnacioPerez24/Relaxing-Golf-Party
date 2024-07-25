@@ -12,6 +12,9 @@ var _is_right_mouse_down = false
 var _is_touch_down = false
 var _touch_position = Vector2()
 
+var _selected_object
+
+@onready var gui_controller = $"Gui controller"
 
 @onready var audio = $AudioStreamPlayer
 
@@ -21,7 +24,8 @@ func _ready():
 
 func _process(delta):
 	if _is_mouse_down and can_place_item:
-		place_other_tiles()
+		#place_other_tiles(_selected_object)
+		place_tiles()
 	if _is_right_mouse_down and can_place_item:
 		remove_tile()
 
@@ -54,7 +58,7 @@ func place_tiles():
 		
 		previous_tile_position = tile_mouse_pos
 
-func place_other_tiles():
+func place_other_tiles(floorToLoad):
 	var mouse_pos = tilemap.get_global_mouse_position()
 	var local_pos = tilemap.to_local(mouse_pos)
 	var cell = tilemap.local_to_map(local_pos)
@@ -64,7 +68,7 @@ func place_other_tiles():
 	if local_pos.y < cell_origin.y:
 			cell.y -= 1
 	if previous_cell != cell : 
-		var floorToLoad = load("res://Objects/Hole.tscn")
+		
 		var floorToInstance = floorToLoad.instantiate()
 		var cell_position = tilemap.map_to_local(Vector2(cell))
 		floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
@@ -141,3 +145,5 @@ func _on_node_is_on_button():
 func _on_node_not_on_button():
 	can_place_item = true
 
+func _on_gui_controller_packed_scene_changed():
+	_selected_object = gui_controller.selected_button_packed_scene

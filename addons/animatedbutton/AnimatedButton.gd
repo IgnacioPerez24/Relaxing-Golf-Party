@@ -36,6 +36,7 @@ func _process(delta: float) -> void:
 
 # ---------- Signals ---------- #
 
+
 func set_button_state():
 	if self.is_hovered():
 		is_btn_hovered = true
