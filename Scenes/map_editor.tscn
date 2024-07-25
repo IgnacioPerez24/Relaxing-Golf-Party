@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=23 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
@@ -6,8 +6,21 @@
 [ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="4_g1562"]
 [ext_resource type="Script" path="res://Scripts/grid drawer.gd" id="5_tuufg"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="6_ynwhn"]
+[ext_resource type="Texture2D" uid="uid://dkcxm5vqulaqs" path="res://Sprites/Items Image/flag.png" id="7_soy6w"]
 [ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="7_xm51i"]
 [ext_resource type="Texture2D" uid="uid://dxssfthjwkm0p" path="res://Sprites/Items Image/Chew.png" id="8_74tws"]
+[ext_resource type="Texture2D" uid="uid://do60ltgvk8mr" path="res://Sprites/Items Image/bush.png" id="10_ctc1h"]
+[ext_resource type="Texture2D" uid="uid://bum4cglgc2tah" path="res://Sprites/Items Image/CandyGolf.png" id="11_5ygx7"]
+[ext_resource type="Texture2D" uid="uid://d02y8livdutbd" path="res://Sprites/Items Image/BoxingGlove.png" id="12_27hn7"]
+[ext_resource type="Texture2D" uid="uid://dntreccvlhbd6" path="res://Sprites/Items Image/Bounceless.png" id="13_d06rb"]
+[ext_resource type="Texture2D" uid="uid://btsjir63h3ig5" path="res://Sprites/Items Image/snake.png" id="14_43xsq"]
+[ext_resource type="Texture2D" uid="uid://ccbw3ofluu31a" path="res://Sprites/Items Image/Tnt.png" id="15_k18du"]
+[ext_resource type="Texture2D" uid="uid://cb4f8b1iyj6r0" path="res://Sprites/Items Image/Incognito.png" id="16_ea5tu"]
+[ext_resource type="Texture2D" uid="uid://cuiqig23gx3y" path="res://Sprites/Items Image/Change_position1.png" id="17_u1vkb"]
+[ext_resource type="Texture2D" uid="uid://3osvg823uq08" path="res://Sprites/Items Image/BlackHole.png" id="18_k0rbq"]
+[ext_resource type="Texture2D" uid="uid://cp4ci1aaobcb0" path="res://Sprites/Items Image/Kart.png" id="19_gpr2c"]
+[ext_resource type="Texture2D" uid="uid://b07iwhrvspnvj" path="res://Sprites/Items Image/dumbbell.png" id="20_3muh1"]
+[ext_resource type="Texture2D" uid="uid://doqikeal2qv2h" path="res://Sprites/Items Image/ZigZag.png" id="21_worb6"]
 
 [sub_resource type="Theme" id="Theme_riqi5"]
 Button/colors/font_color = Color(0.570116, 0.981924, 0.735713, 1)
@@ -84,20 +97,38 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -125.0
-offset_right = 85.0
-offset_bottom = -20.0
+offset_left = -307.0
+offset_top = -131.0
+offset_right = 307.0
+offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer/PanelContainer2"]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-theme_override_constants/h_separation = 0
-columns = 2
+theme_override_constants/h_separation = 1
+columns = 7
 
-[node name="AnimatedButton2" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+[node name="Flag Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("7_soy6w")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Chewing Gum Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -115,7 +146,7 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
 
-[node name="AnimatedButton3" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+[node name="Bush Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -128,7 +159,205 @@ theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
-icon = ExtResource("8_74tws")
+icon = ExtResource("10_ctc1h")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Candy Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("11_5ygx7")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Boxing Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("12_27hn7")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Bounceless Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("13_d06rb")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Snake Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("14_43xsq")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Tnt Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("15_k18du")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Incognito Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("16_ea5tu")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Position change Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("17_u1vkb")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Black hole Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("18_k0rbq")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Kart Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("19_gpr2c")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Dumbell Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("20_3muh1")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="ZigZag Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("21_worb6")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
