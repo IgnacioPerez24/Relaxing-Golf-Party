@@ -4,6 +4,7 @@ extends Node2D
 var autotiler
 var terrain_tiles =  []
 var previous_tile_position
+var previous_cell
 
 var _is_mouse_down = false
 var _is_right_mouse_down = false
@@ -19,7 +20,7 @@ func _ready():
 
 func _process(delta):
 	if _is_mouse_down:
-		place_tiles()
+		place_other_tiles()
 	if _is_right_mouse_down:
 		remove_tile()
 
@@ -53,15 +54,25 @@ func place_tiles():
 		previous_tile_position = tile_mouse_pos
 
 func place_other_tiles():
-	var mouse_pos : Vector2 = get_global_mouse_position()
-	var cell : Vector2i = tilemap.local_to_map(mouse_pos)
-	var floorToLoad = load("res://Objects/Hole.tscn")
-	var floorToInstance = floorToLoad.instantiate()
-	var cell_position = tilemap.map_to_local(Vector2(cell))
-	floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
-	tilemap.add_child(floorToInstance)
+	var mouse_pos = tilemap.get_global_mouse_position()
+	var local_pos = tilemap.to_local(mouse_pos)
+	var cell = tilemap.local_to_map(local_pos)
+	var cell_origin = tilemap.map_to_local(cell)
+	if local_pos.x < cell_origin.x:
+		cell.x -= 1
+	if local_pos.y < cell_origin.y:
+			cell.y -= 1
+	if previous_cell != cell : 
+		var floorToLoad = load("res://Objects/Hole.tscn")
+		var floorToInstance = floorToLoad.instantiate()
+		var cell_position = tilemap.map_to_local(Vector2(cell))
+		floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
+		tilemap.add_child(floorToInstance)
+		previous_cell = cell
 
 func remove_tile():
+	autotiler.update_terrains_data()
+	
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	var tile_mouse_pos: Vector2i = tilemap.local_to_map(mouse_pos)
 	var atlas_coord: Vector2i = Vector2i(11, 1)
@@ -75,7 +86,6 @@ func remove_tile():
 			if not audio.playing:
 				audio.playing = true
 			autotiler.update_terrains_data()
-
 		previous_tile_position = tile_mouse_pos
 	
 
@@ -100,6 +110,9 @@ func save_tilemap(path: String, tile_map: TileMap) -> void:
 	
 	print("file saved at path " + path)
 	file.close()
+
+func save_item(path: String, item):
+	pass
 
 
 func load_tilemap(path:String, tile_map:TileMap) -> void:
