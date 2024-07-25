@@ -435,7 +435,6 @@ icon = ExtResource("37_f60me")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
-packed_scene = ExtResource("36_d0yod")
 
 [node name="Land Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
 layout_mode = 2
@@ -454,7 +453,6 @@ icon = ExtResource("38_qr0f5")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
-packed_scene = ExtResource("36_d0yod")
 
 [node name="Water Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
 layout_mode = 2
@@ -473,7 +471,6 @@ icon = ExtResource("39_kl5r4")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
-packed_scene = ExtResource("36_d0yod")
 
 [connection signal="is_on_button" from="Gui controller" to="." method="_on_node_is_on_button"]
 [connection signal="not_on_button" from="Gui controller" to="." method="_on_node_not_on_button"]
@@ -522,3 +519,6 @@ packed_scene = ExtResource("36_d0yod")
 [connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Sand Button" to="." method="_on_sand_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Land Button" to="." method="_on_land_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Water Button" to="." method="_on_water_button_pressed"]

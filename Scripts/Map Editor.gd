@@ -3,6 +3,7 @@ extends Node2D
 @onready var tilemap = $World
 
 enum Mode {tile, packedscene}
+enum TileMode {land, sand, water}
 
 var autotiler
 var terrain_tiles =  []
@@ -16,6 +17,7 @@ var _is_touch_down = false
 var _touch_position = Vector2()
 
 var actual_mode : Mode
+var actual_tile_mode : TileMode
 
 var _selected_object
 
@@ -29,8 +31,17 @@ func _ready():
 
 func _process(delta):
 	if _is_mouse_down and can_place_item:
-		#place_other_tiles(_selected_object)
-		place_tiles()
+		if actual_mode == Mode.tile:
+			match actual_tile_mode:
+				TileMode.land:
+					place_tiles(3)
+				TileMode.water:
+					place_tiles(4)
+				TileMode.sand:
+					place_tiles(5)
+		elif actual_mode == Mode.packedscene:
+			place_other_tiles(_selected_object)
+		
 	if _is_right_mouse_down and can_place_item:
 		remove_tile()
 
@@ -48,7 +59,7 @@ func _input(event):
 		if not _is_touch_down:
 			_touch_released()
 
-func place_tiles():
+func place_tiles(numero_de_terreno : int): # 3 es Land 4 es Water 5 es Sand
 	var mouse_pos : Vector2 = get_global_mouse_position()
 	var tile_mouse_pos : Vector2i = tilemap.local_to_map(mouse_pos)
 	var atlas_coord : Vector2i = Vector2i(11,1)
@@ -56,7 +67,7 @@ func place_tiles():
 	
 	if previous_tile_position != tile_mouse_pos:
 		terrain_tiles.append(tile_mouse_pos)
-		autotiler.set_cells_terrain_connect(0, terrain_tiles, 0, 3)
+		autotiler.set_cells_terrain_connect(0, terrain_tiles, 0, numero_de_terreno)
 		if !audio.playing:
 			audio.playing = true
 		autotiler.update_terrains_data()
@@ -152,3 +163,19 @@ func _on_node_not_on_button():
 
 func _on_gui_controller_packed_scene_changed():
 	_selected_object = gui_controller.selected_button_packed_scene
+	actual_mode = Mode.packedscene
+
+
+func _on_sand_button_pressed():
+	actual_mode = Mode.tile
+	actual_tile_mode = TileMode.sand
+
+
+func _on_land_button_pressed():
+	actual_mode = Mode.tile
+	actual_tile_mode = TileMode.land
+
+
+func _on_water_button_pressed():
+	actual_mode = Mode.tile
+	actual_tile_mode = TileMode.water
