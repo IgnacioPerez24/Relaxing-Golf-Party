@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=10 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="4_g1562"]
 [ext_resource type="Script" path="res://Scripts/grid drawer.gd" id="5_tuufg"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="6_ynwhn"]
+[ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="7_xm51i"]
+[ext_resource type="Texture2D" uid="uid://dxssfthjwkm0p" path="res://Sprites/Items Image/Chew.png" id="8_74tws"]
 
 [sub_resource type="Theme" id="Theme_riqi5"]
 Button/colors/font_color = Color(0.570116, 0.981924, 0.735713, 1)
@@ -46,6 +48,7 @@ visible = false
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -72,6 +75,63 @@ text = "LOAD MAP"
 [node name="Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
 text = "SAVE MAP"
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.964706)
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -125.0
+offset_right = 85.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/PanelContainer2"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+columns = 2
+
+[node name="AnimatedButton2" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("8_74tws")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="AnimatedButton3" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("8_74tws")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
 
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Button2" to="." method="_load_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Button" to="." method="_save_button_pressed"]

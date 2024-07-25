@@ -1,0 +1,135 @@
+[gd_scene load_steps=10 format=3 uid="uid://y4fi6712ukml"]
+
+[ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
+[ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
+[ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="3_o54kn"]
+[ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="4_g1562"]
+[ext_resource type="Script" path="res://Scripts/grid drawer.gd" id="5_tuufg"]
+[ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="6_ynwhn"]
+[ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="7_xm51i"]
+[ext_resource type="Texture2D" uid="uid://dxssfthjwkm0p" path="res://Sprites/Items Image/Chew.png" id="8_74tws"]
+
+[sub_resource type="Theme" id="Theme_riqi5"]
+Button/colors/font_color = Color(0.570116, 0.981924, 0.735713, 1)
+Button/font_sizes/font_size = 24
+
+[node name="Map Editor" type="Node2D"]
+script = ExtResource("1_d0ii8")
+
+[node name="World" parent="." instance=ExtResource("2_vofxv")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3.3, 3.3)
+
+[node name="Water" parent="." instance=ExtResource("3_o54kn")]
+position = Vector2(-4, -1)
+metadata/terrain_autotiler = {
+"layers": {
+0: {
+"locked_cells": {}
+}
+},
+"version": "0.3.0"
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_g1562")
+volume_db = -21.466
+pitch_scale = 1.6
+
+[node name="grid drawer" type="Node2D" parent="."]
+position = Vector2(-400, -400)
+script = ExtResource("5_tuufg")
+grid_color = Color(0, 0.458824, 0.2, 0.258824)
+
+[node name="Pause" parent="." instance=ExtResource("6_ynwhn")]
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -238.0
+offset_top = 19.0
+offset_right = 239.0
+offset_bottom = 61.0
+grow_horizontal = 2
+theme = SubResource("Theme_riqi5")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 170
+
+[node name="Button2" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "LOAD MAP"
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "SAVE MAP"
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.964706)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -125.0
+offset_right = 85.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/PanelContainer2"]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+columns = 2
+
+[node name="AnimatedButton2" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("8_74tws")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="AnimatedButton3" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("8_74tws")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Button2" to="." method="_load_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Button" to="." method="_save_button_pressed"]
