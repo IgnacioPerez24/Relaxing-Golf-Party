@@ -197,7 +197,7 @@ func load_objects(path: String) -> void:
 	for obj_data in scene_objects:
 		var scene_path = obj_data["scene"]
 		var item_position = obj_data["position"]
-		var packed_scene = ResourceLoader.load(scene_path)
+		var packed_scene = load(scene_path)
 		if packed_scene:
 			var instance = packed_scene.instantiate()
 			#var position_vector = Vector2(item_position.split(",")[0].strip_edges().to_float(), item_position.split(",")[1].strip_edges().to_float())
