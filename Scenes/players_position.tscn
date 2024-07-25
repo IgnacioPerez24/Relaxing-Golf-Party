@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2ndi6uh8okom"]
+
+[ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="1_3lm1l"]
+[ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="2_hd0pp"]
+
+[node name="playersPosition" type="Sprite2D"]
+texture = ExtResource("1_3lm1l")
+
+[node name="Limits" parent="." instance=ExtResource("2_hd0pp")]

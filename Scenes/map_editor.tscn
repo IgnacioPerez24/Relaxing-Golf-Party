@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=6 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
 [ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="3_o54kn"]
 [ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="4_g1562"]
+[ext_resource type="Script" path="res://Scripts/grid drawer.gd" id="5_tuufg"]
 
 [node name="Map Editor" type="Node2D"]
 script = ExtResource("1_d0ii8")
@@ -11,12 +12,25 @@ script = ExtResource("1_d0ii8")
 [node name="World" parent="." instance=ExtResource("2_vofxv")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(3.755, 3.755)
+zoom = Vector2(3.3, 3.3)
 
-[node name="TileMap" parent="." instance=ExtResource("3_o54kn")]
+[node name="Water" parent="." instance=ExtResource("3_o54kn")]
 position = Vector2(-4, -1)
+metadata/terrain_autotiler = {
+"layers": {
+0: {
+"locked_cells": {}
+}
+},
+"version": "0.3.0"
+}
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_g1562")
 volume_db = -21.466
 pitch_scale = 1.6
+
+[node name="grid drawer" type="Node2D" parent="."]
+position = Vector2(-400, -400)
+script = ExtResource("5_tuufg")
+grid_color = Color(0, 0.458824, 0.2, 0.258824)
