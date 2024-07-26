@@ -245,9 +245,8 @@ func _on_zig_zag_button_pressed():
 		packed_scene_changed.emit()
 
 
-
 func _on_player_button_pressed():
-	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Player Button"
+	var button = $"../CanvasLayer/PanelContainer3/GridContainer/Player Button"
 	if button is AnimatedButton:
 		selected_button_packed_scene = button.packed_scene
 		packed_scene_changed.emit()

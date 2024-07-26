@@ -1,8 +1,9 @@
-[gd_scene load_steps=43 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=44 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
 [ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="3_o54kn"]
+[ext_resource type="PackedScene" uid="uid://7opgqja03hld" path="res://Scenes/Main Camera.tscn" id="3_ofe8e"]
 [ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="4_g1562"]
 [ext_resource type="Script" path="res://Scripts/grid drawer.gd" id="5_tuufg"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="6_ynwhn"]
@@ -54,14 +55,14 @@ script = ExtResource("23_cng6j")
 
 [node name="Objects" type="Node2D" parent="."]
 
+[node name="Main Camera" parent="." instance=ExtResource("3_ofe8e")]
+zoom = Vector2(3.3, 3.3)
+
 [node name="World" parent="." instance=ExtResource("2_vofxv")]
 z_index = -5
 
 [node name="World Water" parent="." instance=ExtResource("2_vofxv")]
 z_index = -4
-
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(3.3, 3.3)
 
 [node name="Water" parent="." instance=ExtResource("3_o54kn")]
 position = Vector2(-4, -1)
