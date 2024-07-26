@@ -45,6 +45,7 @@ var camera
 var player_amount : int = 2
 var Pause : bool
 var max_score : int = 500
+var max_shots = 10
 #endregion
 
 #region Variables de Estado de Jugadores

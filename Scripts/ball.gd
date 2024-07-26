@@ -48,13 +48,9 @@ func _process(delta):
 		$AnimatedSprite2D.play("End")
 		_disable()
 	
-	if _shoot_number >= 10:
-		_shoot_number = 0
-		finish = true
-		_round_end()
-		await get_tree().create_timer(1).timeout
-		_disable()
-		GameManager._lost_player_list.append(self)
+	if not is_moving():
+		check_shots_amount()
+	
 		
 	if has_sticky_item:
 		$AnimatedSprite2D.play("Chew")
@@ -68,6 +64,16 @@ func _process(delta):
 			get_parent().modulate.a = 1
 	elif get_parent().modulate.a == 0:
 		get_parent().modulate.a = 1
+		
+
+func check_shots_amount():
+	if _shoot_number >= GameManager.max_shots:
+		_disable()
+		_shoot_number = 0
+		finish = true
+		await get_tree().create_timer(1).timeout
+		_disable()
+		GameManager._lost_player_list.append(self)
 
 
 func is_moving() -> bool:
