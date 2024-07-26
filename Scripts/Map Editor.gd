@@ -226,6 +226,7 @@ func _save_button_pressed():
 
 func _load_button_pressed():
 	print("Loaded")
+	_clear_all()
 	load_tilemap("res://save_game.dat",tilemap)
 	load_tilemap("res://save_game_water.dat", tilemap_water)
 	load_objects("res://save_game_items.dat")
@@ -259,6 +260,9 @@ func _on_water_button_pressed():
 
 
 func _on_clear_button_pressed():
+	_clear_all()
+
+func _clear_all():
 	for x in range(tilemap.get_used_rect().position.x, tilemap.get_used_rect().size.x):
 		for y in range(tilemap.get_used_rect().position.y, tilemap.get_used_rect().size.y):
 			tilemap.set_cell(0, Vector2i(x, y), -1)
