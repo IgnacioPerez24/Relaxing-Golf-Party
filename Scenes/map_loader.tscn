@@ -20,6 +20,9 @@ z_index = -5
 [node name="World Water" parent="." instance=ExtResource("2_1xlf0")]
 z_index = -4
 
+[node name="World Sand" parent="." instance=ExtResource("2_1xlf0")]
+z_index = -4
+
 [node name="Water" parent="." instance=ExtResource("3_2otb6")]
 position = Vector2(-4, -1)
 metadata/terrain_autotiler = {

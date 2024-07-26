@@ -1,13 +1,16 @@
 extends Node2D
 @onready var tilemap = $World
 @onready var tilemap_water = $"World Water"
+@onready var tilemap_sand = $"World Sand"
 @onready var objects = $Objects
+
 
 
 func _ready():
 	print("Loaded")
 	load_tilemap("res://save_game.dat",tilemap)
 	load_tilemap("res://save_game_water.dat", tilemap_water)
+	load_tilemap("res://save_game_sand.dat", tilemap_sand)
 	load_objects("res://save_game_items.dat")
 
 func load_tilemap(path:String, tile_map:TileMap) -> void:

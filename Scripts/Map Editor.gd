@@ -5,8 +5,10 @@ enum TileMode {land, sand, water}
 
 var autotiler
 var autotiler_water
+var autotiler_sand
 var terrain_tiles =  []
 var terrain_water_tiles = []
+var terrain_sand_tiles = []
 var previous_tile_position
 var previous_cell
 var can_place_item : = true
@@ -28,14 +30,18 @@ var _selected_object
 
 @onready var tilemap = $World
 @onready var tilemap_water = $"World Water"
+@onready var tilemap_sand = $"World Sand"
 
 
 
 func _ready():
 	autotiler = Autotiler.new(tilemap)
 	autotiler_water = Autotiler.new(tilemap_water)
+	autotiler_sand = Autotiler.new(tilemap_sand)
 	autotiler.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
 	autotiler_water.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
+	autotiler_sand.maximum_update_size= Autotiler.UPDATE_SIZE_NO_LIMIT
+	
 	
 
 func _process(delta):
@@ -84,21 +90,32 @@ func place_tiles(numero_de_terreno : int): # 3 es Land 4 es Water 5 es Sand
 	if numero_de_terreno == 4:
 		if previous_tile_position != tile_mouse_pos:
 			terrain_water_tiles.append(tile_mouse_pos)
-			autotiler_water.set_cells_terrain_connect(0, terrain_water_tiles, 0, numero_de_terreno)
+			autotiler_water.set_cells_terrain_connect(2, terrain_water_tiles, 0, numero_de_terreno)
 			if !audio.playing:
 				audio.playing = true
 			autotiler_water.update_terrains_data()
 			
 			previous_tile_position = tile_mouse_pos
 	
-	elif previous_tile_position != tile_mouse_pos:
-		terrain_tiles.append(tile_mouse_pos)
-		autotiler.set_cells_terrain_connect(0, terrain_tiles, 0, numero_de_terreno)
-		if !audio.playing:
-			audio.playing = true
-		autotiler.update_terrains_data()
-		
-		previous_tile_position = tile_mouse_pos
+	elif numero_de_terreno == 3:
+		if previous_tile_position != tile_mouse_pos:
+			terrain_tiles.append(tile_mouse_pos)
+			autotiler.set_cells_terrain_connect(0, terrain_tiles, 0, numero_de_terreno)
+			if !audio.playing:
+				audio.playing = true
+			autotiler.update_terrains_data()
+			
+			previous_tile_position = tile_mouse_pos
+	
+	elif numero_de_terreno == 5:
+		if previous_tile_position != tile_mouse_pos:
+			terrain_sand_tiles.append(tile_mouse_pos)
+			autotiler_sand.set_cells_terrain_connect(3, terrain_sand_tiles, 0, numero_de_terreno)
+			if !audio.playing:
+				audio.playing = true
+			autotiler_sand.update_terrains_data()
+			
+			previous_tile_position = tile_mouse_pos
 
 func place_other_tiles(floorToLoad):
 	var mouse_pos = tilemap.get_global_mouse_position()
@@ -221,6 +238,7 @@ func _save_button_pressed():
 	print("Saved")
 	save_tilemap("res://save_game.dat", tilemap)
 	save_tilemap("res://save_game_water.dat", tilemap_water)
+	save_tilemap("res://save_game_sand.dat", tilemap_sand)
 	save_item("res://save_game_items.dat", objects)
 
 
@@ -229,6 +247,7 @@ func _load_button_pressed():
 	_clear_all()
 	load_tilemap("res://save_game.dat",tilemap)
 	load_tilemap("res://save_game_water.dat", tilemap_water)
+	load_tilemap("res://save_game_sand.dat", tilemap_sand)
 	load_objects("res://save_game_items.dat")
 
 
@@ -282,5 +301,6 @@ func _clear_all():
 func _on_play_map_button_pressed():
 	save_tilemap("res://save_game.dat", tilemap)
 	save_tilemap("res://save_game_water.dat", tilemap_water)
+	save_tilemap("res://save_game_sand.dat", tilemap_sand)
 	save_item("res://save_game_items.dat", objects)
 	get_tree().change_scene_to_file("res://Scenes/map_loader.tscn")
