@@ -277,3 +277,10 @@ func _clear_all():
 	terrain_tiles.clear()
 	terrain_water_tiles.clear()
 	print("All tiles and objects have been cleared.")
+
+
+func _on_play_map_button_pressed():
+	save_tilemap("res://save_game.dat", tilemap)
+	save_tilemap("res://save_game_water.dat", tilemap_water)
+	save_item("res://save_game_items.dat", objects)
+	get_tree().change_scene_to_file("res://Scenes/map_loader.tscn")

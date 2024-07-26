@@ -44,7 +44,7 @@
 [ext_resource type="PackedScene" uid="uid://c2ndi6uh8okom" path="res://Scenes/players_position.tscn" id="41_nckks"]
 
 [sub_resource type="Theme" id="Theme_riqi5"]
-Button/colors/font_color = Color(0.570116, 0.981924, 0.735713, 1)
+Button/colors/font_color = Color(1, 1, 1, 1)
 Button/font_sizes/font_size = 24
 
 [node name="Map Editor" type="Node2D"]
@@ -109,7 +109,7 @@ theme_override_constants/margin_right = 25
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 170
+theme_override_constants/separation = 110
 
 [node name="Load Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
@@ -124,6 +124,11 @@ script = ExtResource("7_xm51i")
 [node name="Clear Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
 text = "CLEAR MAP"
+script = ExtResource("7_xm51i")
+
+[node name="Play Map Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "PLAY MAP"
 script = ExtResource("7_xm51i")
 
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer"]
@@ -521,6 +526,9 @@ packed_scene = ExtResource("41_nckks")
 [connection signal="mouse_exited" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Clear Button" to="Gui controller" method="_on_save_button_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Clear Button" to="." method="_save_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Clear Button" to="." method="_on_clear_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Play Map Button" to="Gui controller" method="_on_save_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Play Map Button" to="Gui controller" method="_on_save_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Play Map Button" to="." method="_on_play_map_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Gui controller" method="_on_flag_button_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Gui controller" method="_on_flag_button_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Gui controller" method="_on_flag_button_pressed"]
