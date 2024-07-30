@@ -222,7 +222,6 @@ Player_4_Shoot={
 [physics]
 
 common/physics_ticks_per_second=1000
-common/max_physics_steps_per_frame=24
 2d/physics_engine="Box2D"
 
 [rendering]

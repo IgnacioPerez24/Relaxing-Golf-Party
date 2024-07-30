@@ -38,7 +38,7 @@ metadata/terrain_autotiler = {
 script = ExtResource("4_ii6v6")
 
 [node name="Main Camera" parent="." instance=ExtResource("5_yn5sx")]
-zoom = Vector2(3.3, 3.3)
+zoom = Vector2(5.555, 5.555)
 
 [node name="ObjectSelectionMenu" parent="." instance=ExtResource("6_pah4j")]
 visible = false

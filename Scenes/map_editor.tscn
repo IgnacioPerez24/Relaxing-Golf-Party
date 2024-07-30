@@ -56,7 +56,7 @@ script = ExtResource("23_cng6j")
 [node name="Objects" type="Node2D" parent="."]
 
 [node name="Main Camera" parent="." instance=ExtResource("3_ofe8e")]
-zoom = Vector2(3.3, 3.3)
+zoom = Vector2(5.555, 5.555)
 
 [node name="World" parent="." instance=ExtResource("2_vofxv")]
 z_index = -5

@@ -290,11 +290,16 @@ func _clear_all():
 		for y in range(tilemap_water.get_used_rect().position.y, tilemap_water.get_used_rect().size.y):
 			tilemap_water.set_cell(0, Vector2i(x, y), -1)
 	
+	for x in range(tilemap_sand.get_used_rect().position.x, tilemap_sand.get_used_rect().size.x):
+		for y in range(tilemap_sand.get_used_rect().position.y, tilemap_sand.get_used_rect().size.y):
+			tilemap_sand.set_cell(0, Vector2i(x, y), -1)
+	
 	for obj in objects.get_children():
 		obj.queue_free()
 	
 	terrain_tiles.clear()
 	terrain_water_tiles.clear()
+	terrain_sand_tiles.clear()
 	print("All tiles and objects have been cleared.")
 
 

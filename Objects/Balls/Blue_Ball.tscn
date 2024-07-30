@@ -15,7 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://pvp2k25cugj" path="res://Sounds/Golf kick 2.mp3" id="13_r10wd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fx84q"]
-friction = 0.15
+friction = 0.1
 bounce = 1.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_agdae"]
@@ -226,7 +226,7 @@ radius = 2.0
 
 [node name="Blue_Ball" type="RigidBody2D" groups=["Player_Ball"]]
 z_index = 1
-mass = 0.75
+mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_fx84q")
 gravity_scale = 0.0
 max_contacts_reported = 1

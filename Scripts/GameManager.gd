@@ -78,16 +78,23 @@ func _change_player():
 	if not _round_ended():
 		_player_index_current = (_player_index_current + 1) % _player_list.size()
 		_actual_player = _player_list[_player_index_current]
+		var attempts = 0
+		while _actual_player in _finished_player_list and attempts < _player_list.size():
+			_player_index_current = (_player_index_current + 1) % _player_list.size()
+			_actual_player = _player_list[_player_index_current]
+			attempts += 1
 		
-		# hacer logica de chequear si el jugador esta en una lista de jugadores que terminaron
-		#
-		#
-		
+		if attempts >= _player_list.size():
+			print("Todos los jugadores han terminado, terminando la ronda")
+			_round_end()
+			return
+
 		_actual_player._player_activated_animation()
 		_activate_actual_player()
 	else:
 		print("Round Ended")
 		_round_end()
+
 
 func _initialize_game():
 	_change_phase(GamePhaseEnum.Game)
