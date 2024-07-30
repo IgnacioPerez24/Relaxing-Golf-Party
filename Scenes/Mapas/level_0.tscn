@@ -53,5 +53,3 @@ position = Vector2(-56, -40)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_amfmx")
-
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

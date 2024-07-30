@@ -141,6 +141,8 @@ func ball_aiming():
 	play_sound(GOLF_STRETCH)
 
 func _on_body_entered(body):
+	
+	print(name + " collided with " + body.name)
 	if body is Ball and has_sticky_item:
 		_create_pin_joint(body)
 		pin_joined_body = body
