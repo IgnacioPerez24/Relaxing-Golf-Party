@@ -516,6 +516,22 @@ expand_icon = true
 script = ExtResource("7_xm51i")
 packed_scene = ExtResource("41_nckks")
 
+[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_top = 94.0
+offset_right = 72.0
+offset_bottom = 133.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/PanelContainer4"]
+layout_mode = 2
+placeholder_text = "Insert map name"
+
 [connection signal="is_on_button" from="Gui controller" to="." method="_on_node_is_on_button"]
 [connection signal="not_on_button" from="Gui controller" to="." method="_on_node_not_on_button"]
 [connection signal="packed_scene_changed" from="Gui controller" to="." method="_on_gui_controller_packed_scene_changed"]
@@ -586,3 +602,5 @@ packed_scene = ExtResource("41_nckks")
 [connection signal="mouse_entered" from="CanvasLayer/PanelContainer3/GridContainer/Player Button" to="Gui controller" method="_on_water_button_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/PanelContainer3/GridContainer/Player Button" to="Gui controller" method="_on_water_button_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Player Button" to="Gui controller" method="_on_player_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer4/TextEdit" to="Gui controller" method="_on_text_edit_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer4/TextEdit" to="Gui controller" method="_on_text_edit_mouse_exited"]

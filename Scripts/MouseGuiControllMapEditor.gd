@@ -160,6 +160,13 @@ func _on_water_button_mouse_exited():
 	not_on_button.emit()
 
 
+func _on_text_edit_mouse_entered():
+	is_on_button.emit()
+	
+
+func _on_text_edit_mouse_exited():
+	not_on_button.emit()
+
 func _on_flag_button_pressed():
 	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Flag Button"
 	if button is AnimatedButton:
@@ -250,3 +257,6 @@ func _on_player_button_pressed():
 	if button is AnimatedButton:
 		selected_button_packed_scene = button.packed_scene
 		packed_scene_changed.emit()
+
+
+

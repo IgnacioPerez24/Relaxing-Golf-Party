@@ -13,6 +13,8 @@ var previous_tile_position
 var previous_cell
 var can_place_item : = true
 
+var _actual_map_name
+
 var _is_mouse_down = false
 var _is_right_mouse_down = false
 var _is_touch_down = false
@@ -42,7 +44,9 @@ func _ready():
 	autotiler_water.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
 	autotiler_sand.maximum_update_size= Autotiler.UPDATE_SIZE_NO_LIMIT
 	
-	
+	var maps_path = "res://Maps/"
+	var map_names = get_map_names_from_golf_files(maps_path)
+	print("Map names found: ", map_names)
 
 func _process(delta):
 	if _is_mouse_down and can_place_item:
@@ -234,21 +238,52 @@ static func string_to_vector2(string := "") -> Vector2:
 
 	return Vector2.ZERO
 
+
+func save_map_name_to_json(path: String) -> void:
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	var data = {"actual_map_name": _actual_map_name}
+	file.store_string(JSON.stringify(data))
+	file.close()
+	print("Map name saved as JSON at path " + path)
+
+
+func get_map_names_from_golf_files(path: String) -> Array:
+	var map_names = []
+	var dir = DirAccess.open(path)
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			if file_name.ends_with("_map.golf"):
+				var map_name = file_name.substr(0, file_name.find("_map.golf"))
+				if not map_name in map_names:
+					map_names.append(map_name)
+			file_name = dir.get_next()
+		dir.list_dir_end()
+	return map_names
+
+
+
 func _save_button_pressed():
 	print("Saved")
-	save_tilemap("res://Maps/save_game.golf", tilemap)
-	save_tilemap("res://Maps/save_game_water.golf", tilemap_water)
-	save_tilemap("res://Maps/save_game_sand.golf", tilemap_sand)
-	save_item("res://Maps/save_game_items.golf", objects)
+	_actual_map_name = $CanvasLayer/PanelContainer4/TextEdit.text
+	GameManager.actual_map_name = _actual_map_name
+	print(_actual_map_name)
+	save_tilemap("res://Maps/"+_actual_map_name+ "_map.golf", tilemap)
+	save_tilemap("res://Maps/"+_actual_map_name+ "_water.golf", tilemap_water)
+	save_tilemap("res://Maps/"+_actual_map_name+ "_sand.golf", tilemap_sand)
+	save_item("res://Maps/"+_actual_map_name+ "_items.golf", objects)
+	save_map_name_to_json("res://Maps/"+_actual_map_name+"_name.json")
+	
 
 
 func _load_button_pressed():
 	print("Loaded")
 	_clear_all()
-	load_tilemap("res://Maps/save_game.golf",tilemap)
-	load_tilemap("res://Maps/save_game_water.golf", tilemap_water)
-	load_tilemap("res://Maps/save_game_sand.golf", tilemap_sand)
-	load_objects("res://Maps/save_game_items.golf")
+	load_tilemap("res://Maps/"+_actual_map_name+ "_map.golf",tilemap)
+	load_tilemap("res://Maps/"+_actual_map_name+ "_water.golf", tilemap_water)
+	load_tilemap("res://Maps/"+_actual_map_name+ "_sand.golf", tilemap_sand)
+	load_objects("res://Maps/"+_actual_map_name+ "_items.golf")
 
 
 func _on_node_is_on_button():
@@ -303,8 +338,9 @@ func _clear_all():
 	print("All tiles and objects have been cleared.")
 
 func _on_play_map_button_pressed():
-	save_tilemap("res://Maps/save_game.golf", tilemap)
-	save_tilemap("res://Maps/save_game_water.golf", tilemap_water)
-	save_tilemap("res://Maps/save_game_sand.golf", tilemap_sand)
-	save_item("res://Maps/save_game_items.golf", objects)
+	save_tilemap("res://Maps/"+_actual_map_name+ "_map.golf", tilemap)
+	save_tilemap("res://Maps/"+_actual_map_name+ "_water.golf", tilemap_water)
+	save_tilemap("res://Maps/"+_actual_map_name+ "_sand.golf", tilemap_sand)
+	save_item("res://Maps/"+_actual_map_name+ "_items.golf", objects)
+	save_map_name_to_json("res://Maps/"+_actual_map_name+"_name.json")
 	get_tree().change_scene_to_file("res://Scenes/map_loader.tscn")
