@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=43 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://7opgqja03hld" path="res://Scenes/Main Camera.tscn" id="3_ofe8e"]
 [ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="4_g1562"]
 [ext_resource type="Script" path="res://Scripts/grid drawer.gd" id="5_tuufg"]
-[ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="6_ynwhn"]
 [ext_resource type="Texture2D" uid="uid://dkcxm5vqulaqs" path="res://Sprites/Items Image/flag.png" id="7_soy6w"]
 [ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="7_xm51i"]
 [ext_resource type="Texture2D" uid="uid://dxssfthjwkm0p" path="res://Sprites/Items Image/Chew.png" id="8_74tws"]
@@ -87,9 +86,6 @@ pitch_scale = 1.6
 position = Vector2(-400, -400)
 script = ExtResource("5_tuufg")
 grid_color = Color(0, 0.458824, 0.2, 0.258824)
-
-[node name="Pause" parent="." instance=ExtResource("6_ynwhn")]
-visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -532,6 +528,22 @@ size_flags_vertical = 3
 layout_mode = 2
 placeholder_text = "Insert map name"
 
+[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 249.0
+offset_top = 92.0
+offset_right = 483.0
+offset_bottom = 134.0
+grow_horizontal = 2
+
+[node name="OptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer5"]
+layout_mode = 2
+item_count = 1
+popup/item_0/text = "Select Map"
+popup/item_0/id = 0
+
 [connection signal="is_on_button" from="Gui controller" to="." method="_on_node_is_on_button"]
 [connection signal="not_on_button" from="Gui controller" to="." method="_on_node_not_on_button"]
 [connection signal="packed_scene_changed" from="Gui controller" to="." method="_on_gui_controller_packed_scene_changed"]
@@ -604,3 +616,8 @@ placeholder_text = "Insert map name"
 [connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Player Button" to="Gui controller" method="_on_player_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/PanelContainer4/TextEdit" to="Gui controller" method="_on_text_edit_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/PanelContainer4/TextEdit" to="Gui controller" method="_on_text_edit_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer5" to="Gui controller" method="_on_panel_container_5_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer5" to="Gui controller" method="_on_panel_container_5_mouse_exited"]
+[connection signal="item_selected" from="CanvasLayer/PanelContainer5/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer5/OptionButton" to="Gui controller" method="_on_option_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer5/OptionButton" to="Gui controller" method="_on_option_button_mouse_exited"]

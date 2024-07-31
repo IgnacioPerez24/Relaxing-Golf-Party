@@ -12,10 +12,10 @@ extends Node2D
 
 func _ready():
 	print("Loaded")
-	load_tilemap("res://Maps/"+ GameManager.actual_map_name + "_map.golf",tilemap)
-	load_tilemap("res://Maps/"+ GameManager.actual_map_name + "_water.golf", tilemap_water)
-	load_tilemap("res://Maps/"+ GameManager.actual_map_name + "_sand.golf", tilemap_sand)
-	load_objects("res://Maps/"+ GameManager.actual_map_name + "_items.golf")
+	load_tilemap("user://"+ GameManager.actual_map_name + "_map.golf",tilemap)
+	load_tilemap("user://"+ GameManager.actual_map_name + "_water.golf", tilemap_water)
+	load_tilemap("user://"+ GameManager.actual_map_name + "_sand.golf", tilemap_sand)
+	load_objects("user://"+ GameManager.actual_map_name + "_items.golf")
 
 func load_tilemap(path:String, tile_map:TileMap) -> void:
 	var layer_data = JSON.parse_string(FileAccess.get_file_as_string(path))

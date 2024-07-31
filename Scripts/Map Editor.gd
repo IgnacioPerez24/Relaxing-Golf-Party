@@ -15,6 +15,8 @@ var can_place_item : = true
 
 var _actual_map_name
 
+@onready var level_selector = $CanvasLayer/PanelContainer5/OptionButton
+
 var _is_mouse_down = false
 var _is_right_mouse_down = false
 var _is_touch_down = false
@@ -44,9 +46,14 @@ func _ready():
 	autotiler_water.maximum_update_size = Autotiler.UPDATE_SIZE_NO_LIMIT
 	autotiler_sand.maximum_update_size= Autotiler.UPDATE_SIZE_NO_LIMIT
 	
-	var maps_path = "res://Maps/"
+	load_map_selector()
+
+
+func load_map_selector():
+	var maps_path = "user://"
 	var map_names = get_map_names_from_golf_files(maps_path)
-	print("Map names found: ", map_names)
+	populate_level_selector(map_names)
+
 
 func _process(delta):
 	if _is_mouse_down and can_place_item:
@@ -213,6 +220,7 @@ func load_tilemap(path:String, tile_map:TileMap) -> void:
 		var tiles = layer_data[layer]
 		tile_map.set('layer_%s/tile_data' % layer, tiles)
 
+
 func load_objects(path: String) -> void:
 	var file = FileAccess.open(path, FileAccess.READ)
 	var scene_objects = JSON.parse_string(file.get_as_text())
@@ -226,6 +234,7 @@ func load_objects(path: String) -> void:
 			instance.position = string_to_vector2(item_position)
 			objects.add_child(instance)
 	file.close()
+
 
 static func string_to_vector2(string := "") -> Vector2:
 	if string:
@@ -263,27 +272,32 @@ func get_map_names_from_golf_files(path: String) -> Array:
 	return map_names
 
 
+func populate_level_selector(map_names: Array) -> void:
+	level_selector.clear()
+	for name in map_names:
+		level_selector.add_item(name)
+
 
 func _save_button_pressed():
 	print("Saved")
 	_actual_map_name = $CanvasLayer/PanelContainer4/TextEdit.text
 	GameManager.actual_map_name = _actual_map_name
 	print(_actual_map_name)
-	save_tilemap("res://Maps/"+_actual_map_name+ "_map.golf", tilemap)
-	save_tilemap("res://Maps/"+_actual_map_name+ "_water.golf", tilemap_water)
-	save_tilemap("res://Maps/"+_actual_map_name+ "_sand.golf", tilemap_sand)
-	save_item("res://Maps/"+_actual_map_name+ "_items.golf", objects)
-	save_map_name_to_json("res://Maps/"+_actual_map_name+"_name.json")
-	
+	save_tilemap("user://"+_actual_map_name+ "_map.golf", tilemap)
+	save_tilemap("user://"+_actual_map_name+ "_water.golf", tilemap_water)
+	save_tilemap("user://"+_actual_map_name+ "_sand.golf", tilemap_sand)
+	save_item("user://"+_actual_map_name+ "_items.golf", objects)
+	save_map_name_to_json("user://"+_actual_map_name+"_name.golf")
+	load_map_selector()
 
 
 func _load_button_pressed():
 	print("Loaded")
 	_clear_all()
-	load_tilemap("res://Maps/"+_actual_map_name+ "_map.golf",tilemap)
-	load_tilemap("res://Maps/"+_actual_map_name+ "_water.golf", tilemap_water)
-	load_tilemap("res://Maps/"+_actual_map_name+ "_sand.golf", tilemap_sand)
-	load_objects("res://Maps/"+_actual_map_name+ "_items.golf")
+	load_tilemap("user://"+_actual_map_name+ "_map.golf",tilemap)
+	load_tilemap("user://"+_actual_map_name+ "_water.golf", tilemap_water)
+	load_tilemap("user://"+_actual_map_name+ "_sand.golf", tilemap_sand)
+	load_objects("user://"+_actual_map_name+ "_items.golf")
 
 
 func _on_node_is_on_button():
@@ -338,9 +352,15 @@ func _clear_all():
 	print("All tiles and objects have been cleared.")
 
 func _on_play_map_button_pressed():
-	save_tilemap("res://Maps/"+_actual_map_name+ "_map.golf", tilemap)
-	save_tilemap("res://Maps/"+_actual_map_name+ "_water.golf", tilemap_water)
-	save_tilemap("res://Maps/"+_actual_map_name+ "_sand.golf", tilemap_sand)
-	save_item("res://Maps/"+_actual_map_name+ "_items.golf", objects)
-	save_map_name_to_json("res://Maps/"+_actual_map_name+"_name.json")
-	get_tree().change_scene_to_file("res://Scenes/map_loader.tscn")
+	save_tilemap("user://"+_actual_map_name+ "_map.golf", tilemap)
+	save_tilemap("user://"+_actual_map_name+ "_water.golf", tilemap_water)
+	save_tilemap("user://"+_actual_map_name+ "_sand.golf", tilemap_sand)
+	save_item("user://"+_actual_map_name+ "_items.golf", objects)
+	GameManager.actual_map_name = _actual_map_name
+	get_tree().change_scene_to_file("user://Scenes/map_loader.tscn")
+
+
+func _on_option_button_item_selected(index):
+	_actual_map_name = level_selector.get_item_text(index)
+	GameManager.actual_map_name = _actual_map_name
+	print(_actual_map_name)
