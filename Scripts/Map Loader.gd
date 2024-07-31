@@ -8,10 +8,10 @@ extends Node2D
 
 func _ready():
 	print("Loaded")
-	load_tilemap("res://save_game.dat",tilemap)
-	load_tilemap("res://save_game_water.dat", tilemap_water)
-	load_tilemap("res://save_game_sand.dat", tilemap_sand)
-	load_objects("res://save_game_items.dat")
+	load_tilemap("res://Maps/save_game.golf",tilemap)
+	load_tilemap("res://Maps/save_game_water.golf", tilemap_water)
+	load_tilemap("res://Maps/save_game_sand.golf", tilemap_sand)
+	load_objects("res://Maps/save_game_items.golf")
 
 func load_tilemap(path:String, tile_map:TileMap) -> void:
 	var layer_data = JSON.parse_string(FileAccess.get_file_as_string(path))

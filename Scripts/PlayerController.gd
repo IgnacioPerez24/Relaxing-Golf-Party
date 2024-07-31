@@ -8,7 +8,6 @@ enum color {None, Red, Blue, Green, Purple}
 enum ShotType {Normal, Circular, Zigzag}
 
 # Variables Onready y Export 
-@onready var item_placer = $"Item Placer"
 @export var _available : bool = false
 @export var _player_color : color = color.None
 @export var _shot_type : ShotType = ShotType.Normal
@@ -154,7 +153,7 @@ func _input(event):
 
 #region Funciones de Dibujado
 func _draw():
-	if _available or item_placer._is_enabled:
+	if _available:
 		if _mouse_position != null and _ball != null and _ball._is_enabled:
 			var start_point = _ball.position
 			var end_point = _mouse_position

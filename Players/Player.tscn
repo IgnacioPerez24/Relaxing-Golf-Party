@@ -1,8 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://nlk2ey7x2h3k"]
+[gd_scene load_steps=3 format=3 uid="uid://nlk2ey7x2h3k"]
 
 [ext_resource type="Script" path="res://Scripts/PlayerController.gd" id="1_8dn6q"]
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="2_r2ey4"]
-[ext_resource type="PackedScene" uid="uid://dcgnciagg2t7r" path="res://Objects/Item Placer.tscn" id="3_6jdv1"]
 
 [node name="Player" type="Node2D"]
 script = ExtResource("1_8dn6q")
@@ -12,6 +11,3 @@ modulate = Color(1, 1, 1, 0.243137)
 z_index = -1
 texture_filter = 1
 texture = ExtResource("2_r2ey4")
-
-[node name="Item Placer" parent="." instance=ExtResource("3_6jdv1")]
-visible = false

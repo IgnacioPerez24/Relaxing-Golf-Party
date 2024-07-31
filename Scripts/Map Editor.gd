@@ -236,19 +236,19 @@ static func string_to_vector2(string := "") -> Vector2:
 
 func _save_button_pressed():
 	print("Saved")
-	save_tilemap("res://save_game.dat", tilemap)
-	save_tilemap("res://save_game_water.dat", tilemap_water)
-	save_tilemap("res://save_game_sand.dat", tilemap_sand)
-	save_item("res://save_game_items.dat", objects)
+	save_tilemap("res://Maps/save_game.golf", tilemap)
+	save_tilemap("res://Maps/save_game_water.golf", tilemap_water)
+	save_tilemap("res://Maps/save_game_sand.golf", tilemap_sand)
+	save_item("res://Maps/save_game_items.golf", objects)
 
 
 func _load_button_pressed():
 	print("Loaded")
 	_clear_all()
-	load_tilemap("res://save_game.dat",tilemap)
-	load_tilemap("res://save_game_water.dat", tilemap_water)
-	load_tilemap("res://save_game_sand.dat", tilemap_sand)
-	load_objects("res://save_game_items.dat")
+	load_tilemap("res://Maps/save_game.golf",tilemap)
+	load_tilemap("res://Maps/save_game_water.golf", tilemap_water)
+	load_tilemap("res://Maps/save_game_sand.golf", tilemap_sand)
+	load_objects("res://Maps/save_game_items.golf")
 
 
 func _on_node_is_on_button():
@@ -302,10 +302,9 @@ func _clear_all():
 	terrain_sand_tiles.clear()
 	print("All tiles and objects have been cleared.")
 
-
 func _on_play_map_button_pressed():
-	save_tilemap("res://save_game.dat", tilemap)
-	save_tilemap("res://save_game_water.dat", tilemap_water)
-	save_tilemap("res://save_game_sand.dat", tilemap_sand)
-	save_item("res://save_game_items.dat", objects)
+	save_tilemap("res://Maps/save_game.golf", tilemap)
+	save_tilemap("res://Maps/save_game_water.golf", tilemap_water)
+	save_tilemap("res://Maps/save_game_sand.golf", tilemap_sand)
+	save_item("res://Maps/save_game_items.golf", objects)
 	get_tree().change_scene_to_file("res://Scenes/map_loader.tscn")
