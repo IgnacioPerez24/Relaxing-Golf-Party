@@ -357,7 +357,7 @@ func _on_play_map_button_pressed():
 	save_tilemap("user://"+_actual_map_name+ "_sand.golf", tilemap_sand)
 	save_item("user://"+_actual_map_name+ "_items.golf", objects)
 	GameManager.actual_map_name = _actual_map_name
-	get_tree().change_scene_to_file("user://Scenes/map_loader.tscn")
+	get_tree().change_scene_to_file("res://Scenes/map_loader.tscn")
 
 
 func _on_option_button_item_selected(index):
