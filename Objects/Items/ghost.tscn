@@ -1,0 +1,111 @@
+[gd_scene load_steps=21 format=3 uid="uid://c6w7w0drxw8lp"]
+
+[ext_resource type="Script" path="res://Scripts/Ghost.gd" id="1_id5la"]
+[ext_resource type="Texture2D" uid="uid://c3b4qg5p2efag" path="res://Sprites/Items/Ghost/Ghost1.png" id="2_mwd26"]
+[ext_resource type="Texture2D" uid="uid://be3bkypmtdbii" path="res://Sprites/Items/Ghost/Ghost2.png" id="3_u3wml"]
+[ext_resource type="Texture2D" uid="uid://tt4vf1tt1e4o" path="res://Sprites/Items/Ghost/Ghost3.png" id="4_xw3dc"]
+[ext_resource type="Texture2D" uid="uid://jrlnmc1hkxsw" path="res://Sprites/Items/Ghost/Ghost4.png" id="5_wcgmm"]
+[ext_resource type="Texture2D" uid="uid://c475e8gjfugl7" path="res://Sprites/Items/Ghost/Ghost5.png" id="6_cmonf"]
+[ext_resource type="Texture2D" uid="uid://sgs0olbthbgy" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed1.png" id="7_lq1ps"]
+[ext_resource type="Texture2D" uid="uid://xyq1wwrcmrgi" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed2.png" id="8_x8gqf"]
+[ext_resource type="Texture2D" uid="uid://cdssrvvkjoyhp" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed3.png" id="9_21fji"]
+[ext_resource type="Texture2D" uid="uid://l7a1d1huxai0" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed4.png" id="10_o3wdw"]
+[ext_resource type="Texture2D" uid="uid://c4cf3uv7ggqe3" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed5.png" id="11_rjs5r"]
+[ext_resource type="Texture2D" uid="uid://b37tw1nhlik22" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed6.png" id="12_4e2rh"]
+[ext_resource type="Texture2D" uid="uid://33trxboinv5q" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed7.png" id="13_r3g7j"]
+[ext_resource type="Texture2D" uid="uid://cd6tf14g4f8wv" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed8.png" id="14_n3xcg"]
+[ext_resource type="Texture2D" uid="uid://djj647abyfmk6" path="res://Sprites/Items/Ghost/Grabbed/Ghost_Grabbed9.png" id="15_famp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xbhj"]
+size = Vector2(11, 12)
+
+[sub_resource type="Animation" id="Animation_gfe4q"]
+resource_name = "Idle"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_mwd26"), ExtResource("3_u3wml"), ExtResource("4_xw3dc"), ExtResource("5_wcgmm"), ExtResource("6_cmonf")]
+}
+
+[sub_resource type="Animation" id="Animation_1i3n5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_mwd26")]
+}
+
+[sub_resource type="Animation" id="Animation_v2u87"]
+resource_name = "Grabbed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_lq1ps"), ExtResource("8_x8gqf"), ExtResource("9_21fji"), ExtResource("10_o3wdw"), ExtResource("11_rjs5r"), ExtResource("12_4e2rh"), ExtResource("13_r3g7j"), ExtResource("14_n3xcg"), ExtResource("15_famp3")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"disable"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f7mux"]
+_data = {
+"Grabbed": SubResource("Animation_v2u87"),
+"Idle": SubResource("Animation_gfe4q"),
+"RESET": SubResource("Animation_1i3n5")
+}
+
+[node name="Ghost" type="Node2D"]
+script = ExtResource("1_id5la")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_0xbhj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -1)
+texture = ExtResource("2_mwd26")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_f7mux")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

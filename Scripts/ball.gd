@@ -40,6 +40,7 @@ func _ready():
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	starting_position = position
 	mass = _original_mass
+	
 
 func _process(delta):
 	
@@ -119,6 +120,7 @@ func _enable():
 	physics_material_override = default_physics_material
 	player._shot_type = Player.ShotType.Normal
 	pin_joined_body = null
+	ghost_disable()
 	await get_tree().create_timer(2).timeout
 	trail.visible = true
 
@@ -291,3 +293,19 @@ func water_enable():
 	lock_rotation = false
 	await get_tree().create_timer(2).timeout
 	trail.visible = true
+
+
+func ghost_enable():
+	set_collision_layer_value(1,false)
+	set_collision_layer_value(6,true)
+	set_collision_mask_value(1,false)
+	set_collision_mask_value(6,true)
+	$AnimatedSprite2D.modulate.a = 0.5
+
+
+func ghost_disable():
+	set_collision_layer_value(1,true)
+	set_collision_layer_value(6,false)
+	set_collision_mask_value(1,true)
+	set_collision_mask_value(6,false)
+	$AnimatedSprite2D.modulate.a = 1
