@@ -51,10 +51,15 @@ scale = Vector2(0.183268, 0.183268)
 [node name="WinnerScene" parent="." instance=ExtResource("7_6x3ee")]
 visible = false
 z_index = 80
-offset_left = -107.0
-offset_top = -133.0
-offset_right = -107.0
-offset_bottom = -133.0
-scale = Vector2(0.129013, 0.129013)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+offset_left = -81.0
+offset_top = -43.0
+offset_right = -81.0
+offset_bottom = -43.0
+grow_vertical = 0
+scale = Vector2(0.0906123, 0.0906123)
 
 [node name="Pause" parent="." instance=ExtResource("8_3f16h")]

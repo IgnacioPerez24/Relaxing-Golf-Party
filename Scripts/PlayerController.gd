@@ -119,17 +119,16 @@ func _input(event):
 	if _available:  # Solo procesa el input del mouse y táctil si no se usa el joystick
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed(controller_strings[4]):
 			
-			if not test_item_place:
-				await get_tree().create_timer(0.1).timeout
-				var BoxInstance = _item_selected.instantiate()
-				BoxInstance.position = get_global_mouse_position()
-				var instanceAnimation = _item_instancer_animation.instantiate()
-				instanceAnimation.position = BoxInstance.position
-				get_tree().get_root().add_child(BoxInstance)
-				get_tree().get_root().add_child(instanceAnimation)
-				GameManager._item_placed()
-				GameManager.SceneItems.append(BoxInstance)
-				GameManager._change_player()
+			await get_tree().create_timer(0.1).timeout
+			var BoxInstance = _item_selected.instantiate()
+			BoxInstance.position = get_global_mouse_position()
+			var instanceAnimation = _item_instancer_animation.instantiate()
+			instanceAnimation.position = BoxInstance.position
+			get_tree().get_root().add_child(BoxInstance)
+			get_tree().get_root().add_child(instanceAnimation)
+			GameManager._item_placed()
+			GameManager.SceneItems.append(BoxInstance)
+			GameManager._change_player()
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
 			if event.button_index == MOUSE_BUTTON_LEFT:

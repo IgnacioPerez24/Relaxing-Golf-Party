@@ -41,6 +41,7 @@ position = Vector2(-31, -45)
 
 [node name="WinnerScene" parent="." instance=ExtResource("5_raeto")]
 visible = false
+z_index = 115
 offset_left = -108.0
 offset_top = -116.0
 offset_right = -108.0
@@ -66,3 +67,5 @@ position = Vector2(-111.5, -40.5)
 position = Vector2(8, -40)
 
 [node name="Pause" parent="." instance=ExtResource("8_0xko8")]
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

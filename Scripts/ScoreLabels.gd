@@ -25,7 +25,7 @@ func _process(delta):
 	if PlayerWithScores != null:
 		text =str(PlayerWithScores.score)
 	else:
-		text = ""
+		_initialize_label()
 	
 	if PlayerWithScores != null:
 		

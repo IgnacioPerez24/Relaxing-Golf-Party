@@ -1,9 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://dxp7btra8304s"]
+[gd_scene load_steps=10 format=3 uid="uid://dxp7btra8304s"]
 
 [ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_8iudf"]
+[ext_resource type="Script" path="res://Scripts/PlayerSelectorMenu.gd" id="1_sjea1"]
 [ext_resource type="FontFile" uid="uid://dxqfyry32nvxd" path="res://Fonts/8-bit-hud-5px.ttf" id="2_4vwan"]
 [ext_resource type="Script" path="res://Scripts/PlayerSelectorbutton.gd" id="3_oaby6"]
 [ext_resource type="Script" path="res://Scripts/maxScore.gd" id="4_e1fu7"]
+[ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="6_74dgy"]
 
 [sub_resource type="Gradient" id="Gradient_g8ukb"]
 offsets = PackedFloat32Array(0, 0.204819)
@@ -31,6 +33,7 @@ theme_override_constants/margin_left = 120
 theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 80
+script = ExtResource("1_sjea1")
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect4" type="TextureRect" parent="."]
@@ -169,9 +172,51 @@ text = "1000"
 script = ExtResource("4_e1fu7")
 num = 1000
 
+[node name="PanelContainer" type="PanelContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0.513726)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -104.0
+offset_right = 353.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="New map" type="Button" parent="PanelContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "Create New Map"
+script = ExtResource("6_74dgy")
+
+[node name="PanelContainer2" type="PanelContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0.513726)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -104.0
+offset_right = -15.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Random Map" type="Button" parent="PanelContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4vwan")
+text = "Select Random Map"
+script = ExtResource("6_74dgy")
+
 [connection signal="pressed" from="Pause Menu/Button" to="Pause Menu/Button" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button2" to="Pause Menu/Button2" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button3" to="Pause Menu/Button3" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button4" to="Pause Menu/Button4" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button5" to="Pause Menu/Button5" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button6" to="Pause Menu/Button6" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/New map" to="MarginContainer" method="_on_new_map_pressed"]
+[connection signal="button_down" from="PanelContainer2/Random Map" to="MarginContainer" method="_on_random_map_button_down"]

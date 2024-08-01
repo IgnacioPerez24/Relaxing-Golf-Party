@@ -76,6 +76,9 @@ func _process(delta):
 					remove_tile(4)
 				TileMode.sand:
 					remove_tile(5)
+	
+	if $CanvasLayer/PanelContainer4/TextEdit.text == "":
+		pass
 
 func _input(event):
 	if event is InputEventMouseButton:
@@ -294,6 +297,7 @@ func _save_button_pressed():
 func _load_button_pressed():
 	print("Loaded")
 	_clear_all()
+	GameManager.actual_map_name = _actual_map_name
 	load_tilemap("user://"+_actual_map_name+ "_map.golf",tilemap)
 	load_tilemap("user://"+_actual_map_name+ "_water.golf", tilemap_water)
 	load_tilemap("user://"+_actual_map_name+ "_sand.golf", tilemap_sand)
@@ -364,3 +368,8 @@ func _on_option_button_item_selected(index):
 	_actual_map_name = level_selector.get_item_text(index)
 	GameManager.actual_map_name = _actual_map_name
 	print(_actual_map_name)
+
+
+func _on_option_button_item_focused(index):
+	_actual_map_name = level_selector.get_item_text(index)
+	GameManager.actual_map_name = _actual_map_name
