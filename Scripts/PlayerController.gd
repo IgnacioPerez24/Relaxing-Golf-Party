@@ -251,7 +251,8 @@ func _apply_shot(_item_to_shot):
 			
 			_item_to_shot._shoot_number += 1
 			await get_tree().create_timer(1).timeout
-			GameManager._change_player()
+			if self == GameManager._actual_player:
+				GameManager._change_player()
 
 func _apply_circular_shot(force, target_position, _item_to_shot):
 	if _item_to_shot == null:

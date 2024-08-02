@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://bmkoc0b6hil4"]
+[gd_scene load_steps=11 format=3 uid="uid://bmkoc0b6hil4"]
 
 [ext_resource type="Script" path="res://addons/pause-manager/examples/scripts/example_pause_menu_scene.gd" id="1_abeb3"]
 [ext_resource type="PackedScene" uid="uid://cd5tolsiqaeo7" path="res://addons/pause-manager/prefabs/pause_manager.tscn" id="2_ljytk"]
 [ext_resource type="FontFile" uid="uid://dxqfyry32nvxd" path="res://Fonts/8-bit-hud-5px.ttf" id="3_peog2"]
 [ext_resource type="Script" path="res://Scripts/ScoreLabels.gd" id="4_45u6p"]
+[ext_resource type="Script" path="res://Scripts/ShotsLabel.gd" id="5_btk3a"]
 [ext_resource type="Texture2D" uid="uid://dq7bc2n3q1pbr" path="res://addons/Kenney/Tiles (White)/tile_0701.png" id="5_e40q8"]
 [ext_resource type="Texture2D" uid="uid://wbfos6fg4s2u" path="res://addons/Kenney/Tiles (White)/tile_0044.png" id="6_0fect"]
 [ext_resource type="Texture2D" uid="uid://bx6or4iigdli0" path="res://addons/Kenney/Tiles (White)/tile_0457.png" id="7_oc7nj"]
@@ -79,7 +80,7 @@ grow_vertical = 0
 theme_override_fonts/font = ExtResource("3_peog2")
 text = "Exit game"
 
-[node name="Label" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+[node name="Player 1 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -96,7 +97,7 @@ text = "player 1"
 script = ExtResource("4_45u6p")
 texture_rect = NodePath("../Player 1 Rect")
 
-[node name="Label2" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+[node name="Player 2 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -113,7 +114,7 @@ text = "Player 2"
 script = ExtResource("4_45u6p")
 texture_rect = NodePath("../Player 2 Rect")
 
-[node name="Label3" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+[node name="Player 3 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -130,7 +131,7 @@ text = "Player 3"
 script = ExtResource("4_45u6p")
 texture_rect = NodePath("../Player 3 Rect")
 
-[node name="Label4" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+[node name="Player 4 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -146,6 +147,70 @@ bbcode_enabled = true
 text = "Player 4"
 script = ExtResource("4_45u6p")
 texture_rect = NodePath("../Player 4 Rect")
+
+[node name="Player 1 Shots" type="RichTextLabel" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -522.0
+offset_top = 80.0
+offset_right = -320.0
+offset_bottom = 110.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_peog2")
+bbcode_enabled = true
+script = ExtResource("5_btk3a")
+numero_de_jugador = 1
+
+[node name="Player 2 Shots" type="RichTextLabel" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -248.0
+offset_top = 80.0
+offset_right = -20.0
+offset_bottom = 115.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_peog2")
+bbcode_enabled = true
+script = ExtResource("5_btk3a")
+numero_de_jugador = 2
+
+[node name="Player 3 Shots" type="RichTextLabel" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 51.0
+offset_top = 80.0
+offset_right = 241.0
+offset_bottom = 115.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_peog2")
+bbcode_enabled = true
+script = ExtResource("5_btk3a")
+numero_de_jugador = 3
+
+[node name="Player 4 Shots" type="RichTextLabel" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 298.0
+offset_top = 80.0
+offset_right = 544.0
+offset_bottom = 115.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_peog2")
+bbcode_enabled = true
+script = ExtResource("5_btk3a")
+numero_de_jugador = 4
 
 [node name="Player 3 Rect" type="TextureRect" parent="."]
 anchors_preset = 5
