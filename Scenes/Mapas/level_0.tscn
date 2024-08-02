@@ -60,9 +60,9 @@ position = Vector2(-56, -40)
 environment = SubResource("Environment_amfmx")
 
 [node name="Ghost" parent="." instance=ExtResource("9_pigmp")]
-position = Vector2(-41, -3)
+position = Vector2(42, -82)
 
 [node name="Chew" parent="." instance=ExtResource("10_scj2x")]
-position = Vector2(-44, -78)
+position = Vector2(5, -80)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

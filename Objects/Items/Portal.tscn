@@ -1,0 +1,106 @@
+[gd_scene load_steps=23 format=3 uid="uid://f8gtkig66lhy"]
+
+[ext_resource type="Script" path="res://Scripts/Portal.gd" id="1_rnafr"]
+[ext_resource type="Texture2D" uid="uid://chouu6gayrtqd" path="res://Sprites/Items/Portal/Blue/blue_portal1.png" id="2_6kcub"]
+[ext_resource type="Texture2D" uid="uid://b565kanesmr30" path="res://Sprites/Items/Portal/Blue/blue_portal2.png" id="3_quq1j"]
+[ext_resource type="Texture2D" uid="uid://v3dxq1gc73x3" path="res://Sprites/Items/Portal/Blue/blue_portal3.png" id="4_2nblf"]
+[ext_resource type="Texture2D" uid="uid://b2ysvh7m8hjeb" path="res://Sprites/Items/Portal/Blue/blue_portal4.png" id="5_fh1a7"]
+[ext_resource type="Texture2D" uid="uid://p4qg7hbx8pmi" path="res://Sprites/Items/Portal/Blue/blue_portal5.png" id="6_idyd8"]
+[ext_resource type="Texture2D" uid="uid://c7j350brx5ois" path="res://Sprites/Items/Portal/Blue/blue_portal6.png" id="7_hhla2"]
+[ext_resource type="Texture2D" uid="uid://dbf6agh01bc4x" path="res://Sprites/Items/Portal/Blue/blue_portal7.png" id="8_wjhvk"]
+[ext_resource type="Texture2D" uid="uid://cgllkxkbqn5dc" path="res://Sprites/Items/Portal/Orange/orange_portal1.png" id="9_v2obk"]
+[ext_resource type="Texture2D" uid="uid://dco2r3hnvdjna" path="res://Sprites/Items/Portal/Orange/orange_portal2.png" id="10_41wtr"]
+[ext_resource type="Texture2D" uid="uid://0flkh28pu77n" path="res://Sprites/Items/Portal/Orange/orange_portal3.png" id="11_0whsr"]
+[ext_resource type="Texture2D" uid="uid://b3v8c7h3mx5rf" path="res://Sprites/Items/Portal/Orange/orange_portal4.png" id="12_p2ltc"]
+[ext_resource type="Texture2D" uid="uid://b27kycsiqfrm7" path="res://Sprites/Items/Portal/Orange/orange_portal5.png" id="13_5x4mt"]
+[ext_resource type="Texture2D" uid="uid://bqbe11j70ebdy" path="res://Sprites/Items/Portal/Orange/orange_portal6.png" id="14_5iq2s"]
+[ext_resource type="Texture2D" uid="uid://bnnrrd26ld1vk" path="res://Sprites/Items/Portal/Orange/orange_portal7.png" id="15_rgs2r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bpyg8"]
+radius = 5.0
+height = 14.0
+
+[sub_resource type="Animation" id="Animation_liucr"]
+resource_name = "blue_idle"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_6kcub"), ExtResource("3_quq1j"), ExtResource("4_2nblf"), ExtResource("5_fh1a7"), ExtResource("6_idyd8"), ExtResource("7_hhla2"), ExtResource("8_wjhvk")]
+}
+
+[sub_resource type="Animation" id="Animation_tbudx"]
+resource_name = "blue_grabbed"
+
+[sub_resource type="Animation" id="Animation_ptrbs"]
+resource_name = "orange_idle"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("9_v2obk"), ExtResource("10_41wtr"), ExtResource("11_0whsr"), ExtResource("12_p2ltc"), ExtResource("13_5x4mt"), ExtResource("14_5iq2s"), ExtResource("15_rgs2r")]
+}
+
+[sub_resource type="Animation" id="Animation_8vd6x"]
+resource_name = "orange_grabbed"
+
+[sub_resource type="Animation" id="Animation_6xeh1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_6kcub")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wkcbk"]
+_data = {
+"RESET": SubResource("Animation_6xeh1"),
+"blue_grabbed": SubResource("Animation_tbudx"),
+"blue_idle": SubResource("Animation_liucr"),
+"orange_grabbed": SubResource("Animation_8vd6x"),
+"orange_idle": SubResource("Animation_ptrbs")
+}
+
+[node name="Portal" type="Node2D"]
+script = ExtResource("1_rnafr")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_bpyg8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_6kcub")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_wkcbk")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

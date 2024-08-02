@@ -1,0 +1,76 @@
+[gd_scene load_steps=13 format=3 uid="uid://cykkhqlq4okvf"]
+
+[ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="1_ycxsh"]
+[ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_wd1iv"]
+[ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="3_h3mut"]
+[ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="4_pyisr"]
+[ext_resource type="PackedScene" uid="uid://caxbsmrihnruk" path="res://Scenes/WinnerScene.tscn" id="5_cyhbd"]
+[ext_resource type="PackedScene" uid="uid://7opgqja03hld" path="res://Scenes/Main Camera.tscn" id="6_w87x5"]
+[ext_resource type="PackedScene" uid="uid://c2ndi6uh8okom" path="res://Scenes/players_position.tscn" id="7_o5sa5"]
+[ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_o5e1k"]
+[ext_resource type="PackedScene" uid="uid://c6w7w0drxw8lp" path="res://Objects/Items/ghost.tscn" id="9_pigmp"]
+[ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="10_scj2x"]
+[ext_resource type="PackedScene" uid="uid://f8gtkig66lhy" path="res://Objects/Items/Portal.tscn" id="11_nych5"]
+
+[sub_resource type="Environment" id="Environment_amfmx"]
+glow_enabled = true
+glow_intensity = 8.0
+
+[node name="Level 1" type="Node2D"]
+
+[node name="World" parent="." instance=ExtResource("1_ycxsh")]
+z_index = -11
+layer_0/tile_data = PackedInt32Array(-327686, 65536, 1, -327685, 65536, 1, -262149, 65536, 1, -262150, 65536, 1, -262151, 0, 1, -327687, 0, 1, -393223, 0, 0, -393222, 65536, 0, -393221, 65536, 0, -196613, 65536, 1, -196614, 65536, 1, -196615, 0, 1, -262148, 65536, 1, -196612, 65536, 1, -327684, 65536, 1, -131076, 65536, 1, -131077, 65536, 1, -131078, 65536, 1, -196611, 65536, 1, -131075, 65536, 1, -262147, 65536, 1, -65539, 65536, 1, -65540, 65536, 1, -65541, 65536, 1, -131074, 65536, 1, -65538, 65536, 1, -196610, 65536, 1, -131073, 65536, 1, -65537, 65536, 1, -196609, 65536, 1, -1, 65536, 1, -2, 65536, 1, -3, 65536, 1, -131072, 65536, 1, -65536, 65536, 1, -196608, 65536, 1, -131071, 65536, 1, -65535, 65536, 1, -196607, 65536, 1, 1, 65536, 1, 0, 65536, 1, 65535, 65536, 1, -65534, 65536, 1, 2, 65536, 1, -131070, 65536, 1, -65533, 65536, 1, 3, 65536, 1, -131069, 65536, 1, -65532, 65536, 1, 4, 65536, 1, -131068, 65536, 1, -65531, 65536, 1, 5, 65536, 1, -131067, 65536, 1, -65530, 65536, 1, 6, 65536, 1, -131066, 65536, 1, 65542, 65536, 2, 65541, 65536, 2, 65540, 65536, 2, 7, 131072, 1, 65543, 131072, 2, -65529, 131072, 1, 65539, 65536, 2, 65538, 65536, 2, 65537, 65536, 2, 65536, 65536, 2, 131071, 65536, 2, 131070, 65536, 2, 65534, 65536, 1, 131069, 65536, 2, 65533, 65536, 1, 131068, 65536, 2, 65532, 65536, 1, -4, 65536, 1, 131067, 65536, 2, 65531, 65536, 1, -5, 65536, 1, 131066, 65536, 2, 65530, 65536, 1, -6, 65536, 1, 131065, 0, 2, 65529, 0, 1, -7, 0, 1, -65543, 0, 1, -65542, 65536, 1, -131079, 0, 1, -393220, 65536, 0, -327683, 65536, 1, -393219, 65536, 0, -327682, 65536, 1, -262146, 65536, 1, -393218, 65536, 0, -327681, 65536, 1, -262145, 65536, 1, -393217, 65536, 0, -393216, 65536, 1, -327680, 65536, 1, -458752, 65536, 0, -393215, 65536, 1, -327679, 65536, 1, -458751, 65536, 0, -393214, 65536, 1, -327678, 65536, 1, -458750, 65536, 0, -393213, 65536, 1, -327677, 65536, 1, -458749, 65536, 0, -393212, 65536, 1, -327676, 65536, 1, -458748, 65536, 0, -393211, 65536, 1, -327675, 65536, 1, -458747, 65536, 0, -393210, 65536, 1, -327674, 65536, 1, -458746, 65536, 0, -393209, 131072, 1, -327673, 131072, 1, -458745, 131072, 0, -262137, 131072, 1, -262138, 65536, 1, -262139, 65536, 1, -196601, 131072, 1, -196602, 65536, 1, -196603, 65536, 1, -131065, 131072, 1, -196604, 2, 65536, -262140, 65536, 1, -262141, 65536, 1, -262142, 65536, 1, -262143, 65536, 1, -262144, 65536, 1, -196606, 65536, 1, -196605, 65536, 1, -458760, 0, 6, 196600, 0, 8, -524280, 131072, 6, 131080, 131072, 8, -458744, 131072, 7, -393208, 131072, 7, -327672, 131072, 7, -262136, 131072, 7, -196600, 131072, 7, -131064, 131072, 7, -65528, 131072, 7, 8, 131072, 7, 65544, 131072, 7, -458759, 65536, 6, -458758, 65536, 6, -458757, 65536, 6, -458756, 65536, 6, -458755, 65536, 6, -458754, 65536, 6, -458753, 65536, 6, -524288, 65536, 6, -524287, 65536, 6, -524286, 65536, 6, -524285, 65536, 6, -524284, 65536, 6, -524283, 65536, 6, -524282, 65536, 6, -524281, 65536, 6, -327688, 0, 7, -262152, 0, 7, -196616, 0, 7, -131080, 0, 7, -65544, 0, 7, -8, 0, 7, 65528, 0, 7, 131064, 0, 7, -393224, 0, 7, 196601, 65536, 8, 196602, 65536, 8, 196603, 65536, 8, 196604, 65536, 8, 196605, 65536, 8, 196606, 65536, 8, 196607, 65536, 8, 131072, 65536, 8, 131073, 65536, 8, 131074, 65536, 8, 131075, 65536, 8, 131076, 65536, 8, 131077, 65536, 8, 131078, 65536, 8, 131079, 65536, 8)
+layer_3/tile_data = PackedInt32Array(-196610, 3, 0, -131074, 3, 1, -65538, 3, 2, -196609, 65539, 0, -131073, 65539, 1, -65537, 65539, 2, -262144, 131075, 0, -196608, 131075, 1, -131072, 131075, 2)
+
+[node name="Level Manager" type="Node" parent="."]
+script = ExtResource("2_wd1iv")
+
+[node name="ObjectSelectionMenu" parent="." instance=ExtResource("3_h3mut")]
+visible = false
+offset_left = -95.9999
+offset_top = -99.0
+offset_right = -95.9999
+offset_bottom = -99.0
+scale = Vector2(0.183268, 0.183268)
+
+[node name="Mar" parent="." instance=ExtResource("4_pyisr")]
+z_index = -17
+position = Vector2(-31, -45)
+
+[node name="WinnerScene" parent="." instance=ExtResource("5_cyhbd")]
+visible = false
+z_index = 80
+offset_left = -107.0
+offset_top = -133.0
+offset_right = -107.0
+offset_bottom = -133.0
+scale = Vector2(0.129013, 0.129013)
+
+[node name="Main Camera" parent="." instance=ExtResource("6_w87x5")]
+position = Vector2(6, -40)
+ignore_rotation = false
+zoom = Vector2(4.11, 4.11)
+
+[node name="playersPosition" parent="." instance=ExtResource("7_o5sa5")]
+position = Vector2(-56, -40)
+
+[node name="Pause" parent="." instance=ExtResource("8_o5e1k")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_amfmx")
+
+[node name="Ghost" parent="." instance=ExtResource("9_pigmp")]
+position = Vector2(42, -82)
+
+[node name="Chew" parent="." instance=ExtResource("10_scj2x")]
+position = Vector2(5, -80)
+
+[node name="Portal" parent="." instance=ExtResource("11_nych5")]
+position = Vector2(-41, -10)
+color = 1
+
+[node name="Portal2" parent="." instance=ExtResource("11_nych5")]
+position = Vector2(-19, -9)
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

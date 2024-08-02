@@ -256,7 +256,8 @@ func _on_area_2d_body_shape_entered(body_rid, body, body_shape_index, local_shap
 				elif layer_index == 2:
 					_is_on_water()
 				
-				
+	
+	
 
 func _is_on_sand():
 	print(str(name) + " is on sand" )
