@@ -53,7 +53,7 @@ var Pause : bool
 var max_score : int = 500
 var max_shots = 10
 var actual_map_name  = "a"
-var one_controller = false
+var one_controller = true
 #endregion
 
 #region Variables de Estado de Jugadores
