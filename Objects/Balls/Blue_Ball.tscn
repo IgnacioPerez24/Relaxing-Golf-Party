@@ -1,9 +1,10 @@
-[gd_scene load_steps=23 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=24 format=3 uid="uid://bdlav3gwev2yf"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
 [ext_resource type="Texture2D" uid="uid://cbuqp42n8ec5w" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Chew.png" id="2_xnfqy"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_y03uf"]
 [ext_resource type="Texture2D" uid="uid://duv6agg5cqls0" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-1.png" id="3_ocrvh"]
+[ext_resource type="Texture2D" uid="uid://vjcab22u7ggk" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Granade.png" id="4_c1s5i"]
 [ext_resource type="Texture2D" uid="uid://dlvq542yhkeqr" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-2.png" id="4_rvavs"]
 [ext_resource type="Texture2D" uid="uid://dgrfwbow7cv0o" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-3.png" id="5_if05n"]
 [ext_resource type="Texture2D" uid="uid://bsfnp4b0hmg61" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Incognito.png" id="5_rv0fj"]
@@ -34,6 +35,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"End",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_c1s5i")
+}],
+"loop": true,
+"name": &"Grenade",
 "speed": 5.0
 }, {
 "frames": [{
@@ -237,7 +246,7 @@ script = ExtResource("1_uy86h")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_agdae")
-animation = &"Idle"
+animation = &"Grenade"
 speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dku8a76e5kpao"]
+[gd_scene load_steps=24 format=3 uid="uid://dku8a76e5kpao"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_1nfkb"]
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_eb4n4"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bwqbgiv2y25xn" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-1.png" id="3_e88kc"]
 [ext_resource type="Texture2D" uid="uid://dh13r1pofiwgx" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-2.png" id="4_1l7fx"]
 [ext_resource type="Texture2D" uid="uid://dq841t6tqpn5l" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-3.png" id="5_07hns"]
+[ext_resource type="Texture2D" uid="uid://b1v5u8bmqauyw" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple.png" id="5_wlegd"]
 [ext_resource type="Texture2D" uid="uid://cjk2fwow4i78f" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-4.png" id="6_biydf"]
 [ext_resource type="Texture2D" uid="uid://gk8s6uc6e66b" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-Incognito.png" id="6_y12tg"]
 [ext_resource type="Texture2D" uid="uid://blt7uqssr68r" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-5.png" id="7_mcmhk"]
@@ -32,6 +33,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"End",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wlegd")
+}],
+"loop": true,
+"name": &"Grenade",
 "speed": 5.0
 }, {
 "frames": [{

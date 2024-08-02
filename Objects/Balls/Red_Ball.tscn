@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://j3npfiu8drnt"]
+[gd_scene load_steps=24 format=3 uid="uid://j3npfiu8drnt"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_qahl6"]
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_rprt5"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://pdvs0b4yoivw" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-1.png" id="3_palll"]
 [ext_resource type="Texture2D" uid="uid://c8yc55pkq4dw2" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-2.png" id="4_75fo8"]
 [ext_resource type="Texture2D" uid="uid://b3hj6jefatpil" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-3.png" id="5_4coud"]
+[ext_resource type="Texture2D" uid="uid://bs6lm86mwswmc" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-Granade.png" id="5_31jk2"]
 [ext_resource type="Texture2D" uid="uid://vutn8w0ytrjk" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-4.png" id="6_25xci"]
 [ext_resource type="Texture2D" uid="uid://c7lfvl0nnglqm" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-Incognito.png" id="6_rpv2t"]
 [ext_resource type="Texture2D" uid="uid://cwrdqsviwl68" path="res://Sprites/Ball Sprites/animated Balls/Red/Red-5.png" id="7_65lxe"]
@@ -32,6 +33,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"End",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_31jk2")
+}],
+"loop": true,
+"name": &"Grenade",
 "speed": 5.0
 }, {
 "frames": [{
@@ -233,7 +242,7 @@ script = ExtResource("1_qahl6")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_agdae")
-animation = &"Win"
+animation = &"Idle"
 speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

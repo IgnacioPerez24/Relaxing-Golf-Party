@@ -24,6 +24,7 @@ var incognito_mode : bool = false
 var was_water : bool = false
 var can_aim = true
 var mirror_shot = false
+var grenade_mode: bool = false
 
 const GOLF_KICK = preload("res://Sounds/Golf kick 2.mp3")
 const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
@@ -67,7 +68,9 @@ func _process(delta):
 			get_parent().modulate.a = 1
 	elif get_parent().modulate.a == 0:
 		get_parent().modulate.a = 1
-		
+	
+	if grenade_mode:
+		$AnimatedSprite2D.play("Grenade")
 
 func check_shots_amount():
 	if _shoot_number >= GameManager.max_shots:
@@ -321,3 +324,6 @@ func disable_aiming():
 
 func mirrorshot_enable():
 	mirror_shot = true
+
+func grenade_activate():
+	grenade_mode = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://b4hqe055edauc"]
+[gd_scene load_steps=24 format=3 uid="uid://b4hqe055edauc"]
 
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_57o83"]
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_fqiwq"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cksesx1mskbn4" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-1.png" id="3_cfq3q"]
 [ext_resource type="Texture2D" uid="uid://jvabdm1faxqd" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-Chew.png" id="3_xxr2t"]
 [ext_resource type="Texture2D" uid="uid://lhalpgq0mdy8" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-2.png" id="4_whwa3"]
+[ext_resource type="Texture2D" uid="uid://sxecf1o0t13w" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-Granade.png" id="5_5tggs"]
 [ext_resource type="Texture2D" uid="uid://bxk7ol7jofjhy" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-3.png" id="5_myt1s"]
 [ext_resource type="Texture2D" uid="uid://d3pm3e5lfxelq" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-Incognito.png" id="5_n2ssh"]
 [ext_resource type="Texture2D" uid="uid://0qu70kevr7hh" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-4.png" id="6_wsx3b"]
@@ -32,6 +33,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"End",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_5tggs")
+}],
+"loop": true,
+"name": &"Grenade",
 "speed": 5.0
 }, {
 "frames": [{
@@ -232,7 +241,7 @@ script = ExtResource("1_fqiwq")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_agdae")
-animation = &"Idle"
+animation = &"Grenade"
 speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
