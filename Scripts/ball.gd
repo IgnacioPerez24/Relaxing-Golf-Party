@@ -31,8 +31,11 @@ const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
 const GOLF_SHOT = preload("res://Sounds/Golf-shot-1.mp3")
 const SPAWN = preload("res://Sounds/Spawn.mp3")
 const ACTIVATE = preload("res://Sounds/Activate.mp3")
+
+
 @onready var ball_sounds = $"Ball Sounds"
 
+var BALL_EXPLOSION = preload("res://Scenes/BallExplosion.tscn")
 
 var default_physics_material = preload("res://Physics Materials/Ball.tres")
 var bounceless_physics_material = preload("res://Physics Materials/Ball2.tres")
@@ -117,6 +120,7 @@ func _enable():
 	_shoot_number = 0
 	finish = false
 	mirror_shot = false
+	grenade_mode = false
 	can_aim = true
 	position = starting_position
 	$CollisionShape2D.disabled = false
@@ -153,9 +157,16 @@ func _on_body_entered(body):
 	
 	print(name + " collided with " + body.name)
 	if body is Ball and has_sticky_item:
+		
 		_create_pin_joint(body)
 		pin_joined_body = body
 		print(str(self.name) + " sticked to " + str(body.name))
+	
+	if grenade_mode and body is Ball:
+		print("explosion")
+		var explosion = BALL_EXPLOSION.instantiate()
+		explosion.global_position = global_position
+		get_tree().get_root().add_child(explosion)
 	
 	if body != pin_joined_body:
 		GameManager.camera.shake(0.25, linear_velocity.length() / 200)
@@ -325,5 +336,5 @@ func disable_aiming():
 func mirrorshot_enable():
 	mirror_shot = true
 
-func grenade_activate():
+func _activate_grenade():
 	grenade_mode = true
