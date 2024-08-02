@@ -22,6 +22,7 @@ var _is_bounceless= false
 var pin_joined_body
 var incognito_mode : bool = false
 var was_water : bool = false
+var can_aim = true
 
 const GOLF_KICK = preload("res://Sounds/Golf kick 2.mp3")
 const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
@@ -111,6 +112,7 @@ func _enable():
 	_is_enabled = true
 	_shoot_number = 0
 	finish = false
+	can_aim = true
 	position = starting_position
 	$CollisionShape2D.disabled = false
 	$AnimatedSprite2D.play("Idle")
@@ -310,3 +312,7 @@ func ghost_disable():
 	set_collision_mask_value(1,true)
 	set_collision_mask_value(6,false)
 	$AnimatedSprite2D.modulate.a = 1
+
+
+func disable_aiming():
+	can_aim = false

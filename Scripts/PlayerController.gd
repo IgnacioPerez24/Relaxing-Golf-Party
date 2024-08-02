@@ -176,7 +176,7 @@ func _draw():
 				color = Color.RED
 				_ball_force = 100
 			
-			if not _ball.is_moving():
+			if not _ball.is_moving() and _ball.can_aim:
 				var direction = (end_point - start_point).normalized()
 				end_point = start_point + direction * clamped_distance
 				var line_end_point = end_point - direction * 5
@@ -184,9 +184,17 @@ func _draw():
 				var perp = Vector2(-direction.y, direction.x) * 3
 				var arrow_point_1 = end_point - direction * 5 + perp
 				var arrow_point_2 = end_point - direction * 5 - perp
-				
-				
 				draw_polygon([end_point, arrow_point_1, arrow_point_2], [color])
+				
+			elif not _ball.can_aim and not _ball.is_moving():
+				var direction = (end_point - start_point).normalized()
+				end_point = start_point + direction * 10
+				var line_end_point = end_point - direction * 5
+				draw_line(start_point, line_end_point, Color.GREEN_YELLOW, 1.75)
+				var perp = Vector2(-direction.y, direction.x) * 3
+				var arrow_point_1 = end_point - direction * 5 + perp
+				var arrow_point_2 = end_point - direction * 5 - perp
+				draw_polygon([end_point, arrow_point_1, arrow_point_2], [Color.GREEN_YELLOW])
 #endregion
 
 #region Funciones de Tiro

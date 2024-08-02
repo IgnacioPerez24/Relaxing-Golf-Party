@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=13 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="1_ycxsh"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_wd1iv"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_o5e1k"]
 [ext_resource type="PackedScene" uid="uid://c6w7w0drxw8lp" path="res://Objects/Items/ghost.tscn" id="9_pigmp"]
 [ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="10_scj2x"]
+[ext_resource type="PackedScene" uid="uid://b6cmr3ucfeebb" path="res://Objects/Items/no_aim.tscn" id="11_y3rlt"]
 
 [sub_resource type="Environment" id="Environment_amfmx"]
 glow_enabled = true
@@ -60,9 +61,12 @@ position = Vector2(-56, -40)
 environment = SubResource("Environment_amfmx")
 
 [node name="Ghost" parent="." instance=ExtResource("9_pigmp")]
-position = Vector2(42, -82)
+position = Vector2(-47, -81)
 
 [node name="Chew" parent="." instance=ExtResource("10_scj2x")]
 position = Vector2(5, -80)
+
+[node name="NoAim" parent="." instance=ExtResource("11_y3rlt")]
+position = Vector2(-32, -1)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]
