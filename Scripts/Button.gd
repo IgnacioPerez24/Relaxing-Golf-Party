@@ -1,6 +1,7 @@
 extends TextureButton
 
-enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag, Bush, Incognito}
+enum Item {Cart, CandyVan, Tnt, BoxingGlove, BlackHole, Bomb, PositionChange, Chew, 
+Dumbbell, Bounceless, Snake, Zigzag, Bush, Incognito, Grenade, Ghost, Mirror, NoAim, Box}
 
 var cartIcon = preload("res://Sprites/Items Image/Kart.png")
 var candyVanIcon = preload("res://Sprites/Items Image/CandyGolf.png")
@@ -16,7 +17,11 @@ var snakeIcon = preload("res://Sprites/Items Image/snake.png")
 var zigzagIcon = preload("res://Sprites/Items Image/ZigZag.png")
 var bushIcon = preload("res://Sprites/Items Image/bush.png")
 var IncognitoIcon = preload("res://Sprites/Items Image/Incognito.png")
-
+var BoxIcon = preload("res://Sprites/Items/Box/Box.png")
+var GhostIcon = preload("res://Sprites/Items/Ghost/Ghost1.png")
+var GrenadeIcon = preload("res://Sprites/Items/Grenade/Grenade.png")
+var MirrorIcon = preload("res://Sprites/Items/MirrorShot/mirrorShot.png")
+var NoAimIcon = preload("res://Sprites/Items/No Aim/no aim.png")
 
 var itemList : Array
 var rng = RandomNumberGenerator.new()
@@ -26,7 +31,7 @@ var itemImage
 
 func _assign():
 	show()
-	var n = rng.randi_range(0,13)
+	var n = rng.randi_range(0,18)
 	match n:
 		0:
 			itemType = Item.Cart
@@ -70,6 +75,21 @@ func _assign():
 		13:
 			itemType = Item.Incognito
 			itemImage = IncognitoIcon
+		14:
+			itemType = Item.Grenade
+			itemImage = GrenadeIcon
+		15:
+			itemType = Item.Ghost
+			itemImage = GhostIcon
+		16:
+			itemType = Item.Mirror
+			itemImage = MirrorIcon
+		17:
+			itemType = Item.NoAim
+			itemImage = NoAimIcon
+		18:
+			itemType = Item.Box
+			itemImage = BoxIcon
 		
 	$".".texture_normal = itemImage
 
@@ -107,6 +127,16 @@ func _on_pressed():
 			GameManager.Give_Item(GameManager.Bush)
 		Item.Incognito:
 			GameManager.Give_Item(GameManager.Incognito)
+		Item.Grenade:
+			GameManager.Give_Item(GameManager.Grenade)
+		Item.Ghost:
+			GameManager.Give_Item(GameManager.Ghost)
+		Item.Mirror:
+			GameManager.Give_Item(GameManager.Mirror)
+		Item.NoAim:
+			GameManager.Give_Item(GameManager.NoAim)
+		Item.Box:
+			GameManager.Give_Item(GameManager.Box)
 	
 	
 	GameManager._change_player()

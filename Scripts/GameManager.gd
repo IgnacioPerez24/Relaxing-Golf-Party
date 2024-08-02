@@ -17,6 +17,12 @@ var Snake = preload("res://Objects/Items/Snake.tscn")
 var Zigzag = preload("res://Objects/Items/ZigZag.tscn")
 var Bush = preload("res://Objects/Items/Bush.tscn")
 var Incognito = preload("res://Objects/Items/Incognito.tscn")
+var Grenade = preload("res://Objects/Items/grenade.tscn")
+var Ghost = preload("res://Objects/Items/ghost.tscn")
+var Mirror = preload("res://Objects/Items/mirror_shot.tscn")
+var NoAim = preload("res://Objects/Items/no_aim.tscn")
+var Box = preload("res://Objects/Items/Box.tscn")
+
 
 var LEVEL_0 = preload("res://Scenes/Mapas/level_0.tscn")
 var LEVEL_2 = preload("res://Scenes/Mapas/level_2.tscn")
@@ -28,7 +34,8 @@ var LEVEL_4 = preload("res://Scenes/Mapas/level_4.tscn")
 var _player_list : Array[Player] = []
 var _player_index_current : int = 0
 var _actual_player : Player
-var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt, PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag, Bush, Incognito]
+var ItemsPool = [BlackHole, Bomb, BoxinGlove, CandyVan, Cart, Tnt,
+ PositionChange, Chew, Dumbbell, Bounceless, Snake, Zigzag, Bush, Incognito, Grenade, Ghost, Mirror, NoAim, Box]
 var SceneItems : Array = []
 var current_scene
 var actual_phase : GamePhaseEnum

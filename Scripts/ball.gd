@@ -163,10 +163,11 @@ func _on_body_entered(body):
 		print(str(self.name) + " sticked to " + str(body.name))
 	
 	if grenade_mode and body is Ball:
-		print("explosion")
 		var explosion = BALL_EXPLOSION.instantiate()
 		explosion.global_position = global_position
 		get_tree().get_root().add_child(explosion)
+		grenade_mode = false
+		$AnimatedSprite2D.play("Idle")
 	
 	if body != pin_joined_body:
 		GameManager.camera.shake(0.25, linear_velocity.length() / 200)
