@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=16 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="1_ycxsh"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_wd1iv"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://b6cmr3ucfeebb" path="res://Objects/Items/no_aim.tscn" id="11_y3rlt"]
 [ext_resource type="PackedScene" uid="uid://beegax7dqap3t" path="res://Objects/Items/mirror_shot.tscn" id="12_1f0ma"]
 [ext_resource type="PackedScene" uid="uid://dxhgobnd7yx55" path="res://Objects/Items/grenade.tscn" id="13_fwyej"]
+[ext_resource type="PackedScene" uid="uid://db5ge65bpxusc" path="res://Objects/Items/Box.tscn" id="14_k0n7x"]
 
 [sub_resource type="Environment" id="Environment_amfmx"]
 glow_enabled = true
@@ -76,5 +77,8 @@ position = Vector2(84, -82)
 
 [node name="Grenade" parent="." instance=ExtResource("13_fwyej")]
 position = Vector2(-41, -7)
+
+[node name="Node2D" parent="." instance=ExtResource("14_k0n7x")]
+position = Vector2(-35, -69)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]
