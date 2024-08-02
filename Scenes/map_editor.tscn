@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://y4fi6712ukml"]
+[gd_scene load_steps=53 format=3 uid="uid://y4fi6712ukml"]
 
 [ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
@@ -36,11 +36,21 @@
 [ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="32_duhc1"]
 [ext_resource type="PackedScene" uid="uid://p1bc2nqgfw0c" path="res://Objects/Items/dumbbell.tscn" id="34_unuu2"]
 [ext_resource type="PackedScene" uid="uid://bbia542xp05oj" path="res://Objects/Items/ZigZag.tscn" id="36_d0yod"]
+[ext_resource type="PackedScene" uid="uid://c6w7w0drxw8lp" path="res://Objects/Items/ghost.tscn" id="37_dba65"]
 [ext_resource type="Texture2D" uid="uid://0peydgf5ywvt" path="res://Sprites/Items Image/Sand.png" id="37_f60me"]
+[ext_resource type="Texture2D" uid="uid://c3b4qg5p2efag" path="res://Sprites/Items/Ghost/Ghost1.png" id="37_y0qh2"]
+[ext_resource type="PackedScene" uid="uid://dxhgobnd7yx55" path="res://Objects/Items/grenade.tscn" id="38_ixu12"]
 [ext_resource type="Texture2D" uid="uid://lup1okmk62ob" path="res://Sprites/Items Image/Land.png" id="38_qr0f5"]
+[ext_resource type="Texture2D" uid="uid://ckxx44ba063e6" path="res://Sprites/Items/Grenade/Grenade.png" id="39_gq0iy"]
 [ext_resource type="Texture2D" uid="uid://b01lfykr31710" path="res://Sprites/Items Image/Water.png" id="39_kl5r4"]
+[ext_resource type="PackedScene" uid="uid://beegax7dqap3t" path="res://Objects/Items/mirror_shot.tscn" id="39_volub"]
+[ext_resource type="PackedScene" uid="uid://b6cmr3ucfeebb" path="res://Objects/Items/no_aim.tscn" id="40_cq26g"]
 [ext_resource type="Texture2D" uid="uid://c2sra276q73nh" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-1.png" id="40_tm818"]
+[ext_resource type="Texture2D" uid="uid://bj14qa0tc0mwq" path="res://Sprites/Items/MirrorShot/mirrorShot.png" id="41_cqkq8"]
 [ext_resource type="PackedScene" uid="uid://c2ndi6uh8okom" path="res://Scenes/players_position.tscn" id="41_nckks"]
+[ext_resource type="PackedScene" uid="uid://db5ge65bpxusc" path="res://Objects/Items/Box.tscn" id="41_smh23"]
+[ext_resource type="Texture2D" uid="uid://u34qppso4lqm" path="res://Sprites/Items/No Aim/no aim.png" id="43_p52kn"]
+[ext_resource type="Texture2D" uid="uid://bc56r1mcirn42" path="res://Sprites/Items/Box/Box.png" id="45_hcmcw"]
 
 [sub_resource type="Theme" id="Theme_riqi5"]
 Button/colors/font_color = Color(1, 1, 1, 1)
@@ -138,10 +148,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -307.0
-offset_top = -131.0
-offset_right = 307.0
-offset_bottom = -30.0
+offset_left = -381.0
+offset_top = -166.0
+offset_right = 369.0
+offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -149,7 +159,7 @@ grow_vertical = 0
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_constants/h_separation = 1
-columns = 7
+columns = 10
 
 [node name="Flag Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
 layout_mode = 2
@@ -165,6 +175,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("7_soy6w")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -184,6 +195,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("8_74tws")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -203,6 +215,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("10_ctc1h")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -222,6 +235,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("11_5ygx7")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -241,6 +255,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("12_27hn7")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -260,6 +275,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("13_d06rb")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -279,6 +295,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("14_43xsq")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -298,6 +315,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("15_k18du")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -317,6 +335,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("16_ea5tu")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -336,6 +355,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("17_u1vkb")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -355,6 +375,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("18_k0rbq")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -374,6 +395,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("19_gpr2c")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -393,6 +415,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("20_3muh1")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -412,10 +435,111 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("21_worb6")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
 packed_scene = ExtResource("36_d0yod")
+
+[node name="Ghost Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("37_y0qh2")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("37_dba65")
+
+[node name="Grenade Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("39_gq0iy")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("38_ixu12")
+
+[node name="Mirror Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("41_cqkq8")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("39_volub")
+
+[node name="NoAim Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("43_p52kn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("40_cq26g")
+
+[node name="Box Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("45_hcmcw")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("41_smh23")
 
 [node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer"]
 modulate = Color(1, 1, 1, 0.964706)
@@ -426,9 +550,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -158.0
-offset_top = -214.0
+offset_top = -283.0
 offset_right = 159.0
-offset_bottom = -138.0
+offset_bottom = -207.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -452,6 +576,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("37_f60me")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -470,6 +595,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("38_qr0f5")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -488,6 +614,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 action_mode = 0
 text = "fffff"
 icon = ExtResource("39_kl5r4")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -507,6 +634,7 @@ action_mode = 0
 text = "
 "
 icon = ExtResource("40_tm818")
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
@@ -602,6 +730,21 @@ popup/item_0/id = 0
 [connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Ghost Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Ghost Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Ghost Button" to="Gui controller" method="_on_ghost_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Grenade Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Grenade Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Grenade Button" to="Gui controller" method="_on_grenade_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Mirror Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Mirror Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Mirror Button" to="Gui controller" method="_on_mirror_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/NoAim Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/NoAim Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/NoAim Button" to="Gui controller" method="_on_no_aim_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Box Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Box Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Box Button" to="Gui controller" method="_on_box_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/PanelContainer3/GridContainer/Sand Button" to="Gui controller" method="_on_sand_button_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/PanelContainer3/GridContainer/Sand Button" to="Gui controller" method="_on_sand_button_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Sand Button" to="." method="_on_sand_button_pressed"]

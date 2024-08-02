@@ -277,6 +277,7 @@ func _on_dumbell_button_pressed():
 func _on_zig_zag_button_pressed():
 	var button = $"../CanvasLayer/PanelContainer2/GridContainer/ZigZag Button"
 	if button is AnimatedButton:
+		print("zigzag")
 		selected_button_packed_scene = button.packed_scene
 		packed_scene_changed.emit()
 
@@ -288,11 +289,37 @@ func _on_player_button_pressed():
 		packed_scene_changed.emit()
 
 
+func _on_ghost_button_pressed():
+	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Ghost Button"
+	if button is AnimatedButton:
+		selected_button_packed_scene = button.packed_scene
+		packed_scene_changed.emit()
 
 
+func _on_grenade_button_pressed():
+	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Grenade Button"
+	if button is AnimatedButton:
+		selected_button_packed_scene = button.packed_scene
+		packed_scene_changed.emit()
 
 
+func _on_mirror_button_pressed():
+	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Mirror Button"
+	if button is AnimatedButton:
+		print("mirror selected")
+		selected_button_packed_scene = button.packed_scene
+		packed_scene_changed.emit()
 
 
+func _on_no_aim_button_pressed():
+	var button = $"../CanvasLayer/PanelContainer2/GridContainer/NoAim Button"
+	if button is AnimatedButton:
+		selected_button_packed_scene = button.packed_scene
+		packed_scene_changed.emit()
 
 
+func _on_box_button_pressed():
+	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Box Button"
+	if button is AnimatedButton:
+		selected_button_packed_scene = button.packed_scene
+		packed_scene_changed.emit()
