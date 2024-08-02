@@ -195,6 +195,7 @@ func _draw():
 				var arrow_point_1 = end_point - direction * 5 + perp
 				var arrow_point_2 = end_point - direction * 5 - perp
 				draw_polygon([end_point, arrow_point_1, arrow_point_2], [Color.GREEN_YELLOW])
+			
 #endregion
 
 #region Funciones de Tiro
@@ -228,8 +229,12 @@ func _apply_shot(_item_to_shot):
 			
 			match _shot_type:
 				ShotType.Normal:
-					var impulse = (direction * force) * _ball.movement_factor
-					_item_to_shot.apply_impulse(impulse)
+					if _ball.mirror_shot:
+						var impulse = (direction * force) * _ball.movement_factor
+						_item_to_shot.apply_impulse(-impulse)
+					else :
+						var impulse = (direction * force) * _ball.movement_factor
+						_item_to_shot.apply_impulse(impulse)
 				ShotType.Circular:
 					var initial_impulse = direction * force
 					_item_to_shot.apply_impulse(initial_impulse)

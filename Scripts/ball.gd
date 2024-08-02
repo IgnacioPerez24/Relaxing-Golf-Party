@@ -23,6 +23,7 @@ var pin_joined_body
 var incognito_mode : bool = false
 var was_water : bool = false
 var can_aim = true
+var mirror_shot = false
 
 const GOLF_KICK = preload("res://Sounds/Golf kick 2.mp3")
 const GOLF_STRETCH = preload("res://Sounds/409851__pipe98x__estiron.mp3")
@@ -112,6 +113,7 @@ func _enable():
 	_is_enabled = true
 	_shoot_number = 0
 	finish = false
+	mirror_shot = false
 	can_aim = true
 	position = starting_position
 	$CollisionShape2D.disabled = false
@@ -316,3 +318,6 @@ func ghost_disable():
 
 func disable_aiming():
 	can_aim = false
+
+func mirrorshot_enable():
+	mirror_shot = true

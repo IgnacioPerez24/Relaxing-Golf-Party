@@ -1,0 +1,136 @@
+[gd_scene load_steps=15 format=3 uid="uid://beegax7dqap3t"]
+
+[ext_resource type="Script" path="res://Scripts/MirrorShot.gd" id="1_mrb2k"]
+[ext_resource type="Texture2D" uid="uid://bj14qa0tc0mwq" path="res://Sprites/Items/MirrorShot/mirrorShot.png" id="2_1oyuh"]
+[ext_resource type="Texture2D" uid="uid://ds06not34gyg5" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed1.png" id="3_ckaky"]
+[ext_resource type="Texture2D" uid="uid://d2umbi5s6fn5n" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed2.png" id="4_d15wr"]
+[ext_resource type="Texture2D" uid="uid://ca1uy63ump2j4" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed3.png" id="5_jwb1a"]
+[ext_resource type="Texture2D" uid="uid://dkcm1oy8ayfts" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed4.png" id="6_attam"]
+[ext_resource type="Texture2D" uid="uid://dek8j4lcvlkq7" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed5.png" id="7_d88lr"]
+[ext_resource type="Texture2D" uid="uid://sq1rumesm0dg" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed6.png" id="8_k4t5k"]
+[ext_resource type="Texture2D" uid="uid://d4ct3axl2hb88" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed7.png" id="9_wirrp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8a1x0"]
+size = Vector2(12, 7)
+
+[sub_resource type="Animation" id="Animation_htrew"]
+resource_name = "Idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_1oyuh")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_aw1xv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_1oyuh")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_vb41c"]
+resource_name = "grabbed"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_ckaky"), ExtResource("4_d15wr"), ExtResource("5_jwb1a"), ExtResource("6_attam"), ExtResource("7_d88lr"), ExtResource("8_k4t5k"), ExtResource("9_wirrp")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"destroy"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7lbdu"]
+_data = {
+"Idle": SubResource("Animation_htrew"),
+"RESET": SubResource("Animation_aw1xv"),
+"grabbed": SubResource("Animation_vb41c")
+}
+
+[node name="MirrorShot" type="Node2D"]
+script = ExtResource("1_mrb2k")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_8a1x0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_1oyuh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_7lbdu")
+}
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
