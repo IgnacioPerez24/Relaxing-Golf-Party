@@ -52,7 +52,8 @@ var player_amount : int = 4
 var Pause : bool
 var max_score : int = 500
 var max_shots = 10
-var actual_map_name  = "fgfg"
+var actual_map_name  = "a"
+var one_controller = false
 #endregion
 
 #region Variables de Estado de Jugadores
@@ -118,13 +119,23 @@ func _start_game():
 		player._available = false
 	_actual_player = _player_list[0]
 	
-	var cont: int = 0
-	for i in _player_list.size():
-		cont += 1
-		_player_list[i].player_int = 1
-		_player_list[i].init_joy_strings()
-	GameStarted.emit()
-	_activate_actual_player()
+	if one_controller : 
+		var cont: int = 0
+		for i in _player_list.size():
+			cont += 1
+			_player_list[i].player_int = 1
+			_player_list[i].init_joy_strings()
+		GameStarted.emit()
+		_activate_actual_player()
+	else :
+		var cont: int = 0
+		for i in _player_list.size():
+			cont += 1
+			_player_list[i].player_int = cont
+			_player_list[i].init_joy_strings()
+		GameStarted.emit()
+		_activate_actual_player()
+	
 
 func _activate_actual_player():
 	for player in _player_list:
