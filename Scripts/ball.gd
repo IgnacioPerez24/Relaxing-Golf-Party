@@ -152,6 +152,7 @@ func ball_shot(shoot_force):
 
 func ball_aiming():
 	play_sound(GOLF_STRETCH)
+	
 
 func _on_body_entered(body):
 	

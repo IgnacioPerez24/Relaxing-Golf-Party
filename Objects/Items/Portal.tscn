@@ -20,6 +20,24 @@
 radius = 5.0
 height = 14.0
 
+[sub_resource type="Animation" id="Animation_6xeh1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_6kcub")]
+}
+
+[sub_resource type="Animation" id="Animation_tbudx"]
+resource_name = "blue_grabbed"
+
 [sub_resource type="Animation" id="Animation_liucr"]
 resource_name = "blue_idle"
 length = 0.7
@@ -37,8 +55,8 @@ tracks/0/keys = {
 "values": [ExtResource("2_6kcub"), ExtResource("3_quq1j"), ExtResource("4_2nblf"), ExtResource("5_fh1a7"), ExtResource("6_idyd8"), ExtResource("7_hhla2"), ExtResource("8_wjhvk")]
 }
 
-[sub_resource type="Animation" id="Animation_tbudx"]
-resource_name = "blue_grabbed"
+[sub_resource type="Animation" id="Animation_8vd6x"]
+resource_name = "orange_grabbed"
 
 [sub_resource type="Animation" id="Animation_ptrbs"]
 resource_name = "orange_idle"
@@ -55,24 +73,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("9_v2obk"), ExtResource("10_41wtr"), ExtResource("11_0whsr"), ExtResource("12_p2ltc"), ExtResource("13_5x4mt"), ExtResource("14_5iq2s"), ExtResource("15_rgs2r")]
-}
-
-[sub_resource type="Animation" id="Animation_8vd6x"]
-resource_name = "orange_grabbed"
-
-[sub_resource type="Animation" id="Animation_6xeh1"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_6kcub")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wkcbk"]
