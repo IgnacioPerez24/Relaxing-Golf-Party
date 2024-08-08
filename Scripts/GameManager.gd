@@ -41,7 +41,7 @@ var current_scene
 var actual_phase : GamePhaseEnum
 var ObjectSelectionMenu
 var itemsSelected : int = 0 # cantidad de items seleccionados
-var players_finished : int = 0
+var players_finished : Array = []
 var items_placed : int = 0
 var players_reposited : int = 0
 var editModeHasEnded : bool = false
@@ -72,30 +72,36 @@ signal GameInitialized
 func _process(delta):
 	
 	if _finished_player_list.size() + _win_player_list.size() + _lost_player_list.size() >= _player_list.size():
-		_change_phase(GamePhaseEnum.ItemSelectionMenu)
-		_calculate_players_scores()
 		_finished_player_list.clear()
 		_win_player_list.clear()
 		_lost_player_list.clear()
+		_change_phase(GamePhaseEnum.ItemSelectionMenu)
+		_calculate_players_scores()
 	
 	if check_winners_and_top_scorers() != null and WinnerScene != null and ObjectSelectionMenu != null:
 		WinnerScene.show()
 		ObjectSelectionMenu.hide()
+	
+	if not _round_ended() and _actual_player in players_finished:
+		_change_player()
 
 func _change_player():
 	if not _round_ended():
 		_player_index_current = (_player_index_current + 1) % _player_list.size()
 		_actual_player = _player_list[_player_index_current]
-		while _actual_player in _finished_player_list:
+		var attempts = 0
+		while _actual_player in _finished_player_list and attempts < _player_list.size():
 			_player_index_current = (_player_index_current + 1) % _player_list.size()
 			_actual_player = _player_list[_player_index_current]
+			attempts += 1
 		
-		print("Player changed")
+		if attempts >= _player_list.size():
+			print("Todos los jugadores han terminado, terminando la ronda")
+			_round_end()
+			return
+
 		_actual_player._player_activated_animation()
 		_activate_actual_player()
-	else:
-		print("Round Ended")
-		_round_end()
 
 
 func _initialize_game():
@@ -140,8 +146,8 @@ func _activate_actual_player():
 		_reposition_player()
 
 	await get_tree().create_timer(0.1).timeout
-	if not _actual_player._ball_enabled_state and actual_phase == GamePhaseEnum.Game:
-		_change_player()
+	#if not _actual_player._ball_enabled_state and actual_phase == GamePhaseEnum.Game:
+		#_change_player()
 
 	_actual_player._change_mouse_color()
 	print(_actual_player.name + " is playing")
@@ -190,15 +196,19 @@ func _change_phase(new_phase):
 	for player in _player_list:
 		player._game_phase = actual_phase
 
-func _player_finished():
-	players_finished += 1
+func _player_finished(player_finished):
+	if player_finished not in players_finished:
+		players_finished.append(player_finished) 
 	
-	if players_finished >= _player_list.size():
+	for player in players_finished:
+		print("player has finished")
+	
+	if players_finished.size() == _player_list.size():
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		await get_tree().create_timer(1).timeout
 		ObjectSelectionMenu.show()
 		ObjectSelectionMenu._activate()
-		players_finished = 0
+		players_finished.clear()
 
 func _calculate_players_scores():
 	var puntos_base = 100

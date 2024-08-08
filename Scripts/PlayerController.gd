@@ -101,7 +101,7 @@ func _process(delta):
 	
 	if _ball != null and _ball.finish:
 		_has_ended = true
-		GameManager._player_finished()
+		GameManager._player_finished(self)
 		_ball.finish = false
 		_has_ended = false
 	
@@ -116,7 +116,7 @@ func _input(event):
 	
 	_joystick_movement()
 	
-	if _available:  # Solo procesa el input del mouse y táctil si no se usa el joystick
+	if _available: 
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed(controller_strings[4]):
 			
 			await get_tree().create_timer(0.1).timeout
@@ -135,9 +135,10 @@ func _input(event):
 				_is_mouse_down = event.is_pressed()
 				if not _is_mouse_down:
 					_mouse_released()
-		elif event is InputEventScreenTouch and _game_phase == GameManager.GamePhaseEnum.Game:
+		elif event is InputEventScreenTouch and (_game_phase == GameManager.GamePhaseEnum.Game or _game_phase == GameManager.GamePhaseEnum.GameEditModeOn):
 			_is_touch_down = event.is_pressed()
 			_touch_position = event.position
+			
 			if not _is_touch_down:
 				_touch_released()
 		
