@@ -137,16 +137,16 @@ func place_other_tiles(floorToLoad):
 		var local_pos = tilemap.to_local(mouse_pos)
 		var cell = tilemap.local_to_map(local_pos)
 		if previous_cell != cell : 
-			# Check if there is a tile at the position
-			var tile_id = tilemap.get_cell_source_id(0, cell)  # Assuming you want to check the first layer (0)
-			if tile_id != -1:  # If there is a tile, allow placement
+			var tile_id = tilemap.get_cell_source_id(0, cell)  
+			if tile_id != -1: 
 				var floorToInstance = floorToLoad.instantiate()
 				var cell_position = tilemap.map_to_local(cell)
-				#floorToInstance.layer = 0
-				floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
+				var grid_size = tilemap.tile_set.tile_size
+				var snapped_position = Vector2(snapped(cell_position.x, grid_size.x), snapped(cell_position.y, grid_size.y))
+				floorToInstance.position = tilemap.to_global(snapped_position)
 				objects.add_child(floorToInstance)
 				previous_cell = cell
-
+				
 func remove_tile(numero_de_terreno):
 	autotiler.update_terrains_data()
 	

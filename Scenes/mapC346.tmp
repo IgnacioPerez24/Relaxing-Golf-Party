@@ -1,0 +1,796 @@
+[gd_scene load_steps=55 format=3 uid="uid://y4fi6712ukml"]
+
+[ext_resource type="Script" path="res://Scripts/Map Editor.gd" id="1_d0ii8"]
+[ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="2_vofxv"]
+[ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="3_o54kn"]
+[ext_resource type="PackedScene" uid="uid://7opgqja03hld" path="res://Scenes/Main Camera.tscn" id="3_ofe8e"]
+[ext_resource type="AudioStream" uid="uid://bcrd4rj88x2jf" path="res://Sounds/Put_item.mp3" id="4_g1562"]
+[ext_resource type="Script" path="res://Scripts/grid drawer.gd" id="5_tuufg"]
+[ext_resource type="Texture2D" uid="uid://dkcxm5vqulaqs" path="res://Sprites/Items Image/flag.png" id="7_soy6w"]
+[ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="7_xm51i"]
+[ext_resource type="Texture2D" uid="uid://dxssfthjwkm0p" path="res://Sprites/Items Image/Chew.png" id="8_74tws"]
+[ext_resource type="PackedScene" uid="uid://coqlfuqnutp2n" path="res://Objects/Hole.tscn" id="9_a426e"]
+[ext_resource type="Texture2D" uid="uid://do60ltgvk8mr" path="res://Sprites/Items Image/bush.png" id="10_ctc1h"]
+[ext_resource type="Texture2D" uid="uid://bum4cglgc2tah" path="res://Sprites/Items Image/CandyGolf.png" id="11_5ygx7"]
+[ext_resource type="Texture2D" uid="uid://d02y8livdutbd" path="res://Sprites/Items Image/BoxingGlove.png" id="12_27hn7"]
+[ext_resource type="PackedScene" uid="uid://dx15qm6w2spvm" path="res://Objects/Items/Chew.tscn" id="12_oxhb1"]
+[ext_resource type="Texture2D" uid="uid://dntreccvlhbd6" path="res://Sprites/Items Image/Bounceless.png" id="13_d06rb"]
+[ext_resource type="PackedScene" uid="uid://cc1exj2unm6n1" path="res://Objects/Items/Bush.tscn" id="14_4hofk"]
+[ext_resource type="Texture2D" uid="uid://btsjir63h3ig5" path="res://Sprites/Items Image/snake.png" id="14_43xsq"]
+[ext_resource type="Texture2D" uid="uid://ccbw3ofluu31a" path="res://Sprites/Items Image/Tnt.png" id="15_k18du"]
+[ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="16_cpt6n"]
+[ext_resource type="Texture2D" uid="uid://cb4f8b1iyj6r0" path="res://Sprites/Items Image/Incognito.png" id="16_ea5tu"]
+[ext_resource type="Texture2D" uid="uid://cuiqig23gx3y" path="res://Sprites/Items Image/Change_position1.png" id="17_u1vkb"]
+[ext_resource type="PackedScene" uid="uid://wcdy5wjohw6y" path="res://Objects/Items/Boxing_Glove.tscn" id="18_1o25y"]
+[ext_resource type="Texture2D" uid="uid://3osvg823uq08" path="res://Sprites/Items Image/BlackHole.png" id="18_k0rbq"]
+[ext_resource type="Texture2D" uid="uid://cp4ci1aaobcb0" path="res://Sprites/Items Image/Kart.png" id="19_gpr2c"]
+[ext_resource type="Texture2D" uid="uid://b07iwhrvspnvj" path="res://Sprites/Items Image/dumbbell.png" id="20_3muh1"]
+[ext_resource type="PackedScene" uid="uid://kw36eg326rs1" path="res://Objects/Items/Bounceless.tscn" id="20_b64al"]
+[ext_resource type="Texture2D" uid="uid://doqikeal2qv2h" path="res://Sprites/Items Image/ZigZag.png" id="21_worb6"]
+[ext_resource type="PackedScene" uid="uid://c5euqypgyxwju" path="res://Objects/Items/Snake.tscn" id="22_7xgn7"]
+[ext_resource type="Script" path="res://Scripts/MouseGuiControllMapEditor.gd" id="23_cng6j"]
+[ext_resource type="PackedScene" uid="uid://22i2k1f8xgt1" path="res://Objects/Items/TNT.tscn" id="24_3sjk8"]
+[ext_resource type="PackedScene" uid="uid://dhq7w0dfvpjnk" path="res://Objects/Items/Incognito.tscn" id="26_08cug"]
+[ext_resource type="PackedScene" uid="uid://b0iwujgg3vg6e" path="res://Objects/Items/Change_Position.tscn" id="28_11amc"]
+[ext_resource type="PackedScene" uid="uid://cllt1illilwve" path="res://Objects/Items/Black_Hole.tscn" id="30_6m1jc"]
+[ext_resource type="PackedScene" uid="uid://beqeldx6emutj" path="res://Objects/Items/Path_Cart.tscn" id="32_duhc1"]
+[ext_resource type="PackedScene" uid="uid://p1bc2nqgfw0c" path="res://Objects/Items/dumbbell.tscn" id="34_unuu2"]
+[ext_resource type="PackedScene" uid="uid://bbia542xp05oj" path="res://Objects/Items/ZigZag.tscn" id="36_d0yod"]
+[ext_resource type="PackedScene" uid="uid://c6w7w0drxw8lp" path="res://Objects/Items/ghost.tscn" id="37_dba65"]
+[ext_resource type="Texture2D" uid="uid://0peydgf5ywvt" path="res://Sprites/Items Image/Sand.png" id="37_f60me"]
+[ext_resource type="Texture2D" uid="uid://c3b4qg5p2efag" path="res://Sprites/Items/Ghost/Ghost1.png" id="37_y0qh2"]
+[ext_resource type="PackedScene" uid="uid://dxhgobnd7yx55" path="res://Objects/Items/grenade.tscn" id="38_ixu12"]
+[ext_resource type="Texture2D" uid="uid://lup1okmk62ob" path="res://Sprites/Items Image/Land.png" id="38_qr0f5"]
+[ext_resource type="Texture2D" uid="uid://ckxx44ba063e6" path="res://Sprites/Items/Grenade/Grenade.png" id="39_gq0iy"]
+[ext_resource type="Texture2D" uid="uid://b01lfykr31710" path="res://Sprites/Items Image/Water.png" id="39_kl5r4"]
+[ext_resource type="PackedScene" uid="uid://beegax7dqap3t" path="res://Objects/Items/mirror_shot.tscn" id="39_volub"]
+[ext_resource type="PackedScene" uid="uid://b6cmr3ucfeebb" path="res://Objects/Items/no_aim.tscn" id="40_cq26g"]
+[ext_resource type="Texture2D" uid="uid://c2sra276q73nh" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-1.png" id="40_tm818"]
+[ext_resource type="Texture2D" uid="uid://bj14qa0tc0mwq" path="res://Sprites/Items/MirrorShot/mirrorShot.png" id="41_cqkq8"]
+[ext_resource type="PackedScene" uid="uid://c2ndi6uh8okom" path="res://Scenes/players_position.tscn" id="41_nckks"]
+[ext_resource type="PackedScene" uid="uid://db5ge65bpxusc" path="res://Objects/Items/Box.tscn" id="41_smh23"]
+[ext_resource type="Texture2D" uid="uid://u34qppso4lqm" path="res://Sprites/Items/No Aim/no aim.png" id="43_p52kn"]
+[ext_resource type="Texture2D" uid="uid://bc56r1mcirn42" path="res://Sprites/Items/Box/Box.png" id="45_hcmcw"]
+
+[sub_resource type="Theme" id="Theme_riqi5"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 24
+
+[sub_resource type="Gradient" id="Gradient_ix0bg"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mj5ko"]
+gradient = SubResource("Gradient_ix0bg")
+
+[node name="Map Editor" type="Node2D"]
+script = ExtResource("1_d0ii8")
+
+[node name="Gui controller" type="Node" parent="."]
+script = ExtResource("23_cng6j")
+
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="Main Camera" parent="." instance=ExtResource("3_ofe8e")]
+zoom = Vector2(5.555, 5.555)
+
+[node name="World" parent="." instance=ExtResource("2_vofxv")]
+z_index = -5
+
+[node name="World Water" parent="." instance=ExtResource("2_vofxv")]
+z_index = -4
+
+[node name="World Sand" parent="." instance=ExtResource("2_vofxv")]
+z_index = -4
+
+[node name="Water" parent="." instance=ExtResource("3_o54kn")]
+position = Vector2(-4, -1)
+metadata/terrain_autotiler = {
+"layers": {
+0: {
+"locked_cells": {}
+}
+},
+"version": "0.3.0"
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_g1562")
+volume_db = -21.466
+pitch_scale = 1.6
+
+[node name="grid drawer" type="Node2D" parent="."]
+position = Vector2(-400, -400)
+script = ExtResource("5_tuufg")
+grid_color = Color(0, 0.458824, 0.2, 0.258824)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -238.0
+offset_top = 19.0
+offset_right = 239.0
+offset_bottom = 61.0
+grow_horizontal = 2
+theme = SubResource("Theme_riqi5")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 110
+
+[node name="Load Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "LOAD MAP"
+script = ExtResource("7_xm51i")
+
+[node name="Save Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "SAVE MAP"
+script = ExtResource("7_xm51i")
+
+[node name="Clear Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "CLEAR MAP"
+script = ExtResource("7_xm51i")
+
+[node name="Play Map Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "PLAY MAP"
+script = ExtResource("7_xm51i")
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.964706)
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -381.0
+offset_top = -166.0
+offset_right = 369.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/PanelContainer2"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 1
+columns = 10
+
+[node name="Flag Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("7_soy6w")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("9_a426e")
+
+[node name="Chewing Gum Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("8_74tws")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("12_oxhb1")
+
+[node name="Bush Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("10_ctc1h")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("14_4hofk")
+
+[node name="Candy Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("11_5ygx7")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("16_cpt6n")
+
+[node name="Boxing Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("12_27hn7")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("18_1o25y")
+
+[node name="Bounceless Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("13_d06rb")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("20_b64al")
+
+[node name="Snake Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("14_43xsq")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("22_7xgn7")
+
+[node name="Tnt Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("15_k18du")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("24_3sjk8")
+
+[node name="Incognito Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("16_ea5tu")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("26_08cug")
+
+[node name="Position change Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("17_u1vkb")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("28_11amc")
+
+[node name="Black hole Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("18_k0rbq")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("30_6m1jc")
+
+[node name="Kart Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("19_gpr2c")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("32_duhc1")
+
+[node name="Dumbell Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("20_3muh1")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("34_unuu2")
+
+[node name="ZigZag Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("21_worb6")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("36_d0yod")
+
+[node name="Ghost Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("37_y0qh2")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("37_dba65")
+
+[node name="Grenade Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("39_gq0iy")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("38_ixu12")
+
+[node name="Mirror Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("41_cqkq8")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("39_volub")
+
+[node name="NoAim Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("43_p52kn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("40_cq26g")
+
+[node name="Box Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("45_hcmcw")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("41_smh23")
+
+[node name="Null Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = SubResource("GradientTexture2D_mj5ko")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("41_smh23")
+
+[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.964706)
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_top = -283.0
+offset_right = 159.0
+offset_bottom = -207.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/PanelContainer3"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 1
+columns = 4
+
+[node name="Sand Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("37_f60me")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Land Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("38_qr0f5")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Water Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "fffff"
+icon = ExtResource("39_kl5r4")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+
+[node name="Player Button" type="Button" parent="CanvasLayer/PanelContainer3/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+action_mode = 0
+text = "
+"
+icon = ExtResource("40_tm818")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_xm51i")
+packed_scene = ExtResource("41_nckks")
+
+[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -643.0
+offset_top = 20.0
+offset_right = -499.0
+offset_bottom = 59.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/PanelContainer4"]
+layout_mode = 2
+placeholder_text = "Insert map name"
+
+[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 476.0
+offset_top = 21.0
+offset_right = 710.0
+offset_bottom = 63.0
+grow_horizontal = 2
+
+[node name="OptionButton" type="OptionButton" parent="CanvasLayer/PanelContainer5"]
+layout_mode = 2
+item_count = 1
+popup/item_0/text = "Select Map"
+popup/item_0/id = 0
+
+[connection signal="is_on_button" from="Gui controller" to="." method="_on_node_is_on_button"]
+[connection signal="not_on_button" from="Gui controller" to="." method="_on_node_not_on_button"]
+[connection signal="packed_scene_changed" from="Gui controller" to="." method="_on_gui_controller_packed_scene_changed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Load Button" to="Gui controller" method="_on_load_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Load Button" to="Gui controller" method="_on_button_2_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Load Button" to="." method="_load_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Save Button" to="Gui controller" method="_on_save_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Save Button" to="Gui controller" method="_on_save_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Save Button" to="." method="_save_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Clear Button" to="Gui controller" method="_on_save_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Clear Button" to="Gui controller" method="_on_save_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Clear Button" to="." method="_save_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Clear Button" to="." method="_on_clear_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Play Map Button" to="Gui controller" method="_on_save_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Play Map Button" to="Gui controller" method="_on_save_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/HBoxContainer/Play Map Button" to="." method="_on_play_map_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Gui controller" method="_on_flag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Gui controller" method="_on_flag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Flag Button" to="Gui controller" method="_on_flag_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Chewing Gum Button" to="Gui controller" method="_on_chewing_gum_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Chewing Gum Button" to="Gui controller" method="_on_chewing_gum_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Chewing Gum Button" to="Gui controller" method="_on_chewing_gum_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Bush Button" to="Gui controller" method="_on_bush_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Bush Button" to="Gui controller" method="_on_bush_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Bush Button" to="Gui controller" method="_on_bush_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Candy Button" to="Gui controller" method="_on_candy_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Candy Button" to="Gui controller" method="_on_candy_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Candy Button" to="Gui controller" method="_on_candy_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Boxing Button" to="Gui controller" method="_on_boxing_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Boxing Button" to="Gui controller" method="_on_boxing_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Boxing Button" to="Gui controller" method="_on_boxing_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Bounceless Button" to="Gui controller" method="_on_bounceless_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Bounceless Button" to="Gui controller" method="_on_bounceless_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Bounceless Button" to="Gui controller" method="_on_bounceless_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Snake Button" to="Gui controller" method="_on_snake_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Snake Button" to="Gui controller" method="_on_snake_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Snake Button" to="Gui controller" method="_on_snake_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Tnt Button" to="Gui controller" method="_on_tnt_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Tnt Button" to="Gui controller" method="_on_tnt_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Tnt Button" to="Gui controller" method="_on_tnt_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Incognito Button" to="Gui controller" method="_on_incognito_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Incognito Button" to="Gui controller" method="_on_incognito_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Incognito Button" to="Gui controller" method="_on_incognito_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Position change Button" to="Gui controller" method="_on_position_change_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Position change Button" to="Gui controller" method="_on_position_change_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Position change Button" to="Gui controller" method="_on_position_change_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Black hole Button" to="Gui controller" method="_on_black_hole_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Black hole Button" to="Gui controller" method="_on_black_hole_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Black hole Button" to="Gui controller" method="_on_black_hole_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Kart Button" to="Gui controller" method="_on_kart_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Kart Button" to="Gui controller" method="_on_kart_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Kart Button" to="Gui controller" method="_on_kart_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Dumbell Button" to="Gui controller" method="_on_dumbell_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Dumbell Button" to="Gui controller" method="_on_dumbell_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Dumbell Button" to="Gui controller" method="_on_dumbell_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/ZigZag Button" to="Gui controller" method="_on_zig_zag_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Ghost Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Ghost Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Ghost Button" to="Gui controller" method="_on_ghost_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Grenade Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Grenade Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Grenade Button" to="Gui controller" method="_on_grenade_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Mirror Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Mirror Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Mirror Button" to="Gui controller" method="_on_mirror_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/NoAim Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/NoAim Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/NoAim Button" to="Gui controller" method="_on_no_aim_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Box Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Box Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Box Button" to="Gui controller" method="_on_box_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer2/GridContainer/Null Button" to="Gui controller" method="_on_zig_zag_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer2/GridContainer/Null Button" to="Gui controller" method="_on_zig_zag_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer2/GridContainer/Null Button" to="Gui controller" method="_on_null_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer3/GridContainer/Sand Button" to="Gui controller" method="_on_sand_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer3/GridContainer/Sand Button" to="Gui controller" method="_on_sand_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Sand Button" to="." method="_on_sand_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer3/GridContainer/Land Button" to="Gui controller" method="_on_land_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer3/GridContainer/Land Button" to="Gui controller" method="_on_land_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Land Button" to="." method="_on_land_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer3/GridContainer/Water Button" to="Gui controller" method="_on_water_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer3/GridContainer/Water Button" to="Gui controller" method="_on_water_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Water Button" to="." method="_on_water_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer3/GridContainer/Player Button" to="Gui controller" method="_on_water_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer3/GridContainer/Player Button" to="Gui controller" method="_on_water_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer3/GridContainer/Player Button" to="Gui controller" method="_on_player_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer4/TextEdit" to="Gui controller" method="_on_text_edit_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer4/TextEdit" to="Gui controller" method="_on_text_edit_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer5" to="Gui controller" method="_on_panel_container_5_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer5" to="Gui controller" method="_on_panel_container_5_mouse_exited"]
+[connection signal="item_focused" from="CanvasLayer/PanelContainer5/OptionButton" to="." method="_on_option_button_item_focused"]
+[connection signal="item_focused" from="CanvasLayer/PanelContainer5/OptionButton" to="Gui controller" method="_on_option_button_item_focused"]
+[connection signal="item_selected" from="CanvasLayer/PanelContainer5/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer5/OptionButton" to="Gui controller" method="_on_option_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer5/OptionButton" to="Gui controller" method="_on_option_button_mouse_exited"]
