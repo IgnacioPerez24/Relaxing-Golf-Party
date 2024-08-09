@@ -32,7 +32,7 @@ var _selected_object
 @onready var audio = $AudioStreamPlayer
 
 
-@onready var tilemap = $World
+@onready var tilemap : TileMap = $World
 @onready var tilemap_water = $"World Water"
 @onready var tilemap_sand = $"World Sand"
 
@@ -136,19 +136,16 @@ func place_other_tiles(floorToLoad):
 		var mouse_pos = tilemap.get_global_mouse_position()
 		var local_pos = tilemap.to_local(mouse_pos)
 		var cell = tilemap.local_to_map(local_pos)
-		var cell_origin = tilemap.map_to_local(cell)
-		if local_pos.x < cell_origin.x:
-			cell.x -= 1
-		if local_pos.y < cell_origin.y:
-				cell.y -= 1
 		if previous_cell != cell : 
-			
-			var floorToInstance = floorToLoad.instantiate()
-			var cell_position = tilemap.map_to_local(Vector2(cell))
-			#floorToInstance.layer = 0
-			floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
-			objects.add_child(floorToInstance)
-			previous_cell = cell
+			# Check if there is a tile at the position
+			var tile_id = tilemap.get_cell_source_id(0, cell)  # Assuming you want to check the first layer (0)
+			if tile_id != -1:  # If there is a tile, allow placement
+				var floorToInstance = floorToLoad.instantiate()
+				var cell_position = tilemap.map_to_local(cell)
+				#floorToInstance.layer = 0
+				floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
+				objects.add_child(floorToInstance)
+				previous_cell = cell
 
 func remove_tile(numero_de_terreno):
 	autotiler.update_terrains_data()
