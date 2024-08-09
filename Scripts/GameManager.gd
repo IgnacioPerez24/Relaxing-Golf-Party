@@ -203,24 +203,22 @@ func _player_finished(player_finished):
 		print("player has finished")
 	
 	if players_finished.size() == _player_list.size():
-		_calculate_players_scores()
 		_change_phase(GamePhaseEnum.ItemSelectionMenu)
 		await get_tree().create_timer(1).timeout
 		ObjectSelectionMenu.show()
 		ObjectSelectionMenu._activate()
 		players_finished.clear()
 
-func _calculate_players_scores():
+func _calculate_player_score(player):
 	var puntos_base = 100
 	var factor_de_penalizacion = 10.0
 	
-	for player in _win_player_list:
-		var tiros = player.shots
-		var puntos = max(0, puntos_base - (tiros * factor_de_penalizacion))
-		if puntos < 0:
-			puntos = 0
-		player.score += puntos
-		print(str(player.get_name()) + " has " + str(player.score) + " points")
+	var tiros = player.shots
+	var puntos = max(0, puntos_base - (tiros * factor_de_penalizacion))
+	if puntos < 0:
+		puntos = 0
+	player.score += puntos
+	print(str(player.get_name()) + " has " + str(player.score) + " points")
 		
 func _item_placed():
 	items_placed += 1
