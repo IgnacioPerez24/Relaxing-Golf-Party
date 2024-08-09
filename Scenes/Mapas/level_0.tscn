@@ -59,5 +59,3 @@ environment = SubResource("Environment_amfmx")
 
 [node name="Grenade" parent="." instance=ExtResource("9_gv53m")]
 position = Vector2(-33, -33)
-
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

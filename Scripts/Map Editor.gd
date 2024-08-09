@@ -132,22 +132,23 @@ func place_tiles(numero_de_terreno : int): # 3 es Land 4 es Water 5 es Sand
 			previous_tile_position = tile_mouse_pos
 
 func place_other_tiles(floorToLoad):
-	var mouse_pos = tilemap.get_global_mouse_position()
-	var local_pos = tilemap.to_local(mouse_pos)
-	var cell = tilemap.local_to_map(local_pos)
-	var cell_origin = tilemap.map_to_local(cell)
-	if local_pos.x < cell_origin.x:
-		cell.x -= 1
-	if local_pos.y < cell_origin.y:
-			cell.y -= 1
-	if previous_cell != cell : 
-		
-		var floorToInstance = floorToLoad.instantiate()
-		var cell_position = tilemap.map_to_local(Vector2(cell))
-		#floorToInstance.layer = 0
-		floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
-		objects.add_child(floorToInstance)
-		previous_cell = cell
+	if floorToLoad :
+		var mouse_pos = tilemap.get_global_mouse_position()
+		var local_pos = tilemap.to_local(mouse_pos)
+		var cell = tilemap.local_to_map(local_pos)
+		var cell_origin = tilemap.map_to_local(cell)
+		if local_pos.x < cell_origin.x:
+			cell.x -= 1
+		if local_pos.y < cell_origin.y:
+				cell.y -= 1
+		if previous_cell != cell : 
+			
+			var floorToInstance = floorToLoad.instantiate()
+			var cell_position = tilemap.map_to_local(Vector2(cell))
+			#floorToInstance.layer = 0
+			floorToInstance.position = cell_position + Vector2(tilemap.tile_set.tile_size.x , tilemap.tile_set.tile_size.y) / 2
+			objects.add_child(floorToInstance)
+			previous_cell = cell
 
 func remove_tile(numero_de_terreno):
 	autotiler.update_terrains_data()

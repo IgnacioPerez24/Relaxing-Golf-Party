@@ -323,3 +323,10 @@ func _on_box_button_pressed():
 	if button is AnimatedButton:
 		selected_button_packed_scene = button.packed_scene
 		packed_scene_changed.emit()
+
+
+func _on_null_button_pressed():
+	var button = $"../CanvasLayer/PanelContainer2/GridContainer/Null Button"
+	if button is AnimatedButton:
+		selected_button_packed_scene = null
+		packed_scene_changed.emit()
