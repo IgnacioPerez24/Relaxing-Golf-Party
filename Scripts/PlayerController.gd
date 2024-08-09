@@ -126,6 +126,8 @@ func _input(event):
 		elif _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event is InputEventScreenTouch:
 			await get_tree().create_timer(0.1).timeout
 			instantiate_object()
+			await get_tree().create_timer(0.1).timeout
+			GameManager._change_player()
 			
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
@@ -134,11 +136,11 @@ func _input(event):
 				if not _is_mouse_down:
 					_mouse_released()
 		elif event is InputEventScreenTouch and (_game_phase == GameManager.GamePhaseEnum.Game or _game_phase == GameManager.GamePhaseEnum.GameEditModeOn):
-			_is_touch_down = event.is_pressed()
-			_touch_position = event.position
-			
-			if not _is_touch_down:
-				_touch_released()
+			if event.index == 0:
+				_is_touch_down = event.is_pressed()
+				_touch_position = event.position
+				if not _is_touch_down:
+					_touch_released()
 		
 		if _is_mouse_down:
 			_mouse_position = get_local_mouse_position()
@@ -222,12 +224,10 @@ func _mouse_released():
 
 func _touch_released():
 	if _available and _touch_position != null and _ball != null:
-		if _ball._is_enabled and not _ball.is_moving():
-			_ball.ball_shot(_ball_force)
-			_apply_shot(_ball)
+		_ball.ball_shot(_ball_force)
+		_apply_shot(_ball)
+		_touch_position = Vector2()
 	
-	if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn:
-		GameManager._change_player()
 
 func _apply_shot(_item_to_shot):
 	if _available and _mouse_position != null and _item_to_shot != null:
