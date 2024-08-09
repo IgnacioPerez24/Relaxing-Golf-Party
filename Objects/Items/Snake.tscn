@@ -68,9 +68,9 @@ _data = {
 [node name="Snake" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_wvy3q")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Object"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Object"]]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_kur8u")
 

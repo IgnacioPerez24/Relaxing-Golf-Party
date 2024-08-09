@@ -120,10 +120,10 @@ _data = {
 [node name="Grenade" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_2sev6")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Object"]]
 position = Vector2(0, -1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Object"]]
 position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_kcegc")
 

@@ -72,12 +72,12 @@ _data = {
 [node name="Bounceless" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_2xtve")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Object"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Object"]]
 shape = SubResource("RectangleShape2D_4bs5y")
 
-[node name="Bounceless-1" type="Sprite2D" parent="."]
+[node name="Bounceless-1" type="Sprite2D" parent="." groups=["Destructible_Object"]]
 texture = ExtResource("2_4wtmm")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

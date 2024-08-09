@@ -99,7 +99,7 @@ libraries = {
 }
 autoplay = "Idle"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["Destructible_Object"]]
 texture = ExtResource("4_536ng")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

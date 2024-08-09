@@ -123,10 +123,10 @@ _data = {
 [node name="NoAim" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_eijbl")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Object"]]
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Object"]]
 shape = SubResource("CircleShape2D_38xbe")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

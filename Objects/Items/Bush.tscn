@@ -85,10 +85,10 @@ z_index = 2
 position = Vector2(6, -1)
 texture = ExtResource("1_4ksm0")
 
-[node name="StaticBody2D" type="Area2D" parent="."]
+[node name="StaticBody2D" type="Area2D" parent="." groups=["Destructible_Object"]]
 position = Vector2(-1, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" groups=["Destructible_Object"]]
 position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_lfrs1")
 

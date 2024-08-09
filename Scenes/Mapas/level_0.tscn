@@ -42,9 +42,11 @@ scale = Vector2(0.129013, 0.129013)
 [node name="Main Camera" parent="." instance=ExtResource("6_w87x5")]
 position = Vector2(6, -40)
 ignore_rotation = false
-zoom = Vector2(7.925, 7.925)
+zoom = Vector2(5.73, 5.73)
 
 [node name="playersPosition" parent="." instance=ExtResource("7_o5sa5")]
 position = Vector2(-56, -40)
 
 [node name="Pause" parent="." instance=ExtResource("8_o5e1k")]
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

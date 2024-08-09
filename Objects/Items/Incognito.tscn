@@ -72,9 +72,9 @@ script = ExtResource("1_fm35j")
 [node name="Incognito" type="Sprite2D" parent="."]
 texture = ExtResource("2_u5us4")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Object"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Object"]]
 shape = SubResource("CircleShape2D_bw7k7")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
