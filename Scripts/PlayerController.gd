@@ -119,16 +119,14 @@ func _input(event):
 	if _available: 
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed(controller_strings[4]):
 			
+			instantiate_object()
 			await get_tree().create_timer(0.1).timeout
-			var BoxInstance = _item_selected.instantiate()
-			BoxInstance.position = get_global_mouse_position()
-			var instanceAnimation = _item_instancer_animation.instantiate()
-			instanceAnimation.position = BoxInstance.position
-			get_tree().get_root().add_child(BoxInstance)
-			get_tree().get_root().add_child(instanceAnimation)
-			GameManager._item_placed()
-			GameManager.SceneItems.append(BoxInstance)
 			GameManager._change_player()
+		
+		elif _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event is InputEventScreenTouch:
+			await get_tree().create_timer(0.1).timeout
+			instantiate_object()
+			
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
 			if event.button_index == MOUSE_BUTTON_LEFT:
@@ -150,6 +148,21 @@ func _input(event):
 			_mouse_position = null
 		queue_redraw()
 #endregion
+
+
+func instantiate_object():
+	
+	if _item_selected:
+		var BoxInstance = _item_selected.instantiate()
+		BoxInstance.position = get_global_mouse_position()
+		var instanceAnimation = _item_instancer_animation.instantiate()
+		instanceAnimation.position = BoxInstance.position
+		get_tree().get_root().add_child(BoxInstance)
+		get_tree().get_root().add_child(instanceAnimation)
+		GameManager._item_placed()
+		GameManager.SceneItems.append(BoxInstance)
+		_item_selected = null
+
 
 #region Funciones de Dibujado
 func _draw():
@@ -212,6 +225,9 @@ func _touch_released():
 		if _ball._is_enabled and not _ball.is_moving():
 			_ball.ball_shot(_ball_force)
 			_apply_shot(_ball)
+	
+	if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn:
+		GameManager._change_player()
 
 func _apply_shot(_item_to_shot):
 	if _available and _mouse_position != null and _item_to_shot != null:
