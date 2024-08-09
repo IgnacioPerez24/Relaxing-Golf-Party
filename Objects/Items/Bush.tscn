@@ -67,7 +67,7 @@ _data = {
 "RESET": SubResource("Animation_o1frm")
 }
 
-[node name="Bush" type="Node2D"]
+[node name="Bush" type="Node2D" groups=["Destructible_Object"]]
 position = Vector2(1, 0)
 script = ExtResource("1_638dg")
 

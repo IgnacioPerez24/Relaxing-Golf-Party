@@ -120,7 +120,7 @@ _data = {
 "idle": SubResource("Animation_d57xt")
 }
 
-[node name="NoAim" type="Node2D"]
+[node name="NoAim" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_eijbl")
 
 [node name="Area2D" type="Area2D" parent="."]

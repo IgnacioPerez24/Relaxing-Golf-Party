@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tpf3"]
 size = Vector2(10, 10)
 
-[node name="ZigZag" type="Node2D"]
+[node name="ZigZag" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_wdywy")
 
 [node name="Area2D" type="Area2D" parent="."]

@@ -87,7 +87,7 @@ _data = {
 "RESET": SubResource("Animation_1i3n5")
 }
 
-[node name="Ghost" type="Node2D"]
+[node name="Ghost" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_id5la")
 
 [node name="Area2D" type="Area2D" parent="."]

@@ -65,7 +65,7 @@ _data = {
 "RESET": SubResource("Animation_sqp6q")
 }
 
-[node name="Snake" type="Node2D"]
+[node name="Snake" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_wvy3q")
 
 [node name="Area2D" type="Area2D" parent="."]

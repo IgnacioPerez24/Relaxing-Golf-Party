@@ -116,7 +116,7 @@ _data = {
 "grabbed": SubResource("Animation_vb41c")
 }
 
-[node name="MirrorShot" type="Node2D"]
+[node name="MirrorShot" type="Node2D" groups=["Destructible_Object"]]
 script = ExtResource("1_mrb2k")
 
 [node name="Area2D" type="Area2D" parent="."]

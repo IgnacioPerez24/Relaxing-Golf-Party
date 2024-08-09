@@ -1,20 +1,69 @@
-[gd_scene load_steps=5 format=3 uid="uid://djqb4ufy1vg8h"]
+[gd_scene load_steps=7 format=3 uid="uid://djqb4ufy1vg8h"]
 
 [ext_resource type="Script" path="res://Scripts/Limits.gd" id="1_slyb1"]
 [ext_resource type="Texture2D" uid="uid://cebj14h3evcgq" path="res://Sprites/Limit.png" id="2_06phx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m2th7"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_jggik"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_06phx")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}]
+[sub_resource type="Animation" id="Animation_jaa84"]
+resource_name = "Item_deleted"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_06phx")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.8, 1.8), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k4u88"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_06phx")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_842pj"]
+_data = {
+"Item_deleted": SubResource("Animation_jaa84"),
+"RESET": SubResource("Animation_k4u88")
+}
 
 [node name="Limits" type="Area2D"]
 collision_layer = 32
@@ -23,8 +72,13 @@ script = ExtResource("1_slyb1")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_m2th7")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_jggik")
+[node name="AnimatedSprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_06phx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_842pj")
+}
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
