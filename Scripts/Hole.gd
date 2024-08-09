@@ -27,7 +27,6 @@ func _on_body_entered(body):
 			body._disable()
 			var player_entered = body.player
 			GameManager._win_player_list.append(player_entered)
-			GameManager._player_finished(player_entered)
 			await get_tree().create_timer(0.2).timeout
 			if GameManager._actual_player in GameManager._win_player_list:
 				GameManager._change_player()

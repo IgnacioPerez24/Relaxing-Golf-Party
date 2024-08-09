@@ -24,8 +24,7 @@ func _on_area_2d_body_entered(body):
 		await get_tree().create_timer(0.1).timeout
 		body._disable()
 		var player_entered = body.player
-		body._shoot_number = 10
-		GameManager._win_player_list.append(player_entered)
+		GameManager._lost_player_list.append(player_entered)
 		audio.playing = true
 
 
