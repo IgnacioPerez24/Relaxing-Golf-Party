@@ -5,5 +5,3 @@ signal players_position_ready()
 
 func _ready():
 	players_position_ready.emit()
-
-

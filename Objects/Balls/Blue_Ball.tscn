@@ -238,8 +238,8 @@ z_index = 1
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_fx84q")
 gravity_scale = 0.0
-max_contacts_reported = 1
 contact_monitor = true
+max_contacts_reported = 1
 linear_damp = 1.0
 script = ExtResource("1_uy86h")
 
