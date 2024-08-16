@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dxp7btra8304s"]
+[gd_scene load_steps=31 format=3 uid="uid://dxp7btra8304s"]
 
 [ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_8iudf"]
 [ext_resource type="Script" path="res://Scripts/PlayerSelectorMenu.gd" id="1_sjea1"]
@@ -6,6 +6,27 @@
 [ext_resource type="Script" path="res://Scripts/PlayerSelectorbutton.gd" id="3_oaby6"]
 [ext_resource type="Script" path="res://Scripts/maxScore.gd" id="4_e1fu7"]
 [ext_resource type="Script" path="res://addons/animatedbutton/AnimatedButton.gd" id="6_74dgy"]
+[ext_resource type="Texture2D" uid="uid://0a2orwmwwhw5" path="res://Sprites/UI/Player Selector/1PlayerController1.png" id="7_mn55l"]
+[ext_resource type="Texture2D" uid="uid://ccc8nnld0hpxc" path="res://Sprites/UI/Player Selector/1PlayerController3.png" id="8_rc7ts"]
+[ext_resource type="Texture2D" uid="uid://tdrwnx7uehyh" path="res://Sprites/UI/Player Selector/1PlayerController2.png" id="9_be2et"]
+[ext_resource type="Texture2D" uid="uid://d2svdu1lybp34" path="res://Sprites/UI/Player Selector/4PlayersController1.png" id="10_fjljo"]
+[ext_resource type="Texture2D" uid="uid://blnws1cl1scji" path="res://Sprites/UI/Player Selector/4PlayersController2.png" id="10_u1ddq"]
+[ext_resource type="Texture2D" uid="uid://bulntq3gjxwty" path="res://Sprites/UI/Player Selector/4PlayersController3.png" id="11_d4nup"]
+[ext_resource type="Texture2D" uid="uid://yq77tmfx0ccx" path="res://Sprites/UI/Player Selector/StartGame1.png" id="13_cq1gi"]
+[ext_resource type="Texture2D" uid="uid://cxiq52r0yojy5" path="res://Sprites/UI/Player Selector/StartGame3.png" id="14_58i0j"]
+[ext_resource type="Texture2D" uid="uid://b25ld8x4r8d8w" path="res://Sprites/UI/Player Selector/StartGame2.png" id="15_fsdxl"]
+[ext_resource type="Texture2D" uid="uid://wflqcsjpwpvo" path="res://Sprites/UI/Player Selector/PlayersAmount/1Player1.png" id="16_gyi5c"]
+[ext_resource type="Texture2D" uid="uid://c80aswlj6ki28" path="res://Sprites/UI/Player Selector/PlayersAmount/1Player3.png" id="17_4d04l"]
+[ext_resource type="Texture2D" uid="uid://davikk8i2q0if" path="res://Sprites/UI/Player Selector/PlayersAmount/1Player2.png" id="18_ymou2"]
+[ext_resource type="Texture2D" uid="uid://cdn5l60h34baf" path="res://Sprites/UI/Player Selector/PlayersAmount/3Player1.png" id="19_vic0b"]
+[ext_resource type="Texture2D" uid="uid://ci3wvr510o207" path="res://Sprites/UI/Player Selector/PlayersAmount/3Player3.png" id="20_0cnkl"]
+[ext_resource type="Texture2D" uid="uid://bwooirw1f8sk8" path="res://Sprites/UI/Player Selector/PlayersAmount/2Player1.png" id="20_m2tnl"]
+[ext_resource type="Texture2D" uid="uid://duwvl2xsreggm" path="res://Sprites/UI/Player Selector/PlayersAmount/4Player1.png" id="21_vldc4"]
+[ext_resource type="Texture2D" uid="uid://r3m123qccbj6" path="res://Sprites/UI/Player Selector/PlayersAmount/3Player2.png" id="21_yb5oc"]
+[ext_resource type="Texture2D" uid="uid://ig6q3v3u34b2" path="res://Sprites/UI/Player Selector/PlayersAmount/2Player3.png" id="23_hogr2"]
+[ext_resource type="Texture2D" uid="uid://jte0garpew1h" path="res://Sprites/UI/Player Selector/PlayersAmount/2Player2.png" id="24_ejdf1"]
+[ext_resource type="Texture2D" uid="uid://dnqud1yp0gng0" path="res://Sprites/UI/Player Selector/PlayersAmount/4Player3.png" id="26_o2kro"]
+[ext_resource type="Texture2D" uid="uid://dkepdse4ukxc1" path="res://Sprites/UI/Player Selector/PlayersAmount/4Player2.png" id="27_kr571"]
 
 [sub_resource type="Gradient" id="Gradient_g8ukb"]
 offsets = PackedFloat32Array(0, 0.204819)
@@ -287,6 +308,107 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_4vwan")
 text = "2 or more"
 script = ExtResource("6_74dgy")
+
+[node name="Controller Amount" type="PanelContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -150.0
+offset_right = 430.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Controller Amount"]
+layout_mode = 2
+
+[node name="1 controller" type="TextureButton" parent="Controller Amount/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("9_be2et")
+texture_pressed = ExtResource("8_rc7ts")
+texture_hover = ExtResource("7_mn55l")
+stretch_mode = 5
+
+[node name="4 controller" type="TextureButton" parent="Controller Amount/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("10_u1ddq")
+texture_pressed = ExtResource("11_d4nup")
+texture_hover = ExtResource("10_fjljo")
+stretch_mode = 5
+
+[node name="Play Button container" type="PanelContainer" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 384.0
+offset_top = 520.0
+offset_right = 701.0
+offset_bottom = 662.0
+
+[node name="Play Button" type="TextureButton" parent="Play Button container"]
+layout_mode = 2
+texture_normal = ExtResource("13_cq1gi")
+texture_pressed = ExtResource("14_58i0j")
+texture_hover = ExtResource("15_fsdxl")
+stretch_mode = 5
+
+[node name="Player Amount" type="PanelContainer" parent="."]
+visible = false
+offset_left = 226.0
+offset_top = 96.0
+offset_right = 952.0
+offset_bottom = 585.0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Player Amount"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Player Amount/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="1 Player button" type="TextureButton" parent="Player Amount/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("16_gyi5c")
+texture_pressed = ExtResource("17_4d04l")
+texture_hover = ExtResource("18_ymou2")
+stretch_mode = 5
+
+[node name="3 Player button" type="TextureButton" parent="Player Amount/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("19_vic0b")
+texture_pressed = ExtResource("20_0cnkl")
+texture_hover = ExtResource("21_yb5oc")
+stretch_mode = 5
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Player Amount/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="2 Player button" type="TextureButton" parent="Player Amount/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("20_m2tnl")
+texture_pressed = ExtResource("23_hogr2")
+texture_hover = ExtResource("24_ejdf1")
+stretch_mode = 5
+
+[node name="4 Player button" type="TextureButton" parent="Player Amount/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("21_vldc4")
+texture_pressed = ExtResource("26_o2kro")
+texture_hover = ExtResource("27_kr571")
+stretch_mode = 5
 
 [connection signal="pressed" from="Pause Menu/Button" to="Pause Menu/Button" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button2" to="Pause Menu/Button2" method="_on_pressed"]
