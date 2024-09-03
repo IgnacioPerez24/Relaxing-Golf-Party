@@ -115,6 +115,7 @@ func _disable():
 
 func _enable():
 	play_sound(SPAWN, 1.2)
+	Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	_is_enabled = true
 	_shoot_number = 0
@@ -189,7 +190,7 @@ func _on_body_entered(body):
 			pitch = 2.0
 		
 		play_sound(GOLF_KICK , pitch)
-		Input.start_joy_vibration(0,0.5,0.5,0.2)
+		Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
 	
 	if body.has_method("get_collision_layer"):
 		var collision_layer = body.collision_layer
@@ -227,6 +228,7 @@ func _activate_incognito():
 
 func _ball_activated_animation():
 	if _is_enabled:
+		Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
 		$AnimationPlayer.play("player_activated")
 		play_sound(ACTIVATE)
 
@@ -340,3 +342,7 @@ func mirrorshot_enable():
 
 func _activate_grenade():
 	grenade_mode = true
+	
+
+func joy_vibration():
+	Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
