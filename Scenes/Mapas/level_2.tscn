@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://c12kmpdsdl0h4"]
+[gd_scene load_steps=10 format=3 uid="uid://c12kmpdsdl0h4"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_nt35x"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_3138k"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="7_hxpma"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_xnklp"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="9_xp5ky"]
-[ext_resource type="PackedScene" uid="uid://dxhgobnd7yx55" path="res://Objects/Items/grenade.tscn" id="10_xsv1l"]
 
 [node name="Level 1" type="Node2D"]
 
@@ -62,8 +61,5 @@ position = Vector2(72, -40)
 position = Vector2(-56, -40)
 
 [node name="Pause" parent="." instance=ExtResource("8_xnklp")]
-
-[node name="Grenade" parent="." instance=ExtResource("10_xsv1l")]
-position = Vector2(-40, -8)
 
 [connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

@@ -32,7 +32,7 @@ const GOLF_SHOT = preload("res://Sounds/Golf-shot-1.mp3")
 const SPAWN = preload("res://Sounds/Spawn.mp3")
 const ACTIVATE = preload("res://Sounds/Activate.mp3")
 
-
+@onready var particle: CPUParticles2D = $Particles
 @onready var ball_sounds = $"Ball Sounds"
 
 var BALL_EXPLOSION = preload("res://Scenes/BallExplosion.tscn")
@@ -189,6 +189,8 @@ func _on_body_entered(body):
 		else:
 			pitch = 2.0
 		
+		if vel > 50:
+			particle.emitting = true;
 		play_sound(GOLF_KICK , pitch)
 		Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
 	

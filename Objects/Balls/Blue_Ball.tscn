@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://bdlav3gwev2yf"]
+[gd_scene load_steps=23 format=3 uid="uid://bdlav3gwev2yf"]
 
 [ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
 [ext_resource type="Texture2D" uid="uid://cbuqp42n8ec5w" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Chew.png" id="2_xnfqy"]
@@ -218,9 +218,6 @@ _data = {
 "player_activated": SubResource("Animation_ci5ek")
 }
 
-[sub_resource type="Gradient" id="Gradient_bdwar"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8inj5"]
 resource_local_to_scene = true
 shader = ExtResource("10_ayuir")
@@ -277,20 +274,6 @@ libraries = {
 "": SubResource("AnimationLibrary_i12kt")
 }
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
-emitting = false
-amount = 14
-one_shot = true
-explosiveness = 1.0
-randomness = 1.0
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 13.7
-initial_velocity_max = 20.55
-angular_velocity_min = 19.72
-angular_velocity_max = 157.81
-color_ramp = SubResource("Gradient_bdwar")
-
 [node name="Can Move Sprite" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_8inj5")
 position = Vector2(0, -2.38419e-07)
@@ -306,6 +289,23 @@ collision_mask = 15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_x13hh")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 5
+one_shot = true
+speed_scale = 4.0
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 5.57
+spread = 67.5
+gravity = Vector2(0, 0)
+angular_velocity_max = 720.0
+radial_accel_min = 28.58
+radial_accel_max = 53.57
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+color = Color(0.337255, 0.921569, 1, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
