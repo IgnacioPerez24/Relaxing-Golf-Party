@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://fvh81p73eybf" path="res://Objects/Items/Candy_Van.tscn" id="16_cpt6n"]
 [ext_resource type="Texture2D" uid="uid://cb4f8b1iyj6r0" path="res://Sprites/Items Image/Incognito.png" id="16_ea5tu"]
 [ext_resource type="Texture2D" uid="uid://cuiqig23gx3y" path="res://Sprites/Items Image/Change_position1.png" id="17_u1vkb"]
-[ext_resource type="PackedScene" uid="uid://wcdy5wjohw6y" path="res://Objects/Items/Boxing_Glove.tscn" id="18_1o25y"]
+[ext_resource type="PackedScene" uid="uid://c25tcro8xa7jo" path="res://Objects/Items/RigidBoingGlove.tscn" id="18_epv86"]
 [ext_resource type="Texture2D" uid="uid://3osvg823uq08" path="res://Sprites/Items Image/BlackHole.png" id="18_k0rbq"]
 [ext_resource type="Texture2D" uid="uid://cp4ci1aaobcb0" path="res://Sprites/Items Image/Kart.png" id="19_gpr2c"]
 [ext_resource type="Texture2D" uid="uid://b07iwhrvspnvj" path="res://Sprites/Items Image/dumbbell.png" id="20_3muh1"]
@@ -264,7 +264,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_xm51i")
-packed_scene = ExtResource("18_1o25y")
+packed_scene = ExtResource("18_epv86")
 
 [node name="Bounceless Button" type="Button" parent="CanvasLayer/PanelContainer2/GridContainer"]
 layout_mode = 2

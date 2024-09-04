@@ -5,7 +5,7 @@ enum GamePhaseEnum {StartMenu, Game, GameEditModeOn, ItemSelectionMenu}
 #region Preloads de Items y Niveles
 var BlackHole = preload("res://Objects/Items/Black_Hole.tscn")
 var Bomb = preload("res://Objects/Items/bomb.tscn")
-var BoxinGlove = preload("res://Objects/Items/Boxing_Glove.tscn")
+var BoxinGlove = preload("res://Objects/Items/RigidBoingGlove.tscn")
 var CandyVan = preload("res://Objects/Items/Candy_Van.tscn")
 var Cart = preload("res://Objects/Items/Path_Cart.tscn")
 var Tnt = preload("res://Objects/Items/TNT.tscn")
