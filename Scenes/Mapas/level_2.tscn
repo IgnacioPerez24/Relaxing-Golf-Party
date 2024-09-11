@@ -71,4 +71,4 @@ position = Vector2(-16, -40)
 mass = 5.492
 physics_material_override = SubResource("PhysicsMaterial_q8rdt")
 
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]

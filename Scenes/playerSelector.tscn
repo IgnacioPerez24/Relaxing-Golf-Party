@@ -333,13 +333,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -206.0
-offset_top = -155.0
+offset_top = -114.0
 offset_right = 206.0
-offset_bottom = 14.0
+offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_horizontal = 6
+size_flags_vertical = 6
 
 [node name="Play Button" type="TextureButton" parent="Play container"]
 layout_mode = 2
@@ -356,9 +356,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -103.0
-offset_top = 60.0
+offset_top = 77.0
 offset_right = 104.0
-offset_bottom = 155.0
+offset_bottom = 172.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
@@ -372,6 +372,7 @@ texture_hover = ExtResource("30_cp6f3")
 stretch_mode = 5
 
 [node name="Map Selector container" type="PanelContainer" parent="."]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
@@ -489,7 +490,7 @@ texture_pressed = ExtResource("26_o2kro")
 texture_hover = ExtResource("27_kr571")
 stretch_mode = 5
 
-[node name="Play Button container" type="PanelContainer" parent="."]
+[node name="Golf Button container" type="PanelContainer" parent="."]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
@@ -504,7 +505,7 @@ offset_bottom = 138.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Play Button" type="TextureButton" parent="Play Button container"]
+[node name="Play Button" type="TextureButton" parent="Golf Button container"]
 layout_mode = 2
 texture_normal = ExtResource("13_cq1gi")
 texture_pressed = ExtResource("14_58i0j")
@@ -522,3 +523,12 @@ stretch_mode = 5
 [connection signal="pressed" from="PanelContainer3/Training mode" to="MarginContainer" method="_on_training_mode_pressed"]
 [connection signal="pressed" from="PanelContainer4/One Controller" to="MarginContainer" method="_on_one_controller_pressed"]
 [connection signal="pressed" from="PanelContainer5/More Than One" to="MarginContainer" method="_on_more_than_one_pressed"]
+[connection signal="pressed" from="Play container/Play Button" to="MarginContainer" method="_on_play_button_pressed"]
+[connection signal="pressed" from="Map Editor container/Map Editor" to="MarginContainer" method="_on_map_editor_pressed"]
+[connection signal="pressed" from="Controller Amount container/HBoxContainer/1 controller" to="MarginContainer" method="_on_1_controller_pressed"]
+[connection signal="pressed" from="Controller Amount container/HBoxContainer/4 controller" to="MarginContainer" method="_on_morethan1_controller_pressed"]
+[connection signal="pressed" from="Player Amount container/VBoxContainer2/HBoxContainer/1 Player button" to="MarginContainer" method="_on_1_player_button_pressed"]
+[connection signal="pressed" from="Player Amount container/VBoxContainer2/HBoxContainer/3 Player button" to="MarginContainer" method="_on_3_player_button_pressed"]
+[connection signal="pressed" from="Player Amount container/VBoxContainer2/VBoxContainer/2 Player button" to="MarginContainer" method="_on_2_player_button_pressed"]
+[connection signal="pressed" from="Player Amount container/VBoxContainer2/VBoxContainer/4 Player button" to="MarginContainer" method="_on_4_player_button_pressed"]
+[connection signal="pressed" from="Golf Button container/Play Button" to="MarginContainer" method="_on_golf_button_pressed"]
