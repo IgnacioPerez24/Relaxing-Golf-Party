@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://dxp7btra8304s"]
+[gd_scene load_steps=39 format=3 uid="uid://dxp7btra8304s"]
 
 [ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_8iudf"]
 [ext_resource type="Script" path="res://Scripts/PlayerSelectorMenu.gd" id="1_sjea1"]
@@ -13,10 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://blnws1cl1scji" path="res://Sprites/UI/Player Selector/4PlayersController2.png" id="10_u1ddq"]
 [ext_resource type="Texture2D" uid="uid://bulntq3gjxwty" path="res://Sprites/UI/Player Selector/4PlayersController3.png" id="11_d4nup"]
 [ext_resource type="Texture2D" uid="uid://yq77tmfx0ccx" path="res://Sprites/UI/Player Selector/StartGame1.png" id="13_cq1gi"]
-[ext_resource type="Texture2D" uid="uid://ek1cwsp6g644" path="res://Sprites/UI/Player Selector/MapSelector1.png" id="13_v8rcw"]
+[ext_resource type="Texture2D" uid="uid://cqg5vbu1d8h2x" path="res://Sprites/Menu/Exit.png" id="13_xr0cv"]
 [ext_resource type="Texture2D" uid="uid://cxiq52r0yojy5" path="res://Sprites/UI/Player Selector/StartGame3.png" id="14_58i0j"]
-[ext_resource type="Texture2D" uid="uid://c4thgbar513y8" path="res://Sprites/UI/Player Selector/MapSelector3.png" id="14_eksah"]
-[ext_resource type="Texture2D" uid="uid://cbjxxilv305gk" path="res://Sprites/UI/Player Selector/MapSelector2.png" id="15_24ogx"]
+[ext_resource type="Texture2D" uid="uid://by5jwuok2tqj7" path="res://Sprites/Menu/ExitSelected.png" id="14_rwncv"]
 [ext_resource type="Texture2D" uid="uid://b25ld8x4r8d8w" path="res://Sprites/UI/Player Selector/StartGame2.png" id="15_fsdxl"]
 [ext_resource type="Texture2D" uid="uid://wflqcsjpwpvo" path="res://Sprites/UI/Player Selector/PlayersAmount/1Player1.png" id="16_gyi5c"]
 [ext_resource type="Texture2D" uid="uid://c80aswlj6ki28" path="res://Sprites/UI/Player Selector/PlayersAmount/1Player3.png" id="17_4d04l"]
@@ -333,9 +332,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -206.0
-offset_top = -114.0
+offset_top = -78.0
 offset_right = 206.0
-offset_bottom = 55.0
+offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
@@ -343,9 +342,11 @@ size_flags_vertical = 6
 
 [node name="Play Button" type="TextureButton" parent="Play container"]
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../../Map Editor container/Map Editor")
 texture_normal = ExtResource("31_fs0pb")
 texture_pressed = ExtResource("32_nbts3")
 texture_hover = ExtResource("33_0lmlp")
+texture_focused = ExtResource("33_0lmlp")
 stretch_mode = 5
 
 [node name="Map Editor container" type="PanelContainer" parent="."]
@@ -356,9 +357,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -103.0
-offset_top = 77.0
+offset_top = 140.0
 offset_right = 104.0
-offset_bottom = 172.0
+offset_bottom = 235.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
@@ -366,33 +367,37 @@ size_flags_vertical = 6
 
 [node name="Map Editor" type="TextureButton" parent="Map Editor container"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../../Play container/Play Button")
+focus_neighbor_bottom = NodePath("../../Exit container/Exit")
 texture_normal = ExtResource("28_1g2xf")
 texture_pressed = ExtResource("29_088ae")
 texture_hover = ExtResource("30_cp6f3")
+texture_focused = ExtResource("29_088ae")
 stretch_mode = 5
 
-[node name="Map Selector container" type="PanelContainer" parent="."]
-visible = false
+[node name="Exit container" type="PanelContainer" parent="."]
 self_modulate = Color(1, 1, 1, 0)
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -103.0
-offset_top = 171.0
-offset_right = 104.0
-offset_bottom = 266.0
+anchor_bottom = 1.0
+offset_left = -79.0
+offset_top = -252.0
+offset_right = 174.0
+offset_bottom = -157.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+scale = Vector2(0.611789, 0.611789)
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="Map Selector" type="TextureButton" parent="Map Selector container"]
+[node name="Exit" type="TextureButton" parent="Exit container"]
 layout_mode = 2
-texture_normal = ExtResource("13_v8rcw")
-texture_pressed = ExtResource("14_eksah")
-texture_hover = ExtResource("15_24ogx")
+focus_neighbor_top = NodePath("../../Map Editor container/Map Editor")
+texture_normal = ExtResource("13_xr0cv")
+texture_pressed = ExtResource("14_rwncv")
+texture_focused = ExtResource("14_rwncv")
 stretch_mode = 5
 
 [node name="Controller Amount container" type="PanelContainer" parent="."]
@@ -417,17 +422,21 @@ layout_mode = 2
 [node name="1 controller" type="TextureButton" parent="Controller Amount container/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_right = NodePath("../4 controller")
 texture_normal = ExtResource("9_be2et")
 texture_pressed = ExtResource("8_rc7ts")
 texture_hover = ExtResource("7_mn55l")
+texture_focused = ExtResource("7_mn55l")
 stretch_mode = 5
 
 [node name="4 controller" type="TextureButton" parent="Controller Amount container/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../1 controller")
 texture_normal = ExtResource("10_u1ddq")
 texture_pressed = ExtResource("11_d4nup")
 texture_hover = ExtResource("10_fjljo")
+texture_focused = ExtResource("10_fjljo")
 stretch_mode = 5
 
 [node name="Player Amount container" type="PanelContainer" parent="."]
@@ -457,17 +466,23 @@ size_flags_vertical = 3
 [node name="1 Player button" type="TextureButton" parent="Player Amount container/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_right = NodePath("../3 Player button")
+focus_neighbor_bottom = NodePath("../../VBoxContainer/2 Player button")
 texture_normal = ExtResource("16_gyi5c")
 texture_pressed = ExtResource("17_4d04l")
 texture_hover = ExtResource("18_ymou2")
+texture_focused = ExtResource("18_ymou2")
 stretch_mode = 5
 
 [node name="3 Player button" type="TextureButton" parent="Player Amount container/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../1 Player button")
+focus_neighbor_bottom = NodePath("../../VBoxContainer/4 Player button")
 texture_normal = ExtResource("19_vic0b")
 texture_pressed = ExtResource("20_0cnkl")
 texture_hover = ExtResource("21_yb5oc")
+texture_focused = ExtResource("21_yb5oc")
 stretch_mode = 5
 
 [node name="VBoxContainer" type="HBoxContainer" parent="Player Amount container/VBoxContainer2"]
@@ -477,17 +492,23 @@ size_flags_vertical = 3
 [node name="2 Player button" type="TextureButton" parent="Player Amount container/VBoxContainer2/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../HBoxContainer/1 Player button")
+focus_neighbor_right = NodePath("../4 Player button")
 texture_normal = ExtResource("20_m2tnl")
 texture_pressed = ExtResource("23_hogr2")
 texture_hover = ExtResource("24_ejdf1")
+texture_focused = ExtResource("24_ejdf1")
 stretch_mode = 5
 
 [node name="4 Player button" type="TextureButton" parent="Player Amount container/VBoxContainer2/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../2 Player button")
+focus_neighbor_top = NodePath("../../HBoxContainer/3 Player button")
 texture_normal = ExtResource("21_vldc4")
 texture_pressed = ExtResource("26_o2kro")
 texture_hover = ExtResource("27_kr571")
+texture_focused = ExtResource("27_kr571")
 stretch_mode = 5
 
 [node name="Golf Button container" type="PanelContainer" parent="."]
@@ -510,7 +531,23 @@ layout_mode = 2
 texture_normal = ExtResource("13_cq1gi")
 texture_pressed = ExtResource("14_58i0j")
 texture_hover = ExtResource("15_fsdxl")
+texture_focused = ExtResource("13_cq1gi")
 stretch_mode = 5
+
+[node name="PanelContainer6" type="PanelContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -221.0
+offset_top = 79.0
+offset_right = 222.0
+offset_bottom = 287.0
+grow_horizontal = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer6"]
+layout_mode = 2
+texture = ExtResource("1_8iudf")
 
 [connection signal="pressed" from="Pause Menu/Button" to="Pause Menu/Button" method="_on_pressed"]
 [connection signal="pressed" from="Pause Menu/Button2" to="Pause Menu/Button2" method="_on_pressed"]
@@ -525,6 +562,7 @@ stretch_mode = 5
 [connection signal="pressed" from="PanelContainer5/More Than One" to="MarginContainer" method="_on_more_than_one_pressed"]
 [connection signal="pressed" from="Play container/Play Button" to="MarginContainer" method="_on_play_button_pressed"]
 [connection signal="pressed" from="Map Editor container/Map Editor" to="MarginContainer" method="_on_map_editor_pressed"]
+[connection signal="pressed" from="Exit container/Exit" to="MarginContainer" method="_on_exit_pressed"]
 [connection signal="pressed" from="Controller Amount container/HBoxContainer/1 controller" to="MarginContainer" method="_on_1_controller_pressed"]
 [connection signal="pressed" from="Controller Amount container/HBoxContainer/4 controller" to="MarginContainer" method="_on_morethan1_controller_pressed"]
 [connection signal="pressed" from="Player Amount container/VBoxContainer2/HBoxContainer/1 Player button" to="MarginContainer" method="_on_1_player_button_pressed"]

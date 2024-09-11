@@ -58,12 +58,6 @@ func _process(_delta):
 			if Input.is_action_just_pressed(action_name):
 				_toggle_pause()
 	
-	if is_paused():
-		joystick_pause(0)
-		joystick_pause(1)
-		joystick_pause(2)
-		joystick_pause(3)
-
 func _input(event):
 	if not use_input_map and event is InputEventKey:
 		if event.pressed:
@@ -184,28 +178,3 @@ func set_use_event_handlers(value: bool) -> void:
 
 func is_use_event_handlers() -> bool:
 	return use_event_handlers
-
-func joystick_pause(joy):
-	var joy_x = Input.get_joy_axis(joy, JOY_AXIS_LEFT_X)
-	var joy_y = Input.get_joy_axis(joy, JOY_AXIS_LEFT_Y)
-	if abs(joy_x) > deadzone:
-		cursor_position.x += joy_x * sensitivity
-	if abs(joy_y) > deadzone:
-		cursor_position.y += joy_y * sensitivity
-		cursor_position.x = clamp(cursor_position.x, 0, get_viewport().size.x)
-		cursor_position.y = clamp(cursor_position.y, 0, get_viewport().size.y)
-		Input.warp_mouse(cursor_position)
-	if Input.is_joy_button_pressed(joy, JOY_BUTTON_A):
-		var mouse_click_event = InputEventMouseButton.new()
-		mouse_click_event.button_index = MOUSE_BUTTON_LEFT
-		mouse_click_event.pressed = true
-		mouse_click_event.position = Vector2(cursor_position.x,cursor_position.y)
-		Input.parse_input_event(mouse_click_event)
-			
-		var mouse_release_event = InputEventMouseButton.new()
-		mouse_release_event.button_index = MOUSE_BUTTON_LEFT
-		mouse_release_event.pressed = false
-		mouse_release_event.position = Vector2(cursor_position.x,cursor_position.y)
-		Input.parse_input_event(mouse_release_event)
-	
-

@@ -192,7 +192,7 @@ func _on_body_entered(body):
 		if vel > 50:
 			particle.emitting = true;
 		play_sound(GOLF_KICK , pitch)
-		Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
+		joy_vibration()
 	
 	if body.has_method("get_collision_layer"):
 		var collision_layer = body.collision_layer
@@ -348,3 +348,5 @@ func _activate_grenade():
 
 func joy_vibration():
 	Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
+	await get_tree().create_timer(0.2).timeout
+	Input.stop_joy_vibration(player.player_int-1)
