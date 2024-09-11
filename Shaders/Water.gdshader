@@ -10,8 +10,8 @@ uniform vec4 color3 : source_color;
 uniform vec4 color4 : source_color;
 uniform vec4 color5 : source_color;
 
-uniform vec2 Direction1 = vec2(1, 0); 
-uniform vec2 Direction2 = vec2(1, 1); 
+uniform vec2 Direction1 = vec2(1, 0);
+uniform vec2 Direction2 = vec2(1, 1);
 uniform float Speed1 = 0.08;
 uniform float Speed2 = 0.08;
 uniform sampler2D noise : repeat_enable;
@@ -59,17 +59,17 @@ vec4 smooth_extreme_colors(vec4 color) {
     } else if (is_in_threshold(color, threshold_5, 3.0)) {
         color = color5;
     }
-	
+
 	return color;
 }
 
 
 void fragment(){
-	
+
 	vec4 pixelated_color = .5 * get_pixelated_moving_colors(UV, Direction1, Speed1);
 	pixelated_color += .5 * get_pixelated_moving_colors(UV, Direction2, Speed2);
 	vec4 smoothed_color = smooth_extreme_colors(pixelated_color);
-	
+
 	COLOR = smoothed_color * transparency;
 
 }

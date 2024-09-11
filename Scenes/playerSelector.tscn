@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://dxp7btra8304s"]
+[gd_scene load_steps=38 format=3 uid="uid://dxp7btra8304s"]
 
 [ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_8iudf"]
 [ext_resource type="Script" path="res://Scripts/PlayerSelectorMenu.gd" id="1_sjea1"]
@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://bulntq3gjxwty" path="res://Sprites/UI/Player Selector/4PlayersController3.png" id="11_d4nup"]
 [ext_resource type="Texture2D" uid="uid://yq77tmfx0ccx" path="res://Sprites/UI/Player Selector/StartGame1.png" id="13_cq1gi"]
 [ext_resource type="Texture2D" uid="uid://cqg5vbu1d8h2x" path="res://Sprites/Menu/Exit.png" id="13_xr0cv"]
-[ext_resource type="Texture2D" uid="uid://cxiq52r0yojy5" path="res://Sprites/UI/Player Selector/StartGame3.png" id="14_58i0j"]
 [ext_resource type="Texture2D" uid="uid://by5jwuok2tqj7" path="res://Sprites/Menu/ExitSelected.png" id="14_rwncv"]
 [ext_resource type="Texture2D" uid="uid://b25ld8x4r8d8w" path="res://Sprites/UI/Player Selector/StartGame2.png" id="15_fsdxl"]
 [ext_resource type="Texture2D" uid="uid://wflqcsjpwpvo" path="res://Sprites/UI/Player Selector/PlayersAmount/1Player1.png" id="16_gyi5c"]
@@ -529,9 +528,7 @@ grow_vertical = 2
 [node name="Play Button" type="TextureButton" parent="Golf Button container"]
 layout_mode = 2
 texture_normal = ExtResource("13_cq1gi")
-texture_pressed = ExtResource("14_58i0j")
 texture_hover = ExtResource("15_fsdxl")
-texture_focused = ExtResource("13_cq1gi")
 stretch_mode = 5
 
 [node name="PanelContainer6" type="PanelContainer" parent="."]

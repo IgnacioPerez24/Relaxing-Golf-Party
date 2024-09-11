@@ -276,3 +276,29 @@ func clear_scene_items():
 
 func get_actual_player_int() -> int:
 	return _actual_player.player_int 
+
+func reset_to_default():
+	_player_list.clear()
+	_finished_player_list.clear()
+	_lost_player_list.clear()
+	_win_player_list.clear()
+	players_finished.clear()
+	_player_index_current = 0
+	_actual_player = null
+	itemsSelected = 0
+	items_placed = 0
+	players_reposited = 0
+	actual_phase = GamePhaseEnum.StartMenu
+	editModeHasEnded = false
+	Pause = false
+	player_amount = 4
+	max_score = 500
+	max_shots = 10
+	actual_map_name = "a"
+	one_controller = true
+	SceneItems.clear()
+	clear_scene_items()
+	current_scene = null
+	camera = null
+	rng = RandomNumberGenerator.new()
+	print("GameManager ha sido restablecido a los valores predeterminados.")

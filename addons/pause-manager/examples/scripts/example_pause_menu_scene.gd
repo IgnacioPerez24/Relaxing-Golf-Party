@@ -22,4 +22,6 @@ func _on_main_scene_button_pressed():
 
 
 func _on_main_menu_pressed() -> void:
+	$PauseManager.call("_resume")
+	GameManager.reset_to_default()
 	get_tree().change_scene_to_packed(MAIN_MENU)
