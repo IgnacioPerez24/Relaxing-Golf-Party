@@ -48,7 +48,7 @@ var editModeHasEnded : bool = false
 var rng = RandomNumberGenerator.new()
 var WinnerScene
 var camera
-var player_amount : int = 4
+var player_amount : int = 2
 var Pause : bool
 var max_score : int = 500
 var max_shots = 10
@@ -302,3 +302,7 @@ func reset_to_default():
 	camera = null
 	rng = RandomNumberGenerator.new()
 	print("GameManager ha sido restablecido a los valores predeterminados.")
+
+
+func Give_Icon(item_image):
+	_actual_player._item_icon = item_image

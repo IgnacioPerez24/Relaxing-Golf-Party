@@ -40,5 +40,6 @@ func _disable():
 func _on_pressed():
 	print(get_name() + " pressed")
 	GameManager.Give_Item(itemType)
+	GameManager.Give_Icon(itemImage)
 	GameManager._change_player()
 	_disable()

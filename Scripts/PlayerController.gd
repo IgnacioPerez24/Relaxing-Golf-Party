@@ -32,6 +32,7 @@ var _was_available : bool = false
 var _has_ended : bool = false
 var _game_phase
 var _item_selected
+var _item_icon
 var test_item_place : bool = false # cambiar esto para la forma de ubicar objetos
 
 # Variables de score y estadisticas
@@ -107,6 +108,9 @@ func _process(delta):
 	
 	# Control joystick movement
 	_joystick_movement()
+	
+	if _item_icon and _available:
+		Input.set_custom_mouse_cursor(_item_icon)
 #endregion
 
 #region Input de Mouse, Touch y Joystick
@@ -118,7 +122,8 @@ func _input(event):
 	
 	if _available: 
 		if _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event.is_action_pressed(controller_strings[4]):
-			
+			if _item_icon:
+				Input.set_custom_mouse_cursor(_item_icon)
 			instantiate_object()
 			await get_tree().create_timer(0.1).timeout
 			GameManager._change_player()
@@ -151,10 +156,10 @@ func _input(event):
 		queue_redraw()
 #endregion
 
-
 func instantiate_object():
 	
 	if _item_selected:
+		
 		var BoxInstance = _item_selected.instantiate()
 		BoxInstance.position = get_global_mouse_position()
 		var instanceAnimation = _item_instancer_animation.instantiate()
@@ -164,6 +169,8 @@ func instantiate_object():
 		GameManager._item_placed()
 		GameManager.SceneItems.append(BoxInstance)
 		_item_selected = null
+		_change_mouse_color()
+
 
 
 #region Funciones de Dibujado
