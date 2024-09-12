@@ -110,7 +110,10 @@ func _process(delta):
 	_joystick_movement()
 	
 	if _item_icon and _available:
-		Input.set_custom_mouse_cursor(_item_icon)
+		if GameManager.actual_phase == GameManager.GamePhaseEnum.GameEditModeOn:
+			Input.set_custom_mouse_cursor(_item_icon)
+		else:
+			_change_mouse_color()
 #endregion
 
 #region Input de Mouse, Touch y Joystick
@@ -414,3 +417,12 @@ func joy_ui_controller(joy):
 func _player_activated_animation():
 	if _ball != null:
 		_ball._ball_activated_animation()
+		
+
+
+func set_scaled_mouse_icon(texture: Texture2D, scale: float) -> Texture2D:
+	var img = texture.get_image()  # Obtiene la imagen desde la textura
+	img.resize(img.get_width() * scale, img.get_height() * scale)  # Redimensiona la imagen
+	var new_texture = ImageTexture.new()  # Crea una nueva textura
+	new_texture.create_from_image(img)  # Asigna la imagen redimensionada a la nueva textura
+	return new_texture  # Devuelve la nueva textura
