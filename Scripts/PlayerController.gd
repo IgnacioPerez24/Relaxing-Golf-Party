@@ -160,11 +160,11 @@ func _input(event):
 #endregion
 
 func instantiate_object():
-	
 	if _item_selected:
-		
 		var BoxInstance = _item_selected.instantiate()
-		BoxInstance.position = get_global_mouse_position()
+		var mouse_position = get_global_mouse_position()
+		var offset = Vector2(-5, -5)
+		BoxInstance.position = mouse_position - offset
 		var instanceAnimation = _item_instancer_animation.instantiate()
 		instanceAnimation.position = BoxInstance.position
 		get_tree().get_root().add_child(BoxInstance)
