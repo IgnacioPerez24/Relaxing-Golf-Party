@@ -115,7 +115,7 @@ func _disable():
 
 func _enable():
 	play_sound(SPAWN, 1.2)
-	Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
+	joy_vibration()
 	movement_factor = MOVEMENT_FACTOR_GRASS
 	_is_enabled = true
 	_shoot_number = 0
@@ -230,7 +230,7 @@ func _activate_incognito():
 
 func _ball_activated_animation():
 	if _is_enabled:
-		Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
+		joy_vibration()
 		$AnimationPlayer.play("player_activated")
 		play_sound(ACTIVATE)
 
@@ -350,3 +350,4 @@ func joy_vibration():
 	Input.start_joy_vibration(player.player_int-1,0.5,0.5,0.2)
 	await get_tree().create_timer(0.2).timeout
 	Input.stop_joy_vibration(player.player_int-1)
+	Input.vibrate_handheld(500)
