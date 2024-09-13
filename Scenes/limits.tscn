@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://djqb4ufy1vg8h"]
+[gd_scene load_steps=8 format=3 uid="uid://djqb4ufy1vg8h"]
 
 [ext_resource type="Script" path="res://Scripts/Limits.gd" id="1_slyb1"]
 [ext_resource type="Texture2D" uid="uid://cebj14h3evcgq" path="res://Sprites/Limit.png" id="2_06phx"]
+[ext_resource type="AudioStream" uid="uid://cjs4tli0f6c0m" path="res://Sounds/Incorrect.mp3" id="3_2d4hr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m2th7"]
 
@@ -31,6 +32,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.8, 1.8), Vector2(1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Incorrect:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_k4u88"]
 length = 0.001
@@ -58,6 +71,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Incorrect:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_842pj"]
 _data = {
@@ -79,6 +104,9 @@ texture = ExtResource("2_06phx")
 libraries = {
 "": SubResource("AnimationLibrary_842pj")
 }
+
+[node name="Incorrect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_2d4hr")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

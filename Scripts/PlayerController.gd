@@ -112,7 +112,7 @@ func _process(delta):
 	if _item_icon and _available:
 		if GameManager.actual_phase == GameManager.GamePhaseEnum.GameEditModeOn:
 			Input.set_custom_mouse_cursor(_item_icon)
-		else:
+		elif GameManager.actual_phase == GameManager.GamePhaseEnum.ItemSelectionMenu:
 			_change_mouse_color()
 #endregion
 
