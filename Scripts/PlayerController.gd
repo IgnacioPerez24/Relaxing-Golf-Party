@@ -33,7 +33,6 @@ var _has_ended : bool = false
 var _game_phase
 var _item_selected
 var _item_icon
-var test_item_place : bool = false # cambiar esto para la forma de ubicar objetos
 
 # Variables de score y estadisticas
 var score : float = 0

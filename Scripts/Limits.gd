@@ -12,11 +12,13 @@ func _process(delta):
 
 func _on_body_entered(body):
 	if body.is_in_group("Destructible_Object"):
+		print(str(body.name) + "was destroyed")
 		body.queue_free()
 		animation.play("Item_deleted")
 
 
 func _on_area_entered(area):
 	if area.is_in_group("Destructible_Object"):
-		area.queue_free()
+		print(str(area.get_parent())+ "was destroyed")
+		area.get_parent().queue_free()
 		animation.play("Item_deleted")

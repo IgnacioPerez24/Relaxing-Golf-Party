@@ -66,6 +66,7 @@ var _levels : Array[PackedScene] = [LEVEL_0,LEVEL_2,LEVEL_3,LEVEL_4]
 #region Señales
 signal GameStarted
 signal GameInitialized
+signal ObjectPlaced
 #endregion
 
 #region Funciones del Ciclo de Juego

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://c25tcro8xa7jo"]
+[gd_scene load_steps=10 format=3 uid="uid://c25tcro8xa7jo"]
 
 [ext_resource type="Script" path="res://Scripts/Boxing_Glove.gd" id="1_03f4l"]
 [ext_resource type="Texture2D" uid="uid://f0x5hv8vkdgs" path="res://Sprites/Items/Glove/Boxing_Glove1.png" id="2_pnu1u"]
@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://b1c5xob51ab6u" path="res://Sprites/Items/Glove/Boxing_Glove3.png" id="4_ylv52"]
 [ext_resource type="Script" path="res://addons/RaycastSignals/src/RaycastSignals.gd" id="5_d5bcu"]
 [ext_resource type="AudioStream" uid="uid://dne02efofwyxs" path="res://Sounds/punch.mp3" id="6_7wix8"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g7u7j"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8dpiv"]
 animations = [{
@@ -40,9 +38,7 @@ size = Vector2(4, 7)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ge8gr"]
 size = Vector2(3, 7)
 
-[node name="RigidBoingGlove" type="RigidBody2D"]
-physics_material_override = SubResource("PhysicsMaterial_g7u7j")
-gravity_scale = 0.0
+[node name="RigidBoingGlove" type="Area2D"]
 
 [node name="Boxing_Glove" type="Area2D" parent="." groups=["Destructible_Object"]]
 script = ExtResource("1_03f4l")
