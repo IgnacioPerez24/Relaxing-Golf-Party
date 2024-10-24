@@ -20,13 +20,17 @@ func _on_body_entered(body):
 
 func _swap_players_positions():
 	var ball_positions = []
+	var players_to_swap = []
+
 	for player in GameManager._player_list:
-		ball_positions.append(player._ball.global_position)
-		
+		if player._playing:
+			ball_positions.append(player._ball.global_position)
+			players_to_swap.append(player) 
+
 	ball_positions.shuffle()
-		
-	for i in range(GameManager._player_list.size()):
-		GameManager._player_list[i]._ball.global_position = ball_positions[i]
+
+	for i in range(players_to_swap.size()):
+		players_to_swap[i]._ball.global_position = ball_positions[i]
 		
 	print("Players positions swapped")
 	

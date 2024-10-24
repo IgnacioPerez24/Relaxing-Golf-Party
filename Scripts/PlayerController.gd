@@ -33,6 +33,7 @@ var _has_ended : bool = false
 var _game_phase
 var _item_selected
 var _item_icon
+var _playing # chequea si el jugador esta jugando 
 
 # Variables de score y estadisticas
 var score : float = 0
@@ -104,6 +105,10 @@ func _process(delta):
 		GameManager._player_finished(self)
 		_ball.finish = false
 		_has_ended = false
+		_playing = false
+	
+	if self not in GameManager.players_finished:
+		_playing = true
 	
 	# Control joystick movement
 	_joystick_movement()
