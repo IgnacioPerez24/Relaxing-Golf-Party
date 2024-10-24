@@ -241,6 +241,7 @@ func disable_modes():
 	physics_material_override = default_physics_material
 	has_sticky_item = false
 	incognito_mode = false
+	grenade_mode = false
 
 func set_sound( ball_sound ):
 	ball_sounds.stream = ball_sound
