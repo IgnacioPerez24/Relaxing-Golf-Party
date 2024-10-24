@@ -11,8 +11,21 @@ var _selected_map
 @onready var golf: PanelContainer = $"../Golf Button container"
 @onready var exit: PanelContainer = $"../Exit container"
 
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		play.show()
+		map_editor.show()
+		exit.show()
+		player_amount.hide()
+		controller.hide()
+		golf.hide()
+
 func _ready() -> void:
 	$"../Play container/Play Button".grab_focus()
+	
+	
 
 func _on_new_map_pressed():
 	get_tree().change_scene_to_packed(MAP_EDITOR)
