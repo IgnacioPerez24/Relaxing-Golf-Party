@@ -132,14 +132,12 @@ func _input(event):
 			if _item_icon:
 				Input.set_custom_mouse_cursor(_item_icon)
 			instantiate_object()
-			await get_tree().create_timer(0.1).timeout
-			GameManager._change_player()
 		
-		elif _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event is InputEventScreenTouch:
-			await get_tree().create_timer(0.1).timeout
-			instantiate_object()
-			await get_tree().create_timer(0.1).timeout
-			GameManager._change_player()
+		#elif _game_phase == GameManager.GamePhaseEnum.GameEditModeOn and event is InputEventScreenTouch:
+			#await get_tree().create_timer(0.1).timeout
+			#instantiate_object()
+			#await get_tree().create_timer(0.1).timeout
+			#GameManager._change_player()
 			
 		
 		if event is InputEventMouseButton and _game_phase == GameManager.GamePhaseEnum.Game:
@@ -171,14 +169,14 @@ func instantiate_object():
 		BoxInstance.position = mouse_position - offset
 		var instanceAnimation = _item_instancer_animation.instantiate()
 		instanceAnimation.position = BoxInstance.position
+		
+		
 		get_tree().get_root().add_child(BoxInstance)
+		GameManager.try_to_put_object(BoxInstance)
 		get_tree().get_root().add_child(instanceAnimation)
-		GameManager._item_placed()
-		GameManager.SceneItems.append(BoxInstance)
-		_item_selected = null
-		_change_mouse_color()
-
-
+		GameManager.SceneItems.append(BoxInstance)#
+		#_item_selected = null#
+		_change_mouse_color()#
 
 #region Funciones de Dibujado
 func _draw():

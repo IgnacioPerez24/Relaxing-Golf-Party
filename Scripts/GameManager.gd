@@ -54,6 +54,7 @@ var max_score : int = 500
 var max_shots = 10
 var actual_map_name  = "a"
 var one_controller = true
+var protected_areas = []
 #endregion
 
 #region Variables de Estado de Jugadores
@@ -150,7 +151,7 @@ func _activate_actual_player():
 		#_change_player()
 
 	_actual_player._change_mouse_color()
-	print(_actual_player.name + " is playing")
+	
 #endregion
 
 #region Funciones de Rondas
@@ -302,8 +303,21 @@ func reset_to_default():
 	current_scene = null
 	camera = null
 	rng = RandomNumberGenerator.new()
+	protected_areas = []
 	print("GameManager ha sido restablecido a los valores predeterminados.")
 
 
 func Give_Icon(item_image):
 	_actual_player._item_icon = item_image
+
+func try_to_put_object(object):
+	var was_an_object 
+	await get_tree().create_timer(0.2).timeout
+	for prot_area in protected_areas:
+		if prot_area.has_objects_inside():
+			was_an_object = true
+	if !was_an_object:
+		_actual_player._item_selected = null
+		_change_player()
+		_item_placed()
+	
