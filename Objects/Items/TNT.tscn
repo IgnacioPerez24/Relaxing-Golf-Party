@@ -51,27 +51,29 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="TNT" type="Area2D" groups=["Destructible_Object"]]
+[node name="TNT" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Object"]]
 z_index = -1
 position = Vector2(1, -1)
 script = ExtResource("1_ygh46")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Destructible_Object"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Object"]]
 position = Vector2(-0.5, 1.5)
 scale = Vector2(0.993948, 1)
 shape = SubResource("RectangleShape2D_yb73k")
 
-[node name="Timer" type="Timer" parent="." groups=["Destructible_Object"]]
+[node name="Timer" type="Timer" parent="Area2D" groups=["Destructible_Object"]]
 wait_time = 0.1
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Destructible_Object"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" groups=["Destructible_Object"]]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_bjls8")
 speed_scale = 2.0
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Area2D"]
 stream = ExtResource("10_v30pv")
 volume_db = -15.865
 pitch_scale = 1.73
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

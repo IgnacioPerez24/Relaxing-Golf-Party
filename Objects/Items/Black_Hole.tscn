@@ -85,27 +85,29 @@ _data = {
 "RESET": SubResource("Animation_3f8ld")
 }
 
-[node name="Black_Hole" type="Area2D" groups=["Destructible_Object"]]
+[node name="Black_Hole" type="Node2D"]
+
+[node name="Black_Hole" type="Area2D" parent="." groups=["Destructible_Object"]]
 z_index = -1
 script = ExtResource("1_pfhur")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Destructible_Object"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Black_Hole" groups=["Destructible_Object"]]
 scale = Vector2(0.737067, 0.718693)
 shape = SubResource("CircleShape2D_fv3lk")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Black_Hole"]
 libraries = {
 "": SubResource("AnimationLibrary_j1yh6")
 }
 autoplay = "Idle"
 
-[node name="Sprite2D" type="Sprite2D" parent="." groups=["Destructible_Object"]]
+[node name="Sprite2D" type="Sprite2D" parent="Black_Hole" groups=["Destructible_Object"]]
 texture = ExtResource("4_536ng")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Black_Hole"]
 stream = ExtResource("14_ctvpk")
 volume_db = -29.086
 pitch_scale = 2.0
 bus = &"SFX"
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Black_Hole" to="Black_Hole" method="_on_body_entered"]
