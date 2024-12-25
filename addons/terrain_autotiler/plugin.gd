@@ -99,8 +99,8 @@ func show_bottom_tile_map_editor() -> void:
 func _forward_canvas_gui_input(event: InputEvent) -> bool:
 	if not replace_terrain_gui:
 		return false
-	if not terrains_panel.is_visible_in_tree():
-		return false
+	#if not terrains_panel.is_visible_in_tree():
+		#return false
 	if not context.has_current_terrain_set():
 		return false
 
@@ -120,8 +120,8 @@ func _forward_canvas_gui_input(event: InputEvent) -> bool:
 func _forward_canvas_draw_over_viewport(viewport_control: Control) -> void:
 	if not replace_terrain_gui:
 		return
-	if not terrains_panel.is_visible_in_tree():
-		return
+	#if not terrains_panel.is_visible_in_tree():
+		#return
 
 	var tile_map := context.get_current_tile_map()
 	if not tile_map or not tile_map.tile_set:
@@ -192,8 +192,8 @@ func _on_ed_terrains_panel_visibility_changed() -> void:
 #	print("_on_ed_terrains_panel_visibility_changed()")
 	if not replace_terrain_gui:
 		return
-	if not ed_terrains_panel.is_visible_in_tree():
-		return
+	#if not ed_terrains_panel.is_visible_in_tree():
+		#return
 	ed_terrains_panel.visible = false
 #	print("_on_ed_terrains_panel_visibility_changed() -> update_panel_display()")
 	terrains_panel.update_panel_display()
@@ -334,12 +334,3 @@ func toggle_editor_buttons(value : bool) -> void:
 			first_button_pressed = true
 		elif not value:
 			button.button_pressed = false
-
-
-
-
-
-
-
-
-
