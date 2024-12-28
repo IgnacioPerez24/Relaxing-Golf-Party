@@ -71,7 +71,7 @@ signal ObjectPlaced
 #endregion
 
 #region Funciones del Ciclo de Juego
-func _process(delta):
+func _process(_delta):
 	
 	if _finished_player_list.size() + _win_player_list.size() + _lost_player_list.size() >= _player_list.size():
 		_finished_player_list.clear()
@@ -121,18 +121,18 @@ func _start_game():
 	_actual_player = _player_list[0]
 	
 	if one_controller : 
-		var cont: int = 0
+		var _cont: int = 0
 		for i in _player_list.size():
-			cont += 1
+			_cont += 1
 			_player_list[i].player_int = 1
 			_player_list[i].init_joy_strings()
 		GameStarted.emit()
 		_activate_actual_player()
 	else :
-		var cont: int = 0
+		var _cont: int = 0
 		for i in _player_list.size():
-			cont += 1
-			_player_list[i].player_int = cont
+			_cont += 1
+			_player_list[i].player_int = _cont
 			_player_list[i].init_joy_strings()
 		GameStarted.emit()
 		_activate_actual_player()
@@ -310,7 +310,7 @@ func reset_to_default():
 func Give_Icon(item_image):
 	_actual_player._item_icon = item_image
 
-func try_to_put_object(object):
+func try_to_put_object():
 	var was_an_object 
 	await get_tree().create_timer(0.2).timeout
 	for prot_area in protected_areas:

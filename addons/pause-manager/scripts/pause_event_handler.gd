@@ -1,4 +1,4 @@
-@icon("res://pause-manager/icon.png")
+@icon("res://addons/pause-manager/icon.png")
 
 class_name PauseEventHandler
 extends Node

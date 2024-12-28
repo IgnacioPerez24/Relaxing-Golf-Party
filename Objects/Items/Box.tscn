@@ -12,5 +12,10 @@ size = Vector2(12, 12)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" groups=["Destructible_Object"]]
 shape = SubResource("RectangleShape2D_ic2dl")
 
+[node name="Area2D" type="Area2D" parent="." groups=["Destructible_Object"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Destructible_Object"]]
+shape = SubResource("RectangleShape2D_ic2dl")
+
 [node name="Sprite2D" type="Sprite2D" parent="." groups=["Destructible_Object"]]
 texture = ExtResource("1_f5bpi")

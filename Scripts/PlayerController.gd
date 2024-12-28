@@ -172,7 +172,7 @@ func instantiate_object():
 		
 		
 		get_tree().get_root().add_child(BoxInstance)
-		GameManager.try_to_put_object(BoxInstance)
+		GameManager.try_to_put_object()
 		get_tree().get_root().add_child(instanceAnimation)
 		GameManager.SceneItems.append(BoxInstance)#
 		#_item_selected = null#
