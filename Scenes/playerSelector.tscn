@@ -341,7 +341,7 @@ size_flags_vertical = 6
 
 [node name="Play Button" type="TextureButton" parent="Play container"]
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../../Map Editor container/Map Editor")
+focus_neighbor_bottom = NodePath("../../Exit container/Exit")
 texture_normal = ExtResource("31_fs0pb")
 texture_pressed = ExtResource("32_nbts3")
 texture_hover = ExtResource("33_0lmlp")
@@ -349,6 +349,7 @@ texture_focused = ExtResource("33_0lmlp")
 stretch_mode = 5
 
 [node name="Map Editor container" type="PanelContainer" parent="."]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
@@ -393,7 +394,7 @@ size_flags_vertical = 6
 
 [node name="Exit" type="TextureButton" parent="Exit container"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../../Map Editor container/Map Editor")
+focus_neighbor_top = NodePath("../../Play container/Play Button")
 texture_normal = ExtResource("13_xr0cv")
 texture_pressed = ExtResource("14_rwncv")
 texture_focused = ExtResource("14_rwncv")
