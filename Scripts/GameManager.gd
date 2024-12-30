@@ -28,6 +28,7 @@ var LEVEL_0 = preload("res://Scenes/Mapas/level_0.tscn")
 var LEVEL_2 = preload("res://Scenes/Mapas/level_2.tscn")
 var LEVEL_3 = preload("res://Scenes/Mapas/level_3.tscn")
 var LEVEL_4 = preload("res://Scenes/Mapas/level_4.tscn")
+var LEVEL_5 = preload("res://Scenes/Mapas/level_5.tscn")
 #endregion
 
 #region Variables del Juego
@@ -40,6 +41,7 @@ var SceneItems : Array = []
 var current_scene
 var actual_phase : GamePhaseEnum
 var ObjectSelectionMenu
+var ObjectSelectionMenuStatus : bool = false
 var itemsSelected : int = 0 # cantidad de items seleccionados
 var players_finished : Array = []
 var items_placed : int = 0
@@ -61,7 +63,7 @@ var protected_areas = []
 var _finished_player_list : Array[Player] = []
 var _lost_player_list : Array[Player] = []
 var _win_player_list : Array[Player] = []
-var _levels : Array[PackedScene] = [LEVEL_0,LEVEL_2,LEVEL_3,LEVEL_4]
+var _levels : Array[PackedScene] = [LEVEL_0,LEVEL_2,LEVEL_3,LEVEL_4,LEVEL_5]
 #endregion
 
 #region Señales
@@ -82,6 +84,7 @@ func _process(_delta):
 	if check_winners_and_top_scorers() != null and WinnerScene != null and ObjectSelectionMenu != null:
 		WinnerScene.show()
 		ObjectSelectionMenu.hide()
+		ObjectSelectionMenuStatus = false
 	
 	if not _round_ended() and _actual_player in players_finished:
 		_change_player()
@@ -173,6 +176,7 @@ func Give_Item(item):
 
 	if itemsSelected >= _player_list.size():
 		ObjectSelectionMenu.hide()
+		ObjectSelectionMenuStatus = false
 		itemsSelected = 0
 		_change_phase(GamePhaseEnum.GameEditModeOn)
 
@@ -191,6 +195,7 @@ func _change_phase(new_phase):
 	await get_tree().create_timer(0.1).timeout
 	if actual_phase == GamePhaseEnum.Game and ObjectSelectionMenu != null:
 		ObjectSelectionMenu.hide()
+		ObjectSelectionMenuStatus = false
 
 	#print(str(actual_phase))
 
@@ -209,6 +214,7 @@ func _player_finished(player_finished):
 		await get_tree().create_timer(1).timeout
 		ObjectSelectionMenu.show()
 		ObjectSelectionMenu._activate()
+		ObjectSelectionMenuStatus = true
 		players_finished.clear()
 
 func _calculate_player_score(player):
@@ -241,7 +247,8 @@ func _reposition_player():
 
 func _select_random_level() -> PackedScene:
 	var i = 0
-	i = rng.randf_range(0,4)
+	i = rng.randf_range(0,_levels.size())
+	
 	return _levels[i]
 #endregion
 
