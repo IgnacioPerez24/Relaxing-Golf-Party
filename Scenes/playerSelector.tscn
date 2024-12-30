@@ -35,12 +35,12 @@
 [ext_resource type="Texture2D" uid="uid://c7nh0l5pdftn4" path="res://Sprites/UI/Player Selector/PlayButton3.png" id="32_nbts3"]
 [ext_resource type="Texture2D" uid="uid://i6dupahdb67u" path="res://Sprites/UI/Player Selector/PlayButton2.png" id="33_0lmlp"]
 
-[sub_resource type="Gradient" id="Gradient_g8ukb"]
+[sub_resource type="Gradient" id="Gradient_3mku3"]
 offsets = PackedFloat32Array(0, 0.204819)
 colors = PackedColorArray(0.847059, 0.827451, 0.811765, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_60bq1"]
-gradient = SubResource("Gradient_g8ukb")
+gradient = SubResource("Gradient_3mku3")
 
 [sub_resource type="LabelSettings" id="LabelSettings_kv7m0"]
 font = ExtResource("2_4vwan")
