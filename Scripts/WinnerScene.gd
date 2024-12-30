@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 @onready var replay: TextureButton = $VBoxContainer/Replay
 @onready var exit: TextureButton = $VBoxContainer/Exit
 
