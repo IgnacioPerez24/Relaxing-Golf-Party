@@ -118,6 +118,12 @@ func _process(delta):
 			Input.set_custom_mouse_cursor(_item_icon)
 		elif GameManager.actual_phase == GameManager.GamePhaseEnum.ItemSelectionMenu:
 			_change_mouse_color()
+	
+	if GameManager.actual_phase != GameManager.GamePhaseEnum.Game && GameManager.ObjectSelectionMenuStatus:
+		if Input.get_mouse_mode() == Input.MOUSE_MODE_HIDDEN:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	else:
+		Input.get_mouse_mode() == Input.MOUSE_MODE_HIDDEN
 #endregion
 
 #region Input de Mouse, Touch y Joystick
@@ -393,7 +399,7 @@ func init_joy_strings():
 	controller_strings[4]="Player_" + str(player_int) + "_Shoot"
 
 func joy_ui_controller(joy):
-	if GameManager.actual_phase != GameManager.GamePhaseEnum.Game:
+	if GameManager.actual_phase != GameManager.GamePhaseEnum.Game && GameManager.ObjectSelectionMenuStatus:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_HIDDEN:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		var joy_x = Input.get_joy_axis(joy, JOY_AXIS_LEFT_X)
