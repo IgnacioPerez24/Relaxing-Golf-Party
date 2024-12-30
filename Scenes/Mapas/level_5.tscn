@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c2ndi6uh8okom" path="res://Scenes/players_position.tscn" id="7_73j47"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_a33ok"]
 
-[node name="Level 1" type="Node2D"]
+[node name="Level 5" type="Node2D"]
 
 [node name="World" parent="." instance=ExtResource("1_xiuug")]
 z_index = -11

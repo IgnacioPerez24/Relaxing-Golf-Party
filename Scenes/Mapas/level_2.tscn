@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_xnklp"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="9_xp5ky"]
 
-[node name="Level 1" type="Node2D"]
+[node name="Level 2" type="Node2D"]
 
 [node name="World" type="TileMap" parent="."]
 z_index = -1
@@ -61,5 +61,3 @@ position = Vector2(72, -40)
 position = Vector2(-56, -40)
 
 [node name="Pause" parent="." instance=ExtResource("8_xnklp")]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]

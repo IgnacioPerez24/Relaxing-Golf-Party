@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_mhwlr"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="9_xi5ao"]
 
-[node name="Level 1" type="Node2D"]
+[node name="Level 3" type="Node2D"]
 
 [node name="World" type="TileMap" parent="."]
 z_index = -1
