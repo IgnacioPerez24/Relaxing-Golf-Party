@@ -31,13 +31,8 @@ z_index = -17
 position = Vector2(-31, -45)
 
 [node name="WinnerScene" parent="." instance=ExtResource("5_cyhbd")]
-visible = false
-z_index = 80
-offset_left = -107.0
-offset_top = -133.0
-offset_right = -107.0
-offset_bottom = -133.0
 scale = Vector2(0.129013, 0.129013)
+transform = Transform2D(0.129013, 0, 0, 0.129013, 0, 0)
 
 [node name="Main Camera" parent="." instance=ExtResource("6_w87x5")]
 position = Vector2(6, -40)
@@ -48,3 +43,5 @@ zoom = Vector2(5.73, 5.73)
 position = Vector2(-56, -40)
 
 [node name="Pause" parent="." instance=ExtResource("8_o5e1k")]
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]
