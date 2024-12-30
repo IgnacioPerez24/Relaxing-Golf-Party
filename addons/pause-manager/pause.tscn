@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bmkoc0b6hil4"]
+[gd_scene load_steps=12 format=3 uid="uid://bmkoc0b6hil4"]
 
 [ext_resource type="Script" path="res://addons/pause-manager/examples/scripts/example_pause_menu_scene.gd" id="1_abeb3"]
 [ext_resource type="PackedScene" uid="uid://cd5tolsiqaeo7" path="res://addons/pause-manager/prefabs/pause_manager.tscn" id="2_ljytk"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://wbfos6fg4s2u" path="res://addons/Kenney/Tiles (White)/tile_0044.png" id="6_0fect"]
 [ext_resource type="Texture2D" uid="uid://bx6or4iigdli0" path="res://addons/Kenney/Tiles (White)/tile_0457.png" id="7_oc7nj"]
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="8_2mxvf"]
+[ext_resource type="PackedScene" uid="uid://npajwob8gw6f" path="res://Scenes/winner_scene.tscn" id="10_wmugw"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pbvps"]
 font = ExtResource("3_peog2")
@@ -339,7 +340,20 @@ offset_right = 647.0
 offset_bottom = -107.0
 visibility_mode = 1
 
+[node name="Winner Scene" parent="." instance=ExtResource("10_wmugw")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
 [connection signal="toggle" from="PauseManager" to="." method="_on_pause_manager_toggle"]
 [connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Pause Menu/Main Menu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Pause Menu/Main Scene Button" to="." method="_on_main_scene_button_pressed"]
+[connection signal="visibility_changed" from="Winner Scene" to="Winner Scene" method="_on_visibility_changed"]

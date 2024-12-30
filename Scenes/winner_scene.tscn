@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://npajwob8gw6f"]
+
+[ext_resource type="Script" path="res://Scripts/WinnerScene.gd" id="1_iixeh"]
+[ext_resource type="Texture2D" uid="uid://derylyqxpkrj4" path="res://Sprites/Menu/Winner Is.png" id="2_xqjxg"]
+[ext_resource type="Script" path="res://Scripts/winnerImage.gd" id="3_eb2ah"]
+[ext_resource type="Texture2D" uid="uid://c4ws2sntr0f27" path="res://Sprites/Menu/Replay.png" id="4_1tgie"]
+[ext_resource type="Texture2D" uid="uid://38oefxy7dny2" path="res://Sprites/Menu/ReplaySelected.png" id="5_qj5ca"]
+[ext_resource type="Texture2D" uid="uid://by5jwuok2tqj7" path="res://Sprites/Menu/ExitSelected.png" id="6_qp6d5"]
+[ext_resource type="Texture2D" uid="uid://cqg5vbu1d8h2x" path="res://Sprites/Menu/Exit.png" id="7_uj2dh"]
+
+[sub_resource type="Gradient" id="Gradient_g8ukb"]
+offsets = PackedFloat32Array(0.204819)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cv07h"]
+gradient = SubResource("Gradient_g8ukb")
+
+[node name="Winner Scene" type="PanelContainer"]
+offset_right = 1908.0
+offset_bottom = 1068.0
+script = ExtResource("1_iixeh")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = SubResource("GradientTexture1D_cv07h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 95
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(100, 14.49)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_xqjxg")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch_mode = 2
+script = ExtResource("3_eb2ah")
+
+[node name="Replay" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_1tgie")
+texture_pressed = ExtResource("5_qj5ca")
+texture_hover = ExtResource("5_qj5ca")
+texture_focused = ExtResource("5_qj5ca")
+
+[node name="Exit" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_qp6d5")
+texture_pressed = ExtResource("7_uj2dh")
+texture_hover = ExtResource("7_uj2dh")
+texture_focused = ExtResource("7_uj2dh")
+
+[connection signal="pressed" from="VBoxContainer/Replay" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

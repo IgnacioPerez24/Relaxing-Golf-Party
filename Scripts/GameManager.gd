@@ -52,7 +52,7 @@ var WinnerScene
 var camera
 var player_amount : int = 4
 var Pause : bool
-var max_score : int = 500
+var max_score : int = 1
 var max_shots = 10
 var actual_map_name  = "a"
 var one_controller = true
@@ -160,8 +160,9 @@ func _activate_actual_player():
 #region Funciones de Rondas
 func _round_ended() -> bool:
 	for player in _player_list:
-		if not player._has_ended:
-			return false
+		if player != null:
+			if not player._has_ended:
+				return false
 	return true
 
 func _round_end():

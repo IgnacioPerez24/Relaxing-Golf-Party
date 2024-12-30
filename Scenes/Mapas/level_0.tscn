@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://cykkhqlq4okvf"]
+[gd_scene load_steps=8 format=3 uid="uid://cykkhqlq4okvf"]
 
 [ext_resource type="PackedScene" uid="uid://dcs0cq02ji8w5" path="res://Scenes/world.tscn" id="1_ycxsh"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_wd1iv"]
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="3_h3mut"]
 [ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="4_pyisr"]
-[ext_resource type="PackedScene" uid="uid://caxbsmrihnruk" path="res://Scenes/WinnerScene.tscn" id="5_cyhbd"]
 [ext_resource type="PackedScene" uid="uid://7opgqja03hld" path="res://Scenes/Main Camera.tscn" id="6_w87x5"]
 [ext_resource type="PackedScene" uid="uid://c2ndi6uh8okom" path="res://Scenes/players_position.tscn" id="7_o5sa5"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_o5e1k"]
@@ -29,10 +28,6 @@ scale = Vector2(0.183268, 0.183268)
 [node name="Mar" parent="." instance=ExtResource("4_pyisr")]
 z_index = -17
 position = Vector2(-31, -45)
-
-[node name="WinnerScene" parent="." instance=ExtResource("5_cyhbd")]
-scale = Vector2(0.129013, 0.129013)
-transform = Transform2D(0.129013, 0, 0, 0.129013, 0, 0)
 
 [node name="Main Camera" parent="." instance=ExtResource("6_w87x5")]
 position = Vector2(6, -40)

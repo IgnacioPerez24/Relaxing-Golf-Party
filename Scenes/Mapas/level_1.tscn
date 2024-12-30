@@ -1,10 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://csn8m1rrolgp0"]
+[gd_scene load_steps=9 format=3 uid="uid://csn8m1rrolgp0"]
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_sfjfr"]
 [ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="2_3dkm1"]
 [ext_resource type="PackedScene" uid="uid://dtgnsir1mgu1e" path="res://Scenes/ObjectSelectionMenu.tscn" id="3_otcnh"]
 [ext_resource type="PackedScene" uid="uid://bpekyy7vvpjia" path="res://Scenes/mar.tscn" id="4_r7lu2"]
-[ext_resource type="PackedScene" uid="uid://caxbsmrihnruk" path="res://Scenes/WinnerScene.tscn" id="5_6kjuc"]
 [ext_resource type="PackedScene" uid="uid://7opgqja03hld" path="res://Scenes/Main Camera.tscn" id="6_6576f"]
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="7_s00nw"]
 [ext_resource type="PackedScene" uid="uid://bmkoc0b6hil4" path="res://addons/pause-manager/pause.tscn" id="8_fal4j"]
@@ -55,15 +54,6 @@ scale = Vector2(0.291978, 0.291978)
 [node name="TileMap" parent="." instance=ExtResource("4_r7lu2")]
 position = Vector2(-31, -45)
 
-[node name="WinnerScene" parent="." instance=ExtResource("5_6kjuc")]
-visible = false
-z_index = 80
-offset_left = -96.0
-offset_top = -80.0
-offset_right = -96.0
-offset_bottom = -80.0
-scale = Vector2(0.129013, 0.129013)
-
 [node name="Main Camera" parent="." instance=ExtResource("6_6576f")]
 position = Vector2(24, -8)
 ignore_rotation = false
@@ -80,3 +70,5 @@ position = Vector2(24, -56)
 position = Vector2(25.5, 57.5)
 
 [node name="Pause" parent="." instance=ExtResource("8_fal4j")]
+
+[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]
