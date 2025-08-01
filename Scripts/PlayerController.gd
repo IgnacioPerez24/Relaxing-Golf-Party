@@ -200,15 +200,9 @@ func _draw():
 				var direction = (end_point - _ball.position).normalized()
 				end_point = _ball.position + direction * 100
 				
-			if clamped_distance < 15:
-				color = Color.YELLOW
-				_ball_force = 60
-			elif clamped_distance < 25:
-				color = Color.ORANGE
-				_ball_force = 80
-			else:
-				color = Color.RED
-				_ball_force = 100
+			var t = (clamped_distance - min_distance) / (max_distance - min_distance)
+			color = Color.YELLOW.lerp(Color.RED, t)
+			_ball_force = lerp(60.0, 100.0, t)
 			
 			if not _ball.is_moving() and _ball.can_aim:
 				var direction = (end_point - start_point).normalized()
