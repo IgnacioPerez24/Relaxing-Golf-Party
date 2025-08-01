@@ -104,6 +104,7 @@ theme_override_fonts/font = ExtResource("3_peog2")
 text = "Exit game"
 
 [node name="Player 1 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -121,6 +122,7 @@ script = ExtResource("4_45u6p")
 texture_rect = NodePath("../Player 1 Rect")
 
 [node name="Player 2 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -138,6 +140,7 @@ script = ExtResource("4_45u6p")
 texture_rect = NodePath("../Player 2 Rect")
 
 [node name="Player 3 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -155,6 +158,7 @@ script = ExtResource("4_45u6p")
 texture_rect = NodePath("../Player 3 Rect")
 
 [node name="Player 4 Score" type="RichTextLabel" parent="." node_paths=PackedStringArray("texture_rect")]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -184,6 +188,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("3_peog2")
 bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 script = ExtResource("5_btk3a")
 numero_de_jugador = 1
 
@@ -200,6 +207,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("3_peog2")
 bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 script = ExtResource("5_btk3a")
 numero_de_jugador = 2
 
@@ -216,6 +226,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("3_peog2")
 bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 script = ExtResource("5_btk3a")
 numero_de_jugador = 3
 
@@ -232,6 +245,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("3_peog2")
 bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 script = ExtResource("5_btk3a")
 numero_de_jugador = 4
 
@@ -239,9 +255,9 @@ numero_de_jugador = 4
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 40.5
+offset_left = 121.0
 offset_top = 30.0
-offset_right = 80.5
+offset_right = 161.0
 offset_bottom = 70.0
 grow_horizontal = 2
 
@@ -249,9 +265,9 @@ grow_horizontal = 2
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 287.5
+offset_left = 386.0
 offset_top = 30.0
-offset_right = 327.5
+offset_right = 426.0
 offset_bottom = 70.0
 grow_horizontal = 2
 
@@ -259,9 +275,9 @@ grow_horizontal = 2
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -539.0
+offset_left = -445.0
 offset_top = 30.0
-offset_right = -499.0
+offset_right = -405.0
 offset_bottom = 70.0
 grow_horizontal = 2
 
@@ -269,9 +285,9 @@ grow_horizontal = 2
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -258.5
+offset_left = -162.0
 offset_top = 30.0
-offset_right = -218.5
+offset_right = -122.0
 offset_bottom = 70.0
 grow_horizontal = 2
 

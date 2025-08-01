@@ -22,7 +22,7 @@ func _process(delta):
 			player = player_4_score.PlayerWithScores
 	
 	if player and player._ball:
-		text = str(player._ball._shoot_number) + " / " + str(GameManager.max_shots)
+		text ="Shots : " + str(player._ball._shoot_number) + " / " + str(GameManager.max_shots)
 		
 	elif not player:
 		text = ""
