@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://ciwekxi60fcoh"
-path="res://.godot/imported/InfoStory-LVVJy.ttf-954e432ffaf82609a4ab7c51bf2f182c.fontdata"
+uid="uid://cb7mjv2vdxqvb"
+path="res://.godot/imported/NotoSansUI_Regular.ttf-bc5184856ee87efe88852c483b5e6c78.fontdata"
 
 [deps]
 
-source_file="res://addons/lan_multiplayer/assets/fonts/InfoStory-LVVJy.ttf"
-dest_files=["res://.godot/imported/InfoStory-LVVJy.ttf-954e432ffaf82609a4ab7c51bf2f182c.fontdata"]
+source_file="res://Godot-Trail-System-master/assets/NotoSansUI_Regular.ttf"
+dest_files=["res://.godot/imported/NotoSansUI_Regular.ttf-bc5184856ee87efe88852c483b5e6c78.fontdata"]
 
 [params]
 

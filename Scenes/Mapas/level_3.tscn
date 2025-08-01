@@ -51,5 +51,3 @@ position = Vector2(72, -40)
 position = Vector2(-56, -40)
 
 [node name="Pause" parent="." instance=ExtResource("8_mhwlr")]
-
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]

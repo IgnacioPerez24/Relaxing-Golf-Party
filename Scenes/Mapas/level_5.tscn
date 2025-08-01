@@ -39,5 +39,3 @@ zoom = Vector2(5.73, 5.73)
 position = Vector2(-72, -8)
 
 [node name="Pause" parent="." instance=ExtResource("8_a33ok")]
-
-[connection signal="body_entered" from="World/Hole" to="World/Hole" method="_on_body_entered"]
