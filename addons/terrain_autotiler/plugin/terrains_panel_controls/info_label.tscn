@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://daps8u46rd18w"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/info_label.gd" id="1_3jpnd"]
+[ext_resource type="Script" uid="uid://cpctqxl666xe5" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/info_label.gd" id="1_3jpnd"]
 
 [node name="InfoLabel" type="MarginContainer"]
 anchors_preset = 2

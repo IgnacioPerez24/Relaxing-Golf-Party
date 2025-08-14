@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://kw36eg326rs1"]
 
-[ext_resource type="Script" path="res://Scripts/Bounceless.gd" id="1_2xtve"]
+[ext_resource type="Script" uid="uid://cpv2pfu1a5esy" path="res://Scripts/Bounceless.gd" id="1_2xtve"]
 [ext_resource type="Texture2D" uid="uid://b741ma4qm420y" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed1.png" id="2_4wtmm"]
 [ext_resource type="AudioStream" uid="uid://c6aasb21wh7ix" path="res://Sounds/Bounceless.mp3" id="3_eqx3d"]
 [ext_resource type="Texture2D" uid="uid://cvg0achf3bube" path="res://Sprites/Items/BounceLess/Grabbed/bounceless_Grabbed3.png" id="4_8a3nn"]
@@ -65,8 +65,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lviwg"]
 _data = {
-"Grabbed": SubResource("Animation_mxspn"),
-"RESET": SubResource("Animation_2h3h6")
+&"Grabbed": SubResource("Animation_mxspn"),
+&"RESET": SubResource("Animation_2h3h6")
 }
 
 [node name="Bounceless" type="Node2D" groups=["Destructible_Object"]]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://iruc18nacxm2"]
 
-[ext_resource type="Script" path="res://addons/better_ui/List.gd" id="1_fx08c"]
+[ext_resource type="Script" uid="uid://dmjg6qn6f3sxi" path="res://addons/better_ui/List.gd" id="1_fx08c"]
 
 [node name="List" type="Control"]
 layout_mode = 3

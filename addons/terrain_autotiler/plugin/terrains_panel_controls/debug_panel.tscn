@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b3h0aluy47oyf"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/debug_panel.gd" id="1_nnu4a"]
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="2_4vffg"]
+[ext_resource type="Script" uid="uid://qblbbl6shfjb" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/debug_panel.gd" id="1_nnu4a"]
+[ext_resource type="Script" uid="uid://btnre3etyij85" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="2_4vffg"]
 
 [node name="DebugPanel" type="PanelContainer"]
 anchors_preset = 15

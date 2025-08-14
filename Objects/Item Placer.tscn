@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dcgnciagg2t7r"]
 
-[ext_resource type="Script" path="res://Scripts/Item Placer.gd" id="1_oit63"]
+[ext_resource type="Script" uid="uid://c5xmyi6y4xtct" path="res://Scripts/Item Placer.gd" id="1_oit63"]
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_vyj7r"]
 [ext_resource type="Texture2D" uid="uid://dkv7caatk0hud" path="res://Sprites/ItemPlacer.png" id="2_kg8ei"]
 

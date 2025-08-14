@@ -1,7 +1,7 @@
 [gd_scene load_steps=24 format=3 uid="uid://b4hqe055edauc"]
 
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_57o83"]
-[ext_resource type="Script" path="res://Scripts/ball.gd" id="1_fqiwq"]
+[ext_resource type="Script" uid="uid://djnbx57xsk2yk" path="res://Scripts/ball.gd" id="1_fqiwq"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_yyhpw"]
 [ext_resource type="Texture2D" uid="uid://cksesx1mskbn4" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-1.png" id="3_cfq3q"]
 [ext_resource type="Texture2D" uid="uid://jvabdm1faxqd" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-Chew.png" id="3_xxr2t"]
@@ -11,9 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://d3pm3e5lfxelq" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-Incognito.png" id="5_n2ssh"]
 [ext_resource type="Texture2D" uid="uid://0qu70kevr7hh" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-4.png" id="6_wsx3b"]
 [ext_resource type="Texture2D" uid="uid://uxivd6did7pp" path="res://Sprites/Ball Sprites/animated Balls/Green/Green-5.png" id="7_ptbmo"]
-[ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="9_gwdoj"]
+[ext_resource type="Script" uid="uid://y3d7y3ymqdf4" path="res://addons/trail_2d/trail_2d.gd" id="9_gwdoj"]
 [ext_resource type="Curve" uid="uid://hla4j63jso2u" path="res://trails/Ball.tres" id="9_uv61i"]
-[ext_resource type="Shader" path="res://Shaders/PlayerAvailable.gdshader" id="11_vryfi"]
+[ext_resource type="Shader" uid="uid://c5lb75vmuh62w" path="res://Shaders/PlayerAvailable.gdshader" id="11_vryfi"]
 [ext_resource type="Texture2D" uid="uid://duv6agg5cqls0" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-1.png" id="12_hi2n8"]
 [ext_resource type="AudioStream" uid="uid://pvp2k25cugj" path="res://Sounds/Golf kick 2.mp3" id="15_j47qy"]
 
@@ -221,8 +221,8 @@ tracks/4/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i12kt"]
 _data = {
-"RESET": SubResource("Animation_4vsp2"),
-"player_activated": SubResource("Animation_ci5ek")
+&"RESET": SubResource("Animation_4vsp2"),
+&"player_activated": SubResource("Animation_ci5ek")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ujh62"]

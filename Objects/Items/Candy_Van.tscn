@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://fvh81p73eybf"]
 
 [ext_resource type="Texture2D" uid="uid://dqnao63x2y2mx" path="res://Sprites/Candy_van1.png" id="1_f2h87"]
-[ext_resource type="Script" path="res://Scripts/Candy_Van.gd" id="1_xdh7b"]
+[ext_resource type="Script" uid="uid://o67sbpbih46x" path="res://Scripts/Candy_Van.gd" id="1_xdh7b"]
 [ext_resource type="Texture2D" uid="uid://bgnoju3ri2xbs" path="res://Sprites/Candy_van2.png" id="2_5kwd0"]
 [ext_resource type="Texture2D" uid="uid://c3fa7g87hga0u" path="res://Sprites/Candy_van3.png" id="3_fipss"]
 [ext_resource type="AudioStream" uid="uid://67ubj3ei2hqs" path="res://Sounds/Scream.mp3" id="5_um0hp"]
@@ -80,8 +80,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_knqge"]
 _data = {
-"PlayerEnter": SubResource("Animation_ylok8"),
-"RESET": SubResource("Animation_1xxke")
+&"PlayerEnter": SubResource("Animation_ylok8"),
+&"RESET": SubResource("Animation_1xxke")
 }
 
 [node name="Candy_Van" type="Node2D" groups=["Destructible_Object"]]

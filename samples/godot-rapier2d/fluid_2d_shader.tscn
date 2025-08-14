@@ -1,10 +1,10 @@
 [gd_scene load_steps=6 format=3 uid="uid://chujsborpvqgu"]
 
-[ext_resource type="Script" path="res://samples/godot-rapier2d/Fluid2DShaderRenderer.gd" id="1_fcfg8"]
+[ext_resource type="Script" uid="uid://dbhq1uc62awf8" path="res://samples/godot-rapier2d/Fluid2DShaderRenderer.gd" id="1_fcfg8"]
 [ext_resource type="Material" uid="uid://clnmfvqslf2ka" path="res://samples/godot-rapier2d/water_shader.tres" id="2_onxbk"]
 [ext_resource type="MultiMesh" uid="uid://d0bhettx43xt1" path="res://samples/godot-rapier2d/fluid_multi_mesh.tres" id="3_hgekb"]
 [ext_resource type="Texture2D" uid="uid://cho3shol3rky2" path="res://samples/godot-rapier2d/Radial2D.svg" id="4_rnpc1"]
-[ext_resource type="Script" path="res://samples/godot-rapier2d/Fluid2DRenderer.gd" id="5_q35nb"]
+[ext_resource type="Script" uid="uid://b673qk3swnjb" path="res://samples/godot-rapier2d/Fluid2DRenderer.gd" id="5_q35nb"]
 
 [node name="Fluid2DShader" type="CanvasLayer" node_paths=PackedStringArray("camera", "fluid")]
 script = ExtResource("1_fcfg8")

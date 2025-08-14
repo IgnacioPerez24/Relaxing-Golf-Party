@@ -1,7 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://gmj88wigwpqt"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/bottom_toolbar.gd" id="1_5g3wc"]
-
+[ext_resource type="Script" uid="uid://cj6flxs2tukiy" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/bottom_toolbar.gd" id="1_5g3wc"]
 
 [node name="BottomToolbar" type="HBoxContainer"]
 script = ExtResource("1_5g3wc")

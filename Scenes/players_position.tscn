@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="1_3lm1l"]
 [ext_resource type="PackedScene" uid="uid://djqb4ufy1vg8h" path="res://Scenes/limits.tscn" id="2_hd0pp"]
-[ext_resource type="Script" path="res://Scripts/players_position.gd" id="2_y74oy"]
+[ext_resource type="Script" uid="uid://bvvuwj3g4hl1q" path="res://Scripts/players_position.gd" id="2_y74oy"]
 
 [node name="playersPosition" type="Sprite2D"]
 texture = ExtResource("1_3lm1l")

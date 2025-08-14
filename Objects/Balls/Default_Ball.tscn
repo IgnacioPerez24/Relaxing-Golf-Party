@@ -1,13 +1,13 @@
 [gd_scene load_steps=12 format=3 uid="uid://b4bxco4el2yeo"]
 
-[ext_resource type="Script" path="res://Scripts/ball.gd" id="1_c61ey"]
+[ext_resource type="Script" uid="uid://djnbx57xsk2yk" path="res://Scripts/ball.gd" id="1_c61ey"]
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_nsyv1"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_xsjvs"]
 [ext_resource type="Texture2D" uid="uid://c2sra276q73nh" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-1.png" id="3_bg48a"]
 [ext_resource type="Texture2D" uid="uid://dhy6854vw4nci" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-2.png" id="4_yhjta"]
 [ext_resource type="Texture2D" uid="uid://cnf78t5xw7lsl" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-3.png" id="5_lmusr"]
 [ext_resource type="Texture2D" uid="uid://ctni3i8u250js" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-4.png" id="6_s0tjy"]
-[ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="8_3443o"]
+[ext_resource type="Script" uid="uid://y3d7y3ymqdf4" path="res://addons/trail_2d/trail_2d.gd" id="8_3443o"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_agdae"]
 animations = [{

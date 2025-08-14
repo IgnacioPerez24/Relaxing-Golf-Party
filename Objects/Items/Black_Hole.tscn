@@ -1,6 +1,6 @@
 [gd_scene load_steps=20 format=3 uid="uid://cllt1illilwve"]
 
-[ext_resource type="Script" path="res://Scripts/Black_Hole.gd" id="1_pfhur"]
+[ext_resource type="Script" uid="uid://0srftlyc6sv5" path="res://Scripts/Black_Hole.gd" id="1_pfhur"]
 [ext_resource type="Texture2D" uid="uid://bceip0r5lkm1p" path="res://Sprites/Items/Black Hole/Black_Hole1.png" id="2_lmduw"]
 [ext_resource type="Texture2D" uid="uid://dtu2q1ioy583w" path="res://Sprites/Items/Black Hole/Black_Hole2.png" id="3_6lmt1"]
 [ext_resource type="Texture2D" uid="uid://cfh8ledjou5fm" path="res://Sprites/Items/Black Hole/Black_Hole3.png" id="4_536ng"]
@@ -80,9 +80,9 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j1yh6"]
 _data = {
-"Grabbed": SubResource("Animation_beph2"),
-"Idle": SubResource("Animation_8oc4o"),
-"RESET": SubResource("Animation_3f8ld")
+&"Grabbed": SubResource("Animation_beph2"),
+&"Idle": SubResource("Animation_8oc4o"),
+&"RESET": SubResource("Animation_3f8ld")
 }
 
 [node name="Black_Hole" type="Node2D"]

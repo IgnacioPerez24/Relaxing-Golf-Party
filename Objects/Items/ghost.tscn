@@ -1,6 +1,6 @@
 [gd_scene load_steps=21 format=3 uid="uid://c6w7w0drxw8lp"]
 
-[ext_resource type="Script" path="res://Scripts/Ghost.gd" id="1_id5la"]
+[ext_resource type="Script" uid="uid://hj6eclkjhs5n" path="res://Scripts/Ghost.gd" id="1_id5la"]
 [ext_resource type="Texture2D" uid="uid://c3b4qg5p2efag" path="res://Sprites/Items/Ghost/Ghost1.png" id="2_mwd26"]
 [ext_resource type="Texture2D" uid="uid://be3bkypmtdbii" path="res://Sprites/Items/Ghost/Ghost2.png" id="3_u3wml"]
 [ext_resource type="Texture2D" uid="uid://tt4vf1tt1e4o" path="res://Sprites/Items/Ghost/Ghost3.png" id="4_xw3dc"]
@@ -82,9 +82,9 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f7mux"]
 _data = {
-"Grabbed": SubResource("Animation_v2u87"),
-"Idle": SubResource("Animation_gfe4q"),
-"RESET": SubResource("Animation_1i3n5")
+&"Grabbed": SubResource("Animation_v2u87"),
+&"Idle": SubResource("Animation_gfe4q"),
+&"RESET": SubResource("Animation_1i3n5")
 }
 
 [node name="Ghost" type="Node2D" groups=["Destructible_Object"]]

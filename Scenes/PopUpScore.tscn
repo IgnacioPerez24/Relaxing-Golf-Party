@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://b1kvtp4ssxppw"]
 
-[ext_resource type="Script" path="res://Scripts/PopUpScore.gd" id="1_oxhuo"]
+[ext_resource type="Script" uid="uid://vonnkpiu8byl" path="res://Scripts/PopUpScore.gd" id="1_oxhuo"]
 [ext_resource type="FontFile" uid="uid://dxqfyry32nvxd" path="res://Fonts/8-bit-hud-5px.ttf" id="2_llxd6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_h72or"]

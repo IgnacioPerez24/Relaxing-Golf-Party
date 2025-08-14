@@ -1,7 +1,7 @@
 [gd_scene load_steps=19 format=3 uid="uid://b6cmr3ucfeebb"]
 
 [ext_resource type="Texture2D" uid="uid://decvigi2q38ny" path="res://Sprites/Items/No Aim/grabbed/no aim2.png" id="1_7veep"]
-[ext_resource type="Script" path="res://Scripts/no_aim.gd" id="1_eijbl"]
+[ext_resource type="Script" uid="uid://b3cluomfa6olw" path="res://Scripts/no_aim.gd" id="1_eijbl"]
 [ext_resource type="Texture2D" uid="uid://do8e8yriyllb3" path="res://Sprites/Items/No Aim/grabbed/no aim1.png" id="3_5pwb7"]
 [ext_resource type="Texture2D" uid="uid://fnbuig6jpjga" path="res://Sprites/Items/No Aim/grabbed/no aim3.png" id="4_qw00w"]
 [ext_resource type="Texture2D" uid="uid://cydvld820d8r1" path="res://Sprites/Items/No Aim/grabbed/no aim4.png" id="5_s2tym"]
@@ -115,9 +115,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w2o0v"]
 _data = {
-"RESET": SubResource("Animation_58taq"),
-"grabbed": SubResource("Animation_nkmdm"),
-"idle": SubResource("Animation_d57xt")
+&"RESET": SubResource("Animation_58taq"),
+&"grabbed": SubResource("Animation_nkmdm"),
+&"idle": SubResource("Animation_d57xt")
 }
 
 [node name="NoAim" type="Node2D" groups=["Destructible_Object"]]

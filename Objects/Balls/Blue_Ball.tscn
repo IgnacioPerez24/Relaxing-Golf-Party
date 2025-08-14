@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=3 uid="uid://bdlav3gwev2yf"]
 
-[ext_resource type="Script" path="res://Scripts/ball.gd" id="1_uy86h"]
+[ext_resource type="Script" uid="uid://djnbx57xsk2yk" path="res://Scripts/ball.gd" id="1_uy86h"]
 [ext_resource type="Texture2D" uid="uid://cbuqp42n8ec5w" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Chew.png" id="2_xnfqy"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_y03uf"]
 [ext_resource type="Texture2D" uid="uid://duv6agg5cqls0" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-1.png" id="3_ocrvh"]
@@ -10,9 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://bsfnp4b0hmg61" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-Incognito.png" id="5_rv0fj"]
 [ext_resource type="Texture2D" uid="uid://yepn7rfmj1o7" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-4.png" id="6_67slu"]
 [ext_resource type="Texture2D" uid="uid://chrr63s7sjx7u" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-5.png" id="7_ml54b"]
-[ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="8_154i0"]
+[ext_resource type="Script" uid="uid://y3d7y3ymqdf4" path="res://addons/trail_2d/trail_2d.gd" id="8_154i0"]
 [ext_resource type="Curve" uid="uid://hla4j63jso2u" path="res://trails/Ball.tres" id="8_kckle"]
-[ext_resource type="Shader" path="res://Shaders/PlayerAvailable.gdshader" id="10_ayuir"]
+[ext_resource type="Shader" uid="uid://c5lb75vmuh62w" path="res://Shaders/PlayerAvailable.gdshader" id="10_ayuir"]
 [ext_resource type="AudioStream" uid="uid://pvp2k25cugj" path="res://Sounds/Golf kick 2.mp3" id="13_r10wd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fx84q"]
@@ -214,8 +214,8 @@ tracks/4/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i12kt"]
 _data = {
-"RESET": SubResource("Animation_4vsp2"),
-"player_activated": SubResource("Animation_ci5ek")
+&"RESET": SubResource("Animation_4vsp2"),
+&"player_activated": SubResource("Animation_ci5ek")
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8inj5"]

@@ -1,8 +1,8 @@
 [gd_scene load_steps=18 format=3 uid="uid://dudno1v5vtvh"]
 
-[ext_resource type="Script" path="res://samples/godot-rapier2d/Faucet2D.gd" id="1_omq0c"]
+[ext_resource type="Script" uid="uid://mhkg34dx7rs3" path="res://samples/godot-rapier2d/Faucet2D.gd" id="1_omq0c"]
 [ext_resource type="PackedScene" uid="uid://chujsborpvqgu" path="res://samples/godot-rapier2d/fluid_2d_shader.tscn" id="2_uoda0"]
-[ext_resource type="Shader" path="res://samples/godot-rapier2d/water_shader.gdshader" id="3_etfmw"]
+[ext_resource type="Shader" uid="uid://cfkq8clitgx2o" path="res://samples/godot-rapier2d/water_shader.gdshader" id="3_etfmw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_t8jc5"]
 noise_type = 4

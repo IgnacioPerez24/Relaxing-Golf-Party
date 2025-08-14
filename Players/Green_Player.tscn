@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://xlmghcnep3r6"]
 
-[ext_resource type="Script" path="res://Scripts/PlayerController.gd" id="1_yo5mu"]
+[ext_resource type="Script" uid="uid://xe33fk4lxwr" path="res://Scripts/PlayerController.gd" id="1_yo5mu"]
 [ext_resource type="Texture2D" uid="uid://cjo6rpldqu2lx" path="res://Sprites/Start.png" id="2_v0yx6"]
 
 [node name="Player" type="Node2D"]

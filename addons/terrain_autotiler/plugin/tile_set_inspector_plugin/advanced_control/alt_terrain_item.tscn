@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://jclr4md4uev7"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/alt_terrain_item.gd" id="1_0y25d"]
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="1_ov16g"]
+[ext_resource type="Script" uid="uid://pt4at7hkgk1o" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/alt_terrain_item.gd" id="1_0y25d"]
+[ext_resource type="Script" uid="uid://btnre3etyij85" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="1_ov16g"]
 
 [node name="TerrainItem" type="PanelContainer"]
 script = ExtResource("1_0y25d")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=15 format=3 uid="uid://c5euqypgyxwju"]
 
-[ext_resource type="Script" path="res://Scripts/Snake.gd" id="1_wvy3q"]
+[ext_resource type="Script" uid="uid://cuo5hxgyn4mon" path="res://Scripts/Snake.gd" id="1_wvy3q"]
 [ext_resource type="Texture2D" uid="uid://csssj6gsfjusl" path="res://Sprites/Items/Snake/snake.png" id="2_nyrmn"]
 [ext_resource type="AudioStream" uid="uid://lwkhxeyafaqp" path="res://Sounds/Snake.mp3" id="3_jjo7m"]
 [ext_resource type="Texture2D" uid="uid://88hci3oxkpom" path="res://Sprites/Items/Snake/Grabbed/snake_Grabbed2.png" id="4_upvwp"]
@@ -61,8 +61,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_358b2"]
 _data = {
-"Grabbed": SubResource("Animation_ls2xg"),
-"RESET": SubResource("Animation_sqp6q")
+&"Grabbed": SubResource("Animation_ls2xg"),
+&"RESET": SubResource("Animation_sqp6q")
 }
 
 [node name="Snake" type="Node2D" groups=["Destructible_Object"]]

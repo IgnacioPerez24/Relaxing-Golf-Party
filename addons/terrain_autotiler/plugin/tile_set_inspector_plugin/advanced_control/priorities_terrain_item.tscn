@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ldh1j61qurpb"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/priorities_terrain_item.gd" id="1_j004d"]
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="1_wk172"]
+[ext_resource type="Script" uid="uid://cvqh00bs75jej" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/priorities_terrain_item.gd" id="1_j004d"]
+[ext_resource type="Script" uid="uid://btnre3etyij85" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="1_wk172"]
 
 [node name="TerrainItem" type="PanelContainer"]
 anchors_preset = 15

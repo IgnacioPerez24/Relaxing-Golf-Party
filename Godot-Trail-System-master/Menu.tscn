@@ -1,10 +1,6 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=3 uid="uid://ktqojukfyi2p"]
 
-[ext_resource path="res://assets/NotoSansUI_Regular.ttf" type="DynamicFontData" id=1]
-[ext_resource path="res://addons/Trail/trail3d_icon.svg" type="Texture" id=2]
-[ext_resource path="res://addons/Trail/trail2d_icon.svg" type="Texture" id=3]
-
-[sub_resource type="GDScript" id=1]
+[sub_resource type="GDScript" id="1"]
 script/source = "extends Control
 
 
@@ -32,22 +28,36 @@ func _on_btn_quit_button_down():
 
 "
 
-[sub_resource type="DynamicFont" id=2]
-size = 64
-use_mipmaps = true
-use_filter = true
-font_data = ExtResource( 1 )
+[sub_resource type="FontFile" id="2"]
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
 
-[sub_resource type="DynamicFont" id=3]
-size = 18
-use_mipmaps = true
-use_filter = true
-font_data = ExtResource( 1 )
+[sub_resource type="FontFile" id="3"]
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="Resource" id="Resource_5n6h6"]
+metadata/__load_path__ = "res://addons/Trail/trail2d_icon.svg"
+
+[sub_resource type="Resource" id="Resource_nrhc3"]
+metadata/__load_path__ = "res://addons/Trail/trail3d_icon.svg"
+
+[sub_resource type="Resource" id="Resource_i8c51"]
+metadata/__load_path__ = "res://addons/Trail/trail3d_icon.svg"
+
+[sub_resource type="Resource" id="Resource_n2g8m"]
+metadata/__load_path__ = "res://addons/Trail/trail3d_icon.svg"
 
 [node name="Control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = SubResource( 1 )
+script = SubResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -65,7 +75,7 @@ margin_left = 20.0
 margin_top = 20.0
 margin_right = -20.0
 margin_bottom = 14.0
-custom_fonts/font = SubResource( 2 )
+custom_fonts/font = SubResource("2")
 text = "Trail System Demo"
 align = 1
 valign = 1
@@ -86,33 +96,33 @@ __meta__ = {
 [node name="btn1" type="Button" parent="panel/vbc"]
 margin_right = 584.0
 margin_bottom = 32.0
-custom_fonts/font = SubResource( 3 )
+custom_fonts/font = SubResource("3")
 text = "[2D] Navigation Mesh"
-icon = ExtResource( 3 )
+icon = SubResource("Resource_5n6h6")
 
 [node name="btn2" type="Button" parent="panel/vbc"]
 margin_top = 42.0
 margin_right = 584.0
 margin_bottom = 74.0
-custom_fonts/font = SubResource( 3 )
+custom_fonts/font = SubResource("3")
 text = "[3D] Navigation Mesh"
-icon = ExtResource( 2 )
+icon = SubResource("Resource_nrhc3")
 
 [node name="btn3" type="Button" parent="panel/vbc"]
 margin_top = 84.0
 margin_right = 584.0
 margin_bottom = 116.0
-custom_fonts/font = SubResource( 3 )
+custom_fonts/font = SubResource("3")
 text = "[3D] Projectile trail"
-icon = ExtResource( 2 )
+icon = SubResource("Resource_i8c51")
 
 [node name="btn4" type="Button" parent="panel/vbc"]
 margin_top = 126.0
 margin_right = 584.0
 margin_bottom = 158.0
-custom_fonts/font = SubResource( 3 )
+custom_fonts/font = SubResource("3")
 text = "[3D] Character Sword/Capoeira"
-icon = ExtResource( 2 )
+icon = SubResource("Resource_n2g8m")
 
 [node name="spacer" type="Control" parent="panel/vbc"]
 margin_top = 168.0
@@ -125,8 +135,9 @@ size_flags_vertical = 3
 margin_top = 265.0
 margin_right = 584.0
 margin_bottom = 297.0
-custom_fonts/font = SubResource( 3 )
+custom_fonts/font = SubResource("3")
 text = "Quit"
+
 [connection signal="button_down" from="panel/vbc/btn1" to="." method="_on_btn1_button_down"]
 [connection signal="button_down" from="panel/vbc/btn2" to="." method="_on_btn2_button_down"]
 [connection signal="button_down" from="panel/vbc/btn3" to="." method="_on_btn3_button_down"]

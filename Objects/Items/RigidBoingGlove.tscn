@@ -1,10 +1,10 @@
 [gd_scene load_steps=10 format=3 uid="uid://c25tcro8xa7jo"]
 
-[ext_resource type="Script" path="res://Scripts/Boxing_Glove.gd" id="1_03f4l"]
+[ext_resource type="Script" uid="uid://fyejwe2nxgrn" path="res://Scripts/Boxing_Glove.gd" id="1_03f4l"]
 [ext_resource type="Texture2D" uid="uid://f0x5hv8vkdgs" path="res://Sprites/Items/Glove/Boxing_Glove1.png" id="2_pnu1u"]
 [ext_resource type="Texture2D" uid="uid://dwbmwmsg0gj7m" path="res://Sprites/Items/Glove/Boxing_Glove2.png" id="3_gucv0"]
 [ext_resource type="Texture2D" uid="uid://b1c5xob51ab6u" path="res://Sprites/Items/Glove/Boxing_Glove3.png" id="4_ylv52"]
-[ext_resource type="Script" path="res://addons/RaycastSignals/src/RaycastSignals.gd" id="5_d5bcu"]
+[ext_resource type="Script" uid="uid://55c7g4010ovy" path="res://addons/RaycastSignals/src/RaycastSignals.gd" id="5_d5bcu"]
 [ext_resource type="AudioStream" uid="uid://dne02efofwyxs" path="res://Sounds/punch.mp3" id="6_7wix8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8dpiv"]

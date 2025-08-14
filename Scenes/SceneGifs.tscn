@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://dmiltp844nxy0" path="res://Terrain/Tileset.tres" id="1_bopat"]
 [ext_resource type="PackedScene" uid="uid://nlk2ey7x2h3k" path="res://Players/Player.tscn" id="2_tgqtv"]
-[ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="3_emftw"]
+[ext_resource type="Script" uid="uid://c3iybi5xgp1je" path="res://Scripts/LevelManager.gd" id="3_emftw"]
 [ext_resource type="PackedScene" uid="uid://cjl8lwqdjblc5" path="res://Objects/Items/Cart.tscn" id="4_egdaj"]
 [ext_resource type="PackedScene" uid="uid://djmt6d0v0y3ot" path="res://Objects/Items/bomb.tscn" id="5_nb2io"]
 

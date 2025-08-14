@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bbia542xp05oj"]
 
-[ext_resource type="Script" path="res://Scripts/ZigZag.gd" id="1_wdywy"]
+[ext_resource type="Script" uid="uid://b2lyg7akro2rx" path="res://Scripts/ZigZag.gd" id="1_wdywy"]
 [ext_resource type="Texture2D" uid="uid://kxdr8fmf8dia" path="res://Sprites/Items/ZigZag/ZigZag.png" id="2_oyl06"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tpf3"]

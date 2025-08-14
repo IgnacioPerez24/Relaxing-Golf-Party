@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://d0hkul105nunc" path="res://Sprites/Menu/Title.png" id="1_m0h0a"]
 [ext_resource type="Texture2D" uid="uid://b1q3vhpecxyiq" path="res://Sprites/Menu/Start.png" id="2_84b6l"]
 [ext_resource type="Texture2D" uid="uid://cqg5vbu1d8h2x" path="res://Sprites/Menu/Exit.png" id="3_k28xg"]
-[ext_resource type="Script" path="res://Scripts/PlayButton.gd" id="4_1onds"]
-[ext_resource type="Script" path="res://Scripts/ExtiButton.gd" id="4_b3nxf"]
+[ext_resource type="Script" uid="uid://clswgyryva3v2" path="res://Scripts/PlayButton.gd" id="4_1onds"]
+[ext_resource type="Script" uid="uid://dkv2gpku2opi7" path="res://Scripts/ExtiButton.gd" id="4_b3nxf"]
 
 [sub_resource type="Gradient" id="Gradient_g8ukb"]
 offsets = PackedFloat32Array(0, 0.204819)

@@ -1,10 +1,10 @@
 [gd_scene load_steps=12 format=3 uid="uid://bmkoc0b6hil4"]
 
-[ext_resource type="Script" path="res://addons/pause-manager/examples/scripts/example_pause_menu_scene.gd" id="1_abeb3"]
+[ext_resource type="Script" uid="uid://bsjkt77avkib4" path="res://addons/pause-manager/examples/scripts/example_pause_menu_scene.gd" id="1_abeb3"]
 [ext_resource type="PackedScene" uid="uid://cd5tolsiqaeo7" path="res://addons/pause-manager/prefabs/pause_manager.tscn" id="2_ljytk"]
 [ext_resource type="FontFile" uid="uid://dxqfyry32nvxd" path="res://Fonts/8-bit-hud-5px.ttf" id="3_peog2"]
-[ext_resource type="Script" path="res://Scripts/ScoreLabels.gd" id="4_45u6p"]
-[ext_resource type="Script" path="res://Scripts/ShotsLabel.gd" id="5_btk3a"]
+[ext_resource type="Script" uid="uid://bq8ypmxtnbmtn" path="res://Scripts/ScoreLabels.gd" id="4_45u6p"]
+[ext_resource type="Script" uid="uid://diedhgnrvcll4" path="res://Scripts/ShotsLabel.gd" id="5_btk3a"]
 [ext_resource type="Texture2D" uid="uid://dq7bc2n3q1pbr" path="res://addons/Kenney/Tiles (White)/tile_0701.png" id="5_e40q8"]
 [ext_resource type="Texture2D" uid="uid://wbfos6fg4s2u" path="res://addons/Kenney/Tiles (White)/tile_0044.png" id="6_0fect"]
 [ext_resource type="Texture2D" uid="uid://bx6or4iigdli0" path="res://addons/Kenney/Tiles (White)/tile_0457.png" id="7_oc7nj"]

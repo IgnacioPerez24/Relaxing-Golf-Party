@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://2l7t03t7hh8b"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/primary_peering_terrains_control.gd" id="1_d1pum"]
+[ext_resource type="Script" uid="uid://dhjuqtlhki28" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/primary_peering_terrains_control.gd" id="1_d1pum"]
 
 [node name="PrimaryPeeringTerrainsControl" type="VBoxContainer"]
 anchors_preset = 15

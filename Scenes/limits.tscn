@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://djqb4ufy1vg8h"]
 
-[ext_resource type="Script" path="res://Scripts/Limits.gd" id="1_slyb1"]
+[ext_resource type="Script" uid="uid://d2qcq4ug53tum" path="res://Scripts/Limits.gd" id="1_slyb1"]
 [ext_resource type="Texture2D" uid="uid://cebj14h3evcgq" path="res://Sprites/Limit.png" id="2_06phx"]
 [ext_resource type="AudioStream" uid="uid://cjs4tli0f6c0m" path="res://Sounds/Incorrect.mp3" id="3_2d4hr"]
 
@@ -86,8 +86,8 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_842pj"]
 _data = {
-"Item_deleted": SubResource("Animation_jaa84"),
-"RESET": SubResource("Animation_k4u88")
+&"Item_deleted": SubResource("Animation_jaa84"),
+&"RESET": SubResource("Animation_k4u88")
 }
 
 [node name="Limits" type="Area2D"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=24 format=3 uid="uid://dku8a76e5kpao"]
 
-[ext_resource type="Script" path="res://Scripts/ball.gd" id="1_1nfkb"]
+[ext_resource type="Script" uid="uid://djnbx57xsk2yk" path="res://Scripts/ball.gd" id="1_1nfkb"]
 [ext_resource type="PhysicsMaterial" uid="uid://bf01r6f7quopu" path="res://Physics Materials/Ball.tres" id="1_eb4n4"]
 [ext_resource type="Texture2D" uid="uid://d4m15h4sc2ngm" path="res://Sprites/Ball Sprites/animated Balls/Default/Default-5.png" id="2_l0773"]
 [ext_resource type="Texture2D" uid="uid://ddh8cpn7amfum" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-Chew.png" id="3_3ufmt"]
@@ -11,9 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://cjk2fwow4i78f" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-4.png" id="6_biydf"]
 [ext_resource type="Texture2D" uid="uid://gk8s6uc6e66b" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-Incognito.png" id="6_y12tg"]
 [ext_resource type="Texture2D" uid="uid://blt7uqssr68r" path="res://Sprites/Ball Sprites/animated Balls/Purple/Purple-5.png" id="7_mcmhk"]
-[ext_resource type="Script" path="res://addons/trail_2d/trail_2d.gd" id="9_orjyb"]
+[ext_resource type="Script" uid="uid://y3d7y3ymqdf4" path="res://addons/trail_2d/trail_2d.gd" id="9_orjyb"]
 [ext_resource type="Curve" uid="uid://hla4j63jso2u" path="res://trails/Ball.tres" id="9_pt367"]
-[ext_resource type="Shader" path="res://Shaders/PlayerAvailable.gdshader" id="11_caec3"]
+[ext_resource type="Shader" uid="uid://c5lb75vmuh62w" path="res://Shaders/PlayerAvailable.gdshader" id="11_caec3"]
 [ext_resource type="Texture2D" uid="uid://duv6agg5cqls0" path="res://Sprites/Ball Sprites/animated Balls/Blue/Blue-1.png" id="12_ufnll"]
 [ext_resource type="AudioStream" uid="uid://pvp2k25cugj" path="res://Sounds/Golf kick 2.mp3" id="15_tq0w5"]
 
@@ -221,8 +221,8 @@ tracks/4/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i12kt"]
 _data = {
-"RESET": SubResource("Animation_4vsp2"),
-"player_activated": SubResource("Animation_ci5ek")
+&"RESET": SubResource("Animation_4vsp2"),
+&"player_activated": SubResource("Animation_ci5ek")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6opil"]

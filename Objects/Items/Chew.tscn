@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://dx15qm6w2spvm"]
 
-[ext_resource type="Script" path="res://Scripts/Chew.gd" id="1_rmu1t"]
+[ext_resource type="Script" uid="uid://mmmml6u5tee0" path="res://Scripts/Chew.gd" id="1_rmu1t"]
 [ext_resource type="Texture2D" uid="uid://cog6y6ydbic4s" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed.png" id="2_8tyc1"]
 [ext_resource type="Texture2D" uid="uid://hyiu2dekhqep" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed2.png" id="3_b8pf6"]
 [ext_resource type="Texture2D" uid="uid://djpeokk0ggrpc" path="res://Sprites/Items/Gum/Grabbed/Gum_Grabbed3.png" id="4_35a08"]
@@ -63,8 +63,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yghhy"]
 _data = {
-"Grabbed": SubResource("Animation_jq6pk"),
-"RESET": SubResource("Animation_cksna")
+&"Grabbed": SubResource("Animation_jq6pk"),
+&"RESET": SubResource("Animation_cksna")
 }
 
 [node name="Chew" type="Node2D" groups=["Destructible_Object"]]

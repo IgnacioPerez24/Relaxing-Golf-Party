@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://cc1exj2unm6n1"]
 
 [ext_resource type="Texture2D" uid="uid://b8hi4nha8h0ix" path="res://Sprites/Items/Bush/bush.png" id="1_4ksm0"]
-[ext_resource type="Script" path="res://Scripts/Bush.gd" id="1_638dg"]
+[ext_resource type="Script" uid="uid://bqx0ktgejqmk2" path="res://Scripts/Bush.gd" id="1_638dg"]
 [ext_resource type="AudioStream" uid="uid://xtubu50y8y1" path="res://Sounds/bush.mp3" id="3_km0bx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lfrs1"]
@@ -63,8 +63,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b2ibf"]
 _data = {
-"Entered": SubResource("Animation_84oaw"),
-"RESET": SubResource("Animation_o1frm")
+&"Entered": SubResource("Animation_84oaw"),
+&"RESET": SubResource("Animation_o1frm")
 }
 
 [node name="Bush" type="Node2D" groups=["Destructible_Object"]]

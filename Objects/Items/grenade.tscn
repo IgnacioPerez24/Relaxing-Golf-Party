@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=3 uid="uid://dxhgobnd7yx55"]
 
-[ext_resource type="Script" path="res://Scripts/Grenade.gd" id="1_2sev6"]
+[ext_resource type="Script" uid="uid://cbhg0c3jbomct" path="res://Scripts/Grenade.gd" id="1_2sev6"]
 [ext_resource type="Texture2D" uid="uid://ckxx44ba063e6" path="res://Sprites/Items/Grenade/Grenade.png" id="2_ouijc"]
 [ext_resource type="Texture2D" uid="uid://rqp6b1ansv52" path="res://Sprites/Items/Grenade/Grabbed/Grenade2.png" id="3_b1un1"]
 [ext_resource type="Texture2D" uid="uid://dhjj7j26rgwtt" path="res://Sprites/Items/Grenade/Grabbed/Grenade3.png" id="4_084k4"]
@@ -112,9 +112,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_eixd5"]
 _data = {
-"Grabbed": SubResource("Animation_tnxwe"),
-"Idle": SubResource("Animation_5kgaa"),
-"RESET": SubResource("Animation_gjbgj")
+&"Grabbed": SubResource("Animation_tnxwe"),
+&"Idle": SubResource("Animation_5kgaa"),
+&"RESET": SubResource("Animation_gjbgj")
 }
 
 [node name="Grenade" type="Node2D" groups=["Destructible_Object"]]

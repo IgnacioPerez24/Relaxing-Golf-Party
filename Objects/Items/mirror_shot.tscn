@@ -1,6 +1,6 @@
 [gd_scene load_steps=15 format=3 uid="uid://beegax7dqap3t"]
 
-[ext_resource type="Script" path="res://Scripts/MirrorShot.gd" id="1_mrb2k"]
+[ext_resource type="Script" uid="uid://by645whh4748" path="res://Scripts/MirrorShot.gd" id="1_mrb2k"]
 [ext_resource type="Texture2D" uid="uid://bj14qa0tc0mwq" path="res://Sprites/Items/MirrorShot/mirrorShot.png" id="2_1oyuh"]
 [ext_resource type="Texture2D" uid="uid://ds06not34gyg5" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed1.png" id="3_ckaky"]
 [ext_resource type="Texture2D" uid="uid://d2umbi5s6fn5n" path="res://Sprites/Items/MirrorShot/Grabbed/mirrorShotGrabbed2.png" id="4_d15wr"]
@@ -111,9 +111,9 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7lbdu"]
 _data = {
-"Idle": SubResource("Animation_htrew"),
-"RESET": SubResource("Animation_aw1xv"),
-"grabbed": SubResource("Animation_vb41c")
+&"Idle": SubResource("Animation_htrew"),
+&"RESET": SubResource("Animation_aw1xv"),
+&"grabbed": SubResource("Animation_vb41c")
 }
 
 [node name="MirrorShot" type="Node2D" groups=["Destructible_Object"]]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cwbkmwu8tqab7"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/alternative_item.gd" id="1_cgvi2"]
+[ext_resource type="Script" uid="uid://csfnvvvr5fi4k" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/alternative_item.gd" id="1_cgvi2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34xb4"]
 

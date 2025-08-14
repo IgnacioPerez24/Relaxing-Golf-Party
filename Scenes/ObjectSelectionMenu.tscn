@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://dtgnsir1mgu1e"]
 
 [ext_resource type="Texture2D" uid="uid://drsio0ud82oo3" path="res://Sprites/fondoMenuSeleccion.png" id="1_0t6pq"]
-[ext_resource type="Script" path="res://Scripts/ObjectSelectionMenu.gd" id="1_bs8gt"]
+[ext_resource type="Script" uid="uid://po2oqiyrwsuc" path="res://Scripts/ObjectSelectionMenu.gd" id="1_bs8gt"]
 [ext_resource type="Texture2D" uid="uid://bum4cglgc2tah" path="res://Sprites/Items Image/CandyGolf.png" id="1_p7lqo"]
-[ext_resource type="Script" path="res://Scripts/Button.gd" id="1_tbtqw"]
+[ext_resource type="Script" uid="uid://b4om6v85rnvn" path="res://Scripts/Button.gd" id="1_tbtqw"]
 
 [node name="ObjectSelectionMenu" type="Control"]
 z_index = 3

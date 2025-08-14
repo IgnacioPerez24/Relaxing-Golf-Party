@@ -1,6 +1,6 @@
 [gd_scene load_steps=14 format=3 uid="uid://c4ia6udqoxpyr"]
 
-[ext_resource type="Script" path="res://Scripts/Item instancer.gd" id="1_46uya"]
+[ext_resource type="Script" uid="uid://yyyen8hog04c" path="res://Scripts/Item instancer.gd" id="1_46uya"]
 [ext_resource type="Texture2D" uid="uid://bcwjnr8gb5n42" path="res://Sprites/Item instancer/Sprite-0002.png" id="1_wjing"]
 [ext_resource type="Texture2D" uid="uid://cr85c83707qnw" path="res://Sprites/Item instancer/Sprite-0003.png" id="2_2rpy4"]
 [ext_resource type="Texture2D" uid="uid://cbcnbxciujf4w" path="res://Sprites/Item instancer/Sprite-0004.png" id="3_nh3md"]
@@ -59,8 +59,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qsem8"]
 _data = {
-"Instance": SubResource("Animation_8cgn2"),
-"RESET": SubResource("Animation_gqp64")
+&"Instance": SubResource("Animation_8cgn2"),
+&"RESET": SubResource("Animation_gqp64")
 }
 
 [node name="ItemInstancer" type="Node2D"]

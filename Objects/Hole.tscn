@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://coqlfuqnutp2n"]
 
 [ext_resource type="Texture2D" uid="uid://dpvaanmhelc2t" path="res://Sprites/Flag/Sprite-0005.png" id="1_aa0hm"]
-[ext_resource type="Script" path="res://Scripts/Hole.gd" id="1_m25xa"]
+[ext_resource type="Script" uid="uid://dn54c37ag5mk5" path="res://Scripts/Hole.gd" id="1_m25xa"]
 [ext_resource type="Texture2D" uid="uid://bhawlx3j7ncvm" path="res://Sprites/Flag/Sprite-0006.png" id="2_i2ywp"]
 [ext_resource type="Texture2D" uid="uid://dble1evk6d6s3" path="res://Sprites/Flag/Sprite-0007.png" id="3_ydo1j"]
 [ext_resource type="Texture2D" uid="uid://cir680tixjtvf" path="res://Sprites/Flag/Sprite-0008.png" id="4_lo2x8"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=3 uid="uid://dhq7w0dfvpjnk"]
 
-[ext_resource type="Script" path="res://Scripts/Incognito.gd" id="1_fm35j"]
+[ext_resource type="Script" uid="uid://dgxa42fqmpdso" path="res://Scripts/Incognito.gd" id="1_fm35j"]
 [ext_resource type="Texture2D" uid="uid://dsqhnudfa28bg" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed1.png" id="2_u5us4"]
 [ext_resource type="AudioStream" uid="uid://dab6kslc407lx" path="res://Sounds/incognito_smoke.mp3" id="3_8rfv3"]
 [ext_resource type="Texture2D" uid="uid://xgnotd37avt7" path="res://Sprites/Items/Incognito/Grabbed/Incognito_Grabbed2.png" id="4_lpf8a"]
@@ -62,8 +62,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xng56"]
 _data = {
-"Grabbed": SubResource("Animation_8n2f6"),
-"RESET": SubResource("Animation_1vsjy")
+&"Grabbed": SubResource("Animation_8n2f6"),
+&"RESET": SubResource("Animation_1vsjy")
 }
 
 [node name="Incognito" type="Node2D" groups=["Destructible_Object"]]

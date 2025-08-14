@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dc5tj8qc7pe1c"]
 
-[ext_resource type="Script" path="res://Scripts/level_limit.gd" id="1_jswat"]
+[ext_resource type="Script" uid="uid://d18sggqqicofe" path="res://Scripts/level_limit.gd" id="1_jswat"]
 
 [node name="Level Limit" type="Area2D"]
 script = ExtResource("1_jswat")

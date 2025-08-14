@@ -1,8 +1,8 @@
 [gd_scene load_steps=14 format=3 uid="uid://03m6g8ev8c2t"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/tool_buttons.gd" id="1_larp7"]
+[ext_resource type="Script" uid="uid://nibxh68owpx0" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/tool_buttons.gd" id="1_larp7"]
 [ext_resource type="ButtonGroup" uid="uid://dhjf85sclbpyi" path="res://addons/terrain_autotiler/plugin/terrains_panel_controls/tool_button_group.tres" id="2_lr8gd"]
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="3_anjps"]
+[ext_resource type="Script" uid="uid://btnre3etyij85" path="res://addons/terrain_autotiler/plugin/icon_button/icon_button.gd" id="3_anjps"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_nfqa4"]
 device = -1

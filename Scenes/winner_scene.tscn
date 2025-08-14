@@ -1,8 +1,8 @@
 [gd_scene load_steps=10 format=3 uid="uid://npajwob8gw6f"]
 
-[ext_resource type="Script" path="res://Scripts/WinnerScene.gd" id="1_iixeh"]
+[ext_resource type="Script" uid="uid://b2bc0oa5lq0rd" path="res://Scripts/WinnerScene.gd" id="1_iixeh"]
 [ext_resource type="Texture2D" uid="uid://derylyqxpkrj4" path="res://Sprites/Menu/Winner Is.png" id="2_xqjxg"]
-[ext_resource type="Script" path="res://Scripts/winnerImage.gd" id="3_eb2ah"]
+[ext_resource type="Script" uid="uid://ckmfgvouvo4xb" path="res://Scripts/winnerImage.gd" id="3_eb2ah"]
 [ext_resource type="Texture2D" uid="uid://c4ws2sntr0f27" path="res://Sprites/Menu/Replay.png" id="4_1tgie"]
 [ext_resource type="Texture2D" uid="uid://38oefxy7dny2" path="res://Sprites/Menu/ReplaySelected.png" id="5_qj5ca"]
 [ext_resource type="Texture2D" uid="uid://by5jwuok2tqj7" path="res://Sprites/Menu/ExitSelected.png" id="6_qp6d5"]

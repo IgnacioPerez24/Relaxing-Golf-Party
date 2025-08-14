@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dpsopjq0iubac"]
 
-[ext_resource type="Script" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/priorities_control.gd" id="1_dfhvg"]
+[ext_resource type="Script" uid="uid://c58qkc4p8bb27" path="res://addons/terrain_autotiler/plugin/tile_set_inspector_plugin/advanced_control/priorities_control.gd" id="1_dfhvg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6j7wy"]
 

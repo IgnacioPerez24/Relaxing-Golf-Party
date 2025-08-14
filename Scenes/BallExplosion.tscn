@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://cu8txd5p1yekk"]
 
-[ext_resource type="Script" path="res://Scripts/BallExplosion.gd" id="1_d6y3f"]
+[ext_resource type="Script" uid="uid://c5kckf7yid5yk" path="res://Scripts/BallExplosion.gd" id="1_d6y3f"]
 [ext_resource type="Texture2D" uid="uid://cdv265o7lv7ex" path="res://Sprites/Items/TNT/Tnt_Nueva4.png" id="2_01pru"]
 [ext_resource type="AudioStream" uid="uid://bo3hw4c7khnpi" path="res://Sounds/explosion.mp3" id="2_k8ov0"]
 [ext_resource type="Texture2D" uid="uid://ba5ybwhfxwcg2" path="res://Sprites/Items/TNT/Tnt_Nueva5.png" id="3_ma0jv"]
@@ -72,9 +72,9 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xhtw7"]
 _data = {
-"RESET": SubResource("Animation_m0cxc"),
-"explosion": SubResource("Animation_2m5dw"),
-"idle": SubResource("Animation_dqugp")
+&"RESET": SubResource("Animation_m0cxc"),
+&"explosion": SubResource("Animation_2m5dw"),
+&"idle": SubResource("Animation_dqugp")
 }
 
 [node name="Ball Explosion" type="Node2D"]

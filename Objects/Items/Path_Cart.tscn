@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://beqeldx6emutj"]
 
-[ext_resource type="Script" path="res://Scripts/CartPath.gd" id="1_uqegu"]
+[ext_resource type="Script" uid="uid://jnj8nkjq6ha" path="res://Scripts/CartPath.gd" id="1_uqegu"]
 [ext_resource type="PackedScene" uid="uid://cjl8lwqdjblc5" path="res://Objects/Items/Cart.tscn" id="2_2mjwx"]
 [ext_resource type="AudioStream" uid="uid://c7wy7ux2yf5xa" path="res://Sounds/car_horn.mp3" id="3_nkspd"]
 
@@ -44,8 +44,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fuv3t"]
 _data = {
-"Cart": SubResource("Animation_vcy1l"),
-"RESET": SubResource("Animation_exxf7")
+&"Cart": SubResource("Animation_vcy1l"),
+&"RESET": SubResource("Animation_exxf7")
 }
 
 [node name="Path_Cart" type="Path2D" groups=["Destructible_Object"]]

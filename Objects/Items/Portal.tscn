@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=3 uid="uid://f8gtkig66lhy"]
 
-[ext_resource type="Script" path="res://Scripts/Portal.gd" id="1_rnafr"]
+[ext_resource type="Script" uid="uid://c5qkh6l5hngfr" path="res://Scripts/Portal.gd" id="1_rnafr"]
 [ext_resource type="Texture2D" uid="uid://chouu6gayrtqd" path="res://Sprites/Items/Portal/Blue/blue_portal1.png" id="2_6kcub"]
 [ext_resource type="Texture2D" uid="uid://b565kanesmr30" path="res://Sprites/Items/Portal/Blue/blue_portal2.png" id="3_quq1j"]
 [ext_resource type="Texture2D" uid="uid://v3dxq1gc73x3" path="res://Sprites/Items/Portal/Blue/blue_portal3.png" id="4_2nblf"]
@@ -77,11 +77,11 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wkcbk"]
 _data = {
-"RESET": SubResource("Animation_6xeh1"),
-"blue_grabbed": SubResource("Animation_tbudx"),
-"blue_idle": SubResource("Animation_liucr"),
-"orange_grabbed": SubResource("Animation_8vd6x"),
-"orange_idle": SubResource("Animation_ptrbs")
+&"RESET": SubResource("Animation_6xeh1"),
+&"blue_grabbed": SubResource("Animation_tbudx"),
+&"blue_idle": SubResource("Animation_liucr"),
+&"orange_grabbed": SubResource("Animation_8vd6x"),
+&"orange_idle": SubResource("Animation_ptrbs")
 }
 
 [node name="Portal" type="Node2D"]
